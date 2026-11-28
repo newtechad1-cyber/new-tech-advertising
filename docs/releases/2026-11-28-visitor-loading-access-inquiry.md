@@ -8,7 +8,7 @@ Baseline: `8402ee8857647c816b97d95b64466fa7f2e4efdf`, tree `8e28686ea6ec6338209e
 
 Final tested product candidate: `d7fd51480d2b8514d7974a856893150377aa85fa`, tree `1f2d546b459fef570be07a7ab6a34ba8a6c4219d`.
 Native branch checkpoint: `6b0b0bc3cdc4073dbd1dfef1`, “Visitor improvements: responsive preview verified and 568 release checks passed.”
-Native commit `96f76275df59614bad31966b927e67c0c35e06ed` has the same complete Git tree. Subsequent release-document additions do not change tested product code.
+Native commit `96f76275df59614bad31966b927e67c0c35e06ed` has the same complete Git tree. Subsequent release-document additions and the CI test-list fixture update do not change tested product code.
 
 ## Confirmed problems addressed
 
@@ -43,7 +43,7 @@ The existing public-host, eligible-route, preview, internal-test and opt-out bou
 - Required offline `npm run check:release`: **568 passed, 0 failed, 0 skipped, 0 cancelled**, exit 0. Includes the production candidate build and generated checks for **246 canonical public URLs and 1,181 aliases/cleanup URLs**.
 - Security preflight: **0 critical, 0 high, 0 medium findings**. No security, dependency or backend settings were changed.
 - Focused actual-component/source-handler tests cover menu entry/Close/Tab/Escape, breakpoint and CSS focus loss, separate-dialog focus preservation, reduced motion, no idle video, intentional welcome loading/Stop, request failure/draft preservation, success focus, duplicate-click/save handling, event privacy, analytics failure and metadata cleanup.
-- The first full run exposed an older scroll-effect matcher and expectation. That test now executes the current effect and verifies exact restoration for empty, auto and clip overflow. Assertions were strengthened; no test was skipped or disabled.
+- The first full run exposed an older scroll-effect matcher and expectation. That test now executes the current effect and verifies exact restoration for empty, auto and clip overflow. Assertions were strengthened; no test was skipped or disabled. GitHub's additional exact-command guard was updated to include the reviewed resilience suite while retaining every earlier command and its order; its 23 offline checks passed.
 - Three independent scoped source re-reviews found no blocking issue. The navigation reviewer separately reviewed the test correction and browser-discovered focus delta. Reports are in the companion review directory.
 - Connected Edge preview at 375×812: menu rendered with internal Close; reverse Tab wrapped to Support; forward Tab returned to Close; Escape closed and focused the toggle. At 1280×900, the final correction closed the menu, restored scrolling, and focused Home, including a settled-state recheck.
 - The same preview showed no idle video elements and a loaded approved still image. Opening the Guide showed a source-less, non-autoplay welcome player with the existing poster. The welcome action/Stop were tested in isolation; audible playback was not triggered in the browser.
