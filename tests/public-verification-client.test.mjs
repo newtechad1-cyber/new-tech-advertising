@@ -650,4 +650,3 @@ test('Contact saved diagnostics have the same confirmed-save owner and never lab
   await other.invoke('ntaUnifiedIntake', { submission_type: 'free_audit_request' });
   assert.deepEqual(other.google.map(e => e[1]), ['inquiry_saved']);
 });
-
