@@ -201,7 +201,7 @@ const MessageBubble = ({ message, onSpeak, isSpeaking }) => {
 export default function YourDigitalGrowthGuide() {
   const [isOpen, setIsOpen] = useState(false);
   const [showHomeWelcome, setShowHomeWelcome] = useState(false);
-  const [isAvatarMinimized, setIsAvatarMinimized] = useState(false);
+  const [isAvatarMinimized, setIsAvatarMinimized] = useState(() => typeof window !== 'undefined' && window.innerWidth < 640);
   const [authStep] = useState('chat');
   const [messages, setMessages] = useState([{
     id: 'welcome',
@@ -966,7 +966,7 @@ export default function YourDigitalGrowthGuide() {
               "fixed z-50",
               showHomeWelcome && location.pathname === '/'
                 ? "left-3 right-3 top-[7rem] flex flex-col items-end sm:left-auto sm:right-6 sm:top-[7.5rem]"
-                : "bottom-8 right-6 flex flex-col items-end"
+                : "bottom-3 right-3 flex flex-col items-end sm:bottom-8 sm:right-6"
             )}
           >
             <div
@@ -1044,13 +1044,14 @@ export default function YourDigitalGrowthGuide() {
                   >
                     <Maximize2 className="h-3.5 w-3.5" />
                   </button>
-                  <span className="mt-1 max-w-[9rem] pr-1 text-right text-[10px] font-semibold leading-tight text-slate-100 drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]">What would you like to talk through?</span>
-                  <span className="max-w-[9rem] pr-1 text-right text-[9px] leading-tight text-slate-300 drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]">Start with whatever is on your mind.</span>
+                  <span className="mt-1 max-w-[5rem] rounded-md bg-slate-950 px-1.5 py-1 text-center text-[9px] font-semibold leading-tight text-slate-100">Your Digital Growth Guide</span>
                 </div>
               ) : (
                 <div className="flex flex-col items-end">
-                  <span className="mb-1 max-w-[13rem] pr-2 text-right text-sm font-semibold leading-tight text-slate-100 drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]">What would you like to talk through?</span>
-                  <span className="mb-1 max-w-[13rem] pr-2 text-right text-[10px] leading-tight text-slate-300 drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]">Start with whatever is on your mind.</span>
+                  <div className="mb-2 max-w-[13rem] rounded-xl bg-slate-950 px-3 py-2 text-right shadow-lg">
+                    <span className="block text-sm font-semibold leading-tight text-slate-100">What would you like to talk through?</span>
+                    <span className="mt-1 block text-[10px] leading-tight text-slate-300">Start with whatever is on your mind.</span>
+                  </div>
                   <div className="relative">
                     <button
                       type="button"
