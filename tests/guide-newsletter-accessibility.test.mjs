@@ -12,7 +12,7 @@ let nextInstance = 0;
 // Exercise the actual component handlers and dialog configuration without a
 // browser, network, recording or paid provider. Radix owns Tab/Escape handling;
 // real keyboard/focus checks must also be recorded from the rendered preview.
-function harness(path, { width = 1024, invoke = async () => { throw new Error('Unexpected provider call'); } } = {}) {
+function harness(path, { width = 1024, storageThrows = false, componentName = 'default', invoke = async () => { throw new Error('Unexpected provider call'); } } = {}) {
   const slots = [];
   const pendingEffects = [];
   const listeners = new Map();
@@ -23,6 +23,8 @@ function harness(path, { width = 1024, invoke = async () => { throw new Error('U
   let timerId = 0;
   const focusHistory = [];
   const dragStarts = [];
+  const navigations = [];
+  const modules = new Map();
   const focusable = label => ({
     isConnected: true,
     focus() { focusHistory.push(label); document.activeElement = this; },
@@ -40,6 +42,8 @@ function harness(path, { width = 1024, invoke = async () => { throw new Error('U
   };
   const react = {
     useState: state,
+    useMemo: factory => factory(),
+    useCallback: callback => callback,
     useRef(initial) {
       const index = cursor++;
       if (!(index in slots)) slots[index] = { current: initial };
@@ -59,15 +63,15 @@ function harness(path, { width = 1024, invoke = async () => { throw new Error('U
     },
   };
   const store = {
-    getItem: key => storage.get(key) ?? null,
-    setItem: (key, value) => storage.set(key, value),
-    removeItem: key => storage.delete(key),
+    getItem: key => { if (storageThrows) throw new Error('Storage denied'); return storage.get(key) ?? null; },
+    setItem: (key, value) => { if (storageThrows) throw new Error('Storage denied'); return storage.set(key, value); },
+    removeItem: key => { if (storageThrows) throw new Error('Storage denied'); return storage.delete(key); },
   };
   const setTimer = callback => { timers.set(++timerId, callback); return timerId; };
   const clearTimer = id => timers.delete(id);
   const window = {
     innerWidth: width,
-    location: { pathname: '/contact', href: 'https://example.test/contact' },
+    location: { pathname: '/contact', href: 'https://example.test/contact', search: '', origin: 'https://example.test' },
     sessionStorage: store,
     setTimeout: setTimer,
     addEventListener: document.addEventListener,
@@ -76,7 +80,7 @@ function harness(path, { width = 1024, invoke = async () => { throw new Error('U
   const context = {
     exports: {}, document, window, localStorage: store, sessionStorage: store,
     setTimeout: setTimer, clearTimeout: clearTimer, clearInterval: clearTimer,
-    cancelAnimationFrame() {}, Date, URL, console, crypto: { randomUUID: () => 'test-id' },
+    cancelAnimationFrame() {}, Date, URL, URLSearchParams, console: { ...console, error() {}, warn() {}, log() {} }, crypto: { randomUUID: () => 'test-id' },
     require(name) {
       if (name === 'react') return react;
       if (name === 'react/jsx-runtime') return require(name);
@@ -85,27 +89,40 @@ function harness(path, { width = 1024, invoke = async () => { throw new Error('U
         motion: new Proxy({}, { get: (_, key) => String(key) }),
         AnimatePresence: 'AnimatePresence', useDragControls: () => ({ start: event => dragStarts.push(event) }),
       };
-      if (name === 'react-router-dom') return { useLocation: () => ({ pathname: '/contact' }), useNavigate: () => () => {} };
+      if (name === 'react-router-dom') return { Link: 'a', useLocation: () => ({ pathname: '/contact' }), useNavigate: () => target => navigations.push(target) };
+      if (name === '@/lib/browserStorage' || name === './browserStorage') return loadModule('src/lib/browserStorage.js');
+      if (name === '@/lib/journeyMemory') return loadModule('src/lib/journeyMemory.js');
+      if (name === '@/lib/growth-guide/handoff') return loadModule('src/lib/growth-guide/handoff.js');
       if (name === '@/lib/publicVerification') return { invokeVerifiedPublicFunction: invoke };
       if (name === '@/lib/contentJourney') return { contentContext: () => null };
       if (name === '@/lib/utils') return { cn: (...parts) => parts.filter(part => typeof part === 'string').join(' ') };
       if (name === '@/components/ui/input') return { Input: 'input' };
       if (name === '@/components/ui/button') return { Button: 'button' };
+      if (name === '@/components/ui/label') return { Label: 'label' };
       return new Proxy({ __esModule: true, default: () => null }, { get: (target, key) => target[key] ?? (() => null) });
     },
   };
-  const compiled = ts.transpileModule(readFileSync(path, 'utf8'), {
+  function loadModule(filename) {
+    if (modules.has(filename)) return modules.get(filename);
+    const exports = {};
+    modules.set(filename, exports);
+    const compiled = ts.transpileModule(readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } });
+    vm.runInNewContext(compiled.outputText, { ...context, exports });
+    return exports;
+  }
+  const componentSource = readFileSync(path, 'utf8') + (componentName === 'default' ? '' : '\nexports.' + componentName + ' = ' + componentName + ';');
+  const compiled = ts.transpileModule(componentSource, {
     compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   });
   vm.runInNewContext(compiled.outputText, context);
   return {
     render(props = {}) {
       cursor = 0;
-      const tree = context.exports.default(props);
+      const tree = context.exports[componentName](props);
       while (pendingEffects.length) pendingEffects.shift()();
       return tree;
     },
-    document, listeners, timers, storage, focusHistory, focusable, dragStarts,
+    document, window, listeners, timers, storage, focusHistory, focusable, dragStarts, navigations, loadModule,
   };
 }
 function nodes(node) {
@@ -258,3 +275,155 @@ test('Newsletter errors and successful signup are announced; consent payload sta
   assert.equal(calls[0][1].create_delivery_request, false);
   assert.ok(find(tree, n => n.props?.role === 'status'));
 });
+
+// The same handler harness covers failure boundaries exposed by the full-site
+// audit. Every provider response below is mocked; no request leaves this test.
+function fillVisibleInputs(h, props = {}) {
+  let tree = h.render(props);
+  const inputs = nodes(tree).filter(n => n.type === 'input' && n.props.onChange && n.props.tabIndex !== -1 && !['hidden', 'checkbox'].includes(n.props.type));
+  for (let index = 0; index < inputs.length; index++) {
+    const current = nodes(tree).filter(n => n.type === 'input' && n.props.onChange && n.props.tabIndex !== -1 && !['hidden', 'checkbox'].includes(n.props.type))[index];
+    const value = current.props.type === 'email' ? 'test@example.test' : current.props.type === 'tel' ? '5555550100' : current.props.type === 'url' ? 'https://example.test' : 'Test business';
+    current.props.onChange({ target: { value } });
+    tree = h.render(props);
+  }
+  return tree;
+}
+
+test('optional storage retains current-tab state and removal even when persistence is denied', () => {
+  const h = harness(newsletterPath, { storageThrows: true });
+  const cache = h.loadModule('src/lib/browserStorage.js');
+  assert.equal(cache.readBrowserStorage('sessionStorage', 'credential'), null);
+  assert.equal(cache.writeBrowserStorage('sessionStorage', 'credential', 'current-tab-token'), false);
+  assert.equal(cache.readBrowserStorage('sessionStorage', 'credential'), 'current-tab-token');
+  assert.equal(cache.removeBrowserStorage('sessionStorage', 'credential'), false);
+  assert.equal(cache.readBrowserStorage('sessionStorage', 'credential'), null);
+  assert.equal(cache.hasBrowserStorageFailure('sessionStorage'), true);
+  const guide = harness(guidePath, { storageThrows: true });
+  assert.doesNotThrow(() => openGuide(guide), 'blocked browser storage must not crash the global Guide');
+});
+
+test('blocked storage cannot overturn confirmed popup or footer newsletter subscriptions', async () => {
+  for (const path of [newsletterPath, 'src/components/newsletter/NewsletterFooterSection.jsx']) {
+    const calls = [];
+    const h = harness(path, { storageThrows: true, invoke: async (...args) => { calls.push(args); return { data: { success: true } }; } });
+    let tree = path === newsletterPath ? openNewsletter(h) : h.render();
+    find(tree, n => n.type === 'input' && n.props.type === 'email').props.onChange({ target: { value: 'test@example.test' } });
+    tree = h.render();
+    find(tree, n => n.type === 'input' && n.props.type === 'checkbox').props.onChange({ target: { checked: true } });
+    tree = h.render();
+    await find(tree, n => n.type === 'form').props.onSubmit(preventedEvent());
+    tree = h.render();
+    assert.equal(calls.length, 1, path);
+    assert.equal(calls[0][1].consent, true);
+    assert.ok(find(tree, n => n.props?.role === 'status'), path);
+    assert.equal(find(tree, n => n.props?.role === 'alert'), undefined, path);
+  }
+});
+
+for (const spec of [
+  { path: 'src/pages/Rebuild-Intake.jsx' },
+  { path: 'src/pages/CaseStudyDetail.jsx', componentName: 'LeadForm', props: { city: 'Test city', service: 'website-rebuild' } },
+  { path: 'src/components/service-pages/ServicePageLayout.jsx', componentName: 'LeadForm', props: { source: 'test-service' } },
+  { path: 'src/components/restaurant-demo/RestaurantNTASection.jsx', props: { config: { name: 'Test restaurant', city: 'Test city' } } },
+  { path: 'src/components/landing/SignupModal.jsx', props: { isOpen: true, onClose() {} } },
+]) {
+  test('rejected inquiry stays visible and keeps the entered values: ' + spec.path, async () => {
+    let attempts = 0;
+    const h = harness(spec.path, { componentName: spec.componentName, invoke: async () => { attempts++; throw new Error('Mock service unavailable'); } });
+    const props = spec.props || {};
+    let tree = fillVisibleInputs(h, props);
+    const entered = nodes(tree).filter(n => n.type === 'input' && n.props.value).map(n => n.props.value);
+    await find(tree, n => n.type === 'form').props.onSubmit(preventedEvent());
+    tree = h.render(props);
+    assert.equal(attempts, 1, 'the rejection must come from the mocked endpoint');
+    assert.ok(find(tree, n => n.props?.role === 'alert' && /try again/i.test(text(n))));
+    assert.deepEqual(nodes(tree).filter(n => n.type === 'input' && n.props.value).map(n => n.props.value), entered);
+    assert.equal(find(tree, n => n.type === 'button' && n.props.type === 'submit').props.disabled, false);
+  });
+}
+
+test('an accepted advertising inquiry offers a real conversation destination', async () => {
+  const h = harness('src/components/landing/SignupModal.jsx', { invoke: async () => ({ data: { success: true, submission_id: 'mock-submission' } }) });
+  const props = { isOpen: true, onClose() {} };
+  const tree = fillVisibleInputs(h, props);
+  await find(tree, n => n.type === 'form').props.onSubmit(preventedEvent());
+  const done = h.render(props);
+  assert.match(text(done), /Your request is saved/);
+  find(done, n => n.type === 'button' && /Choose a Time with Rick/.test(text(n))).props.onClick();
+  assert.equal(h.window.location.href, '/book-call?source=advertising-inquiry');
+  assert.doesNotMatch(text(done), /onboarding dashboard/i);
+});
+
+test('a confirmed Growth Conversation advances even when both browser stores reject writes', async () => {
+  const h = harness('src/pages/NTAGrowthConversation.jsx', { storageThrows: true, invoke: async () => ({ data: { success: true, submission_id: 'mock-submission' } }) });
+  let tree = h.render();
+  for (const answer of ['Getting Found Online', 'Good, but we want to grow further', 'Consistent, predictable lead flow']) {
+    const choice = find(tree, n => n.type === 'button' && text(n).includes(answer));
+    assert.ok(choice, answer);
+    choice.props.onClick();
+    tree = h.render();
+  }
+  tree = fillVisibleInputs(h);
+  await find(tree, n => n.type === 'form').props.onSubmit(preventedEvent());
+  assert.deepEqual(h.navigations, ['/book-call?source=growth-conversation']);
+  assert.equal(find(h.render(), n => n.props?.role === 'alert'), undefined);
+  const handoff = JSON.parse(h.loadModule('src/lib/browserStorage.js').readBrowserStorage('sessionStorage', 'nta_growth_conversation_handoff'));
+  assert.equal(handoff.submission_id, 'mock-submission');
+});
+
+test('a saved discovery choice survives a failed display refresh and reports resume limits honestly', async () => {
+  const calls = [];
+  const props = {
+    snapshot: {},
+    invoke: async (name) => { calls.push(name); return { session_updates: {} }; },
+    refresh: async () => { throw new Error('Mock refresh unavailable'); },
+    onSaved: () => false,
+    onSchedule() {},
+  };
+  const h = harness('src/components/nta-guide/DiscoveryHandoff.jsx', { storageThrows: true });
+  let tree = h.render(props);
+  find(tree, n => n.type === 'button' && /Save and return later/.test(text(n))).props.onClick();
+  tree = h.render(props);
+  await find(tree, n => n.type === 'form').props.onSubmit(preventedEvent());
+  tree = h.render(props);
+  assert.equal(calls.filter(name => name === 'requestDiscoveryHandoff').length, 1);
+  assert.match(text(tree), /Your next step is saved/);
+  assert.match(text(tree), /keep this tab open/);
+  assert.doesNotMatch(text(tree), /not saved|Please try again/);
+  find(tree, n => n.type === 'button' && text(n) === 'Yes, please').props.onClick();
+  tree = h.render(props);
+  find(tree, n => n.type === 'input' && n.props.type === 'email').props.onChange({ target: { value: 'test@example.test' } });
+  tree = h.render(props);
+  await find(tree, n => n.type === 'form').props.onSubmit(preventedEvent());
+  assert.match(text(h.render(props)), /subscribed to the NTA Journal/);
+});
+
+test('Growth Guide exposes keyboard controls and honest current-tab progress when storage is blocked', () => {
+  const h = harness('src/pages/GrowthGuide.jsx', { storageThrows: true });
+  let tree = h.render();
+  find(tree, n => n.type === 'button' && /Start With My Question/.test(text(n))).props.onClick();
+  tree = h.render();
+  const name = find(tree, n => n.type === 'input');
+  assert.ok(find(tree, n => n.type === 'label' && n.props.htmlFor === name.props.id));
+  name.props.onChange({ target: { value: 'Test' } });
+  tree = h.render();
+  find(tree, n => n.type === 'button' && text(n).includes('Continue')).props.onClick();
+  tree = h.render();
+  find(tree, n => n.type === 'button' && /Local Business Owner/.test(text(n))).props.onClick();
+  tree = h.render();
+  find(tree, n => n.type === 'button' && /Just exploring/.test(text(n))).props.onClick();
+  tree = h.render();
+  assert.equal(nodes(tree).filter(n => n.type === 'main').length, 1);
+  assert.equal(nodes(tree).filter(n => n.type === 'h1').length, 1);
+  assert.match(text(tree), /Your progress is available in this tab/);
+  const cards = nodes(tree).filter(n => typeof n.type === 'function' && n.props?.path);
+  assert.equal(cards.length, 4);
+  for (const card of cards) {
+    const rendered = card.type(card.props);
+    assert.equal(rendered.type, 'a');
+    assert.equal(rendered.props.to, card.props.path);
+  }
+  assert.ok(find(tree, n => n.type === 'button' && n.props['aria-label'] === 'Reset journey'));
+});
+
