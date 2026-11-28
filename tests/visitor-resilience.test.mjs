@@ -130,6 +130,23 @@ test('crossing the desktop breakpoint closes the hidden drawer, unlocks scrollin
   assert.equal(find(tree, n => n.props?.role === 'dialog'), undefined, 'Returning to phone width does not reopen a stale menu');
 });
 
+test('desktop transition recovers focus after CSS hides the drawer without taking focus from another dialog', () => {
+  const h = navigation();
+  open(h);
+  h.document.activeElement = h.document.body;
+  let tree = h.resize(1280);
+  assert.equal(h.document.activeElement, h.elements.get(find(tree, n => n.props?.['aria-label'] === 'New Tech Advertising home')));
+  assert.equal(h.document.body.style.overflow, 'auto');
+
+  const other = navigation();
+  open(other);
+  const otherDialogControl = { insideMenu: false };
+  other.document.activeElement = otherDialogControl;
+  tree = other.resize(1280);
+  assert.equal(other.document.activeElement, otherDialogControl, 'A separate open dialog keeps its focus');
+  assert.equal(find(tree, n => n.props?.role === 'dialog'), undefined);
+});
+
 test('mobile focus wraps through its internal controls and Escape returns to the menu toggle', () => {
   const h = navigation();
   let tree = open(h);
