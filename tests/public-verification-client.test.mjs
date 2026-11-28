@@ -449,13 +449,20 @@ function rebuildIntakeFixture(mode = 'success', overrides = {}) {
   };
   const requests = [];
   const logs = [];
-  const notices = [];
   const changes = [];
+  const state = new Map();
   let stateIndex = 0;
   const useState = initial => {
     const index = stateIndex++;
-    const value = index === 2 ? visitor : typeof initial === 'function' ? initial() : initial;
-    return [value, next => changes.push({ index, value: next })];
+    if (!state.has(index)) {
+      const value = typeof initial === 'function' ? initial() : initial;
+      state.set(index, value && typeof value === 'object' && 'service_type' in value ? visitor : value);
+    }
+    return [state.get(index), next => {
+      const value = typeof next === 'function' ? next(state.get(index)) : next;
+      state.set(index, value);
+      changes.push({ index, value });
+    }];
   };
   const node = (type, props) => ({ type, props: props || {} });
   const generic = new Proxy({ __esModule: true, default: 'Stub' }, {
@@ -466,7 +473,6 @@ function rebuildIntakeFixture(mode = 'success', overrides = {}) {
     if (id === 'react') return { useState };
     if (id === 'react-router-dom') return { Link: 'Link' };
     if (id === '@/utils') return { createPageUrl: () => '/' };
-    if (id === 'sonner') return { toast: { error: text => notices.push(text) } };
     if (id === '@/lib/publicVerification') return {
       async invokeVerifiedPublicFunction(name, payload) {
         requests.push({ name, payload });
@@ -516,7 +522,15 @@ function rebuildIntakeFixture(mode = 'success', overrides = {}) {
     if (typeof value === 'object') return JSON.stringify(value);
     return String(value);
   }).join(' ');
-  return { visitor, requests, logs, notices, changes, submit, logText };
+  const alerts = value => {
+    if (!value || typeof value !== 'object') return [];
+    if (Array.isArray(value)) return value.flatMap(alerts);
+    if (value.props?.role === 'alert') return [value.props.children];
+    return alerts(value.props?.children);
+  };
+  return { visitor, requests, logs, changes, submit, logText,
+    get notices() { stateIndex = 0; return alerts(exports.default()); },
+  };
 }
 
 function assertRebuildVisitorNotLogged(fixture) {
