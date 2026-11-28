@@ -12,7 +12,7 @@ let nextInstance = 0;
 // Exercise the actual component handlers and dialog configuration without a
 // browser, network, recording or paid provider. Radix owns Tab/Escape handling;
 // real keyboard/focus checks must also be recorded from the rendered preview.
-function harness(path, { width = 1024, storageThrows = false, componentName = 'default', invoke = async () => { throw new Error('Unexpected provider call'); } } = {}) {
+function harness(path, { width = 1024, storageThrows = false, reducedMotion = false, componentName = 'default', invoke = async () => { throw new Error('Unexpected provider call'); } } = {}) {
   const slots = [];
   const pendingEffects = [];
   const listeners = new Map();
@@ -87,9 +87,10 @@ function harness(path, { width = 1024, storageThrows = false, componentName = 'd
       if (name === '@radix-ui/react-dialog') return Dialog;
       if (name === 'framer-motion') return {
         motion: new Proxy({}, { get: (_, key) => String(key) }),
-        AnimatePresence: 'AnimatePresence', useDragControls: () => ({ start: event => dragStarts.push(event) }),
+        AnimatePresence: 'AnimatePresence', useReducedMotion: () => reducedMotion, useDragControls: () => ({ start: event => dragStarts.push(event) }),
       };
       if (name === 'react-router-dom') return { Link: 'a', useLocation: () => ({ pathname: '/contact' }), useNavigate: () => target => navigations.push(target) };
+      if (name === '@/config/brandAssets') return loadModule('src/config/brandAssets.js');
       if (name === '@/lib/browserStorage' || name === './browserStorage') return loadModule('src/lib/browserStorage.js');
       if (name === '@/lib/journeyMemory') return loadModule('src/lib/journeyMemory.js');
       if (name === '@/lib/growth-guide/handoff') return loadModule('src/lib/growth-guide/handoff.js');
@@ -172,7 +173,8 @@ test('Guide videos stay outside keyboard navigation while playback buttons remai
     assert.equal(node.props.tabIndex, -1);
   }
   const avatar = harness('src/components/nta-guide/RickGrowthGuideAvatar.jsx').render({ decorative: true });
-  assert.equal(find(avatar, n => n.type === 'video').props.tabIndex, -1);
+  assert.equal(find(avatar, n => n.type === 'video'), undefined);
+  assert.equal(find(avatar, n => n.type === 'img').props.alt, '');
   assert.ok(find(tree, n => n.type === 'button' && /Hear Rick/.test(text(n))));
 });
 
@@ -425,5 +427,47 @@ test('Growth Guide exposes keyboard controls and honest current-tab progress whe
     assert.equal(rendered.props.to, card.props.path);
   }
   assert.ok(find(tree, n => n.type === 'button' && n.props['aria-label'] === 'Reset journey'));
+});
+
+test('closed Guide and header render the existing lightweight artwork without an autoplay movie', () => {
+  for (const width of [375, 1440]) {
+    const h = harness(guidePath, { width });
+    const closed = h.render();
+    assert.equal(nodes(closed).filter(n => n.type === 'video').length, 0);
+    assert.ok(find(closed, n => n.type === 'img' && n.props.src === '/brand/rick-animated-digital-growth-guide.webp'));
+    const avatar = harness('src/components/nta-guide/RickGrowthGuideAvatar.jsx').render();
+    assert.equal(nodes(avatar).filter(n => n.type === 'video').length, 0);
+    assert.ok(find(avatar, n => n.type === 'img' && n.props.src === '/brand/rick-animated-digital-growth-guide.webp'));
+  }
+  const reduced = harness('src/components/nta-guide/RickGrowthGuideAvatar.jsx', { reducedMotion: true }).render();
+  assert.equal(find(reduced, n => n.type === 'img').props.animate, undefined);
+});
+
+test('Guide requests the welcome movie only after the explicit welcome action and never loops it', async () => {
+  const h = harness(guidePath);
+  let tree = openGuide(h);
+  const player = find(tree, n => n.type === 'video');
+  assert.ok(player);
+  assert.equal(player.props.src, undefined, 'Opening the Guide does not request the movie');
+  assert.equal(player.props.preload, 'none');
+  assert.equal(player.props.autoPlay, false);
+  assert.equal(player.props.loop, false);
+  assert.equal(player.props.poster, '/brand/rick-animated-digital-growth-guide.webp');
+  let plays = 0;
+  const video = { src: '', currentTime: 0, muted: true, loop: true, pause() {},
+    getAttribute(name) { return name === 'src' ? this.src : null; },
+    removeAttribute() {}, async play() { plays++; },
+  };
+  player.ref.current = video;
+  assert.equal(plays, 0);
+  await find(tree, n => n.type === 'button' && /Hear Rick/.test(text(n))).props.onClick();
+  assert.equal(video.src, '/brand/rick-digital-growth-guide-welcome.webm');
+  assert.equal(plays, 1);
+  assert.equal(video.loop, false);
+  assert.equal(video.autoplay, false);
+  tree = h.render();
+  await find(tree, n => n.type === 'button' && /Stop welcome/.test(text(n))).props.onClick();
+  assert.equal(plays, 1, 'Stop cannot start or duplicate a playback');
+  assert.equal(video.muted, true);
 });
 
