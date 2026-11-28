@@ -129,7 +129,7 @@ export default function SignupModal({ isOpen, onClose, submissionType, offerType
                 <div className="space-y-4">
                   <Button
                     onClick={() => window.location.href = checkoutUrl}
-                    className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-6 text-lg rounded-xl"
+                    className="w-full whitespace-normal h-auto bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-6 text-lg rounded-xl"
                   >
                     Choose a Time with Rick
                     <ArrowRight className="ml-2 w-5 h-5" />
@@ -161,7 +161,7 @@ export default function SignupModal({ isOpen, onClose, submissionType, offerType
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="p-8 space-y-6">
+              <form onSubmit={handleSubmit} className="p-5 sm:p-8 space-y-6">
                 {formError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{formError}</p>}
                 <div>
                   <Label htmlFor="service" className="text-slate-700 font-medium">
@@ -281,7 +281,7 @@ export default function SignupModal({ isOpen, onClose, submissionType, offerType
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white py-6 text-lg rounded-xl shadow-lg group"
+                  className="w-full whitespace-normal h-auto bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white py-6 text-lg rounded-xl shadow-lg group"
                 >
                   {isSubmitting ? (
                     <>

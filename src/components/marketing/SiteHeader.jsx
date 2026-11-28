@@ -34,7 +34,7 @@ export default function SiteHeader() {
   return (
     <div className="sticky top-0 z-50">
       {/* Big logo banner with nav inside */}
-      <div className={`transition-all duration-200 ${scrolled ? 'bg-blue-700/98 backdrop-blur shadow-lg' : ''}`}
+      <div className={`transition-all duration-200 ${scrolled ? 'bg-blue-700/[0.98] backdrop-blur shadow-lg' : ''}`}
         style={{ background: scrolled ? undefined : 'linear-gradient(135deg, #1d4ed8, #2563eb)' }}>
 
         {/* Logo row */}
