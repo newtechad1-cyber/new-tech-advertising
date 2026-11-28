@@ -1,6 +1,7 @@
 import { useState, useEffect, useId, useRef } from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { invokeVerifiedPublicFunction } from '@/lib/publicVerification';
+import { readBrowserStorage, writeBrowserStorage } from '@/lib/browserStorage';
 
 function getFunctionError(error, fallback) {
   return error?.response?.data?.error || error?.data?.error || error?.message || fallback;
@@ -23,8 +24,8 @@ export default function NewsletterPopup() {
   const [pageLoadTs] = useState(() => Date.now());
 
   useEffect(() => {
-    const isSubscribed = localStorage.getItem('nta_newsletter_subscribed');
-    const dismissedAt = localStorage.getItem('nta_newsletter_dismissed');
+    const isSubscribed = readBrowserStorage('localStorage', 'nta_newsletter_subscribed');
+    const dismissedAt = readBrowserStorage('localStorage', 'nta_newsletter_dismissed');
 
     if (isSubscribed) return;
 
@@ -63,7 +64,7 @@ export default function NewsletterPopup() {
   }, []);
 
   const handleClose = () => {
-    localStorage.setItem('nta_newsletter_dismissed', Date.now().toString());
+    writeBrowserStorage('localStorage', 'nta_newsletter_dismissed', Date.now().toString());
     setShow(false);
   };
 
@@ -107,7 +108,7 @@ export default function NewsletterPopup() {
       }
 
       setStatus('success');
-      localStorage.setItem('nta_newsletter_subscribed', 'true');
+      writeBrowserStorage('localStorage', 'nta_newsletter_subscribed', 'true');
     } catch (error) {
       setErrorMessage(getFunctionError(error, 'Something went wrong — please try again.'));
       setStatus('error');
