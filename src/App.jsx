@@ -1,6 +1,7 @@
 // Public production entry point: the private app remains at app.newtechadvertising.com.
 import React, { useEffect, useRef } from 'react';
 import { Toaster } from '@/components/ui/toaster';
+import { Toaster as SonnerToaster } from '@/components/ui/sonner';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { queryClientInstance } from '@/lib/query-client';
@@ -287,6 +288,7 @@ export default function App() {
             </ExperienceProvider>
           </Router>
           <Toaster />
+          <SonnerToaster position="top-center" richColors closeButton />
         </NTADataProvider>
       </QueryClientProvider>
     </AuthProvider>
