@@ -3,6 +3,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { motion, AnimatePresence, useDragControls } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { invokeVerifiedPublicFunction, getVisitorVerificationToken } from '@/lib/publicVerification';
+import { readBrowserStorage, writeBrowserStorage, removeBrowserStorage } from '@/lib/browserStorage';
 import { contentContext, followUpPath, guideQuestion } from '@/lib/contentJourney';
 import { appParams } from '@/lib/app-params';
 import { X, Send, Loader2, AlertCircle, Zap, ChevronRight, Brain, Mic, MicOff, RotateCcw, Phone, MessageSquare, Mail, Volume2, VolumeX, Minimize2, Maximize2 } from 'lucide-react';
@@ -681,7 +682,7 @@ export default function YourDigitalGrowthGuide() {
   const textLink = `sms:${RICK_PHONE_DIGITS}?body=${encodeURIComponent(textMessage)}`;
 
   const exitDiscovery = () => {
-    sessionStorage.removeItem(DISCOVERY_STORAGE_KEY);
+    removeBrowserStorage('sessionStorage', DISCOVERY_STORAGE_KEY);
     setDiscoveryCreds(null);
     setDiscoveryMode(false);
   };
@@ -689,10 +690,10 @@ export default function YourDigitalGrowthGuide() {
   const startFreshConversation = () => {
     cancelVoiceInput();
     if (discoveryCreds?.session_id) {
-      sessionStorage.removeItem(`nta_discovery_asked_${discoveryCreds.session_id}`);
+      removeBrowserStorage('sessionStorage', `nta_discovery_asked_${discoveryCreds.session_id}`);
     }
-    sessionStorage.removeItem(DISCOVERY_STORAGE_KEY);
-    localStorage.removeItem(SAVED_DISCOVERY_STORAGE_KEY);
+    removeBrowserStorage('sessionStorage', DISCOVERY_STORAGE_KEY);
+    removeBrowserStorage('localStorage', SAVED_DISCOVERY_STORAGE_KEY);
     setDiscoveryCreds(null);
     setDiscoveryMode(false);
     setMessages([{
@@ -718,16 +719,17 @@ export default function YourDigitalGrowthGuide() {
 
   const rememberSavedDiscovery = sessionUpdates => {
     const saved = { ...discoveryCreds, expires_at: sessionUpdates?.expires_at || discoveryCreds?.expires_at };
-    localStorage.setItem(SAVED_DISCOVERY_STORAGE_KEY, JSON.stringify(saved));
-    sessionStorage.setItem(DISCOVERY_STORAGE_KEY, JSON.stringify(saved));
+    const canResumeLater = writeBrowserStorage('localStorage', SAVED_DISCOVERY_STORAGE_KEY, JSON.stringify(saved));
+    writeBrowserStorage('sessionStorage', DISCOVERY_STORAGE_KEY, JSON.stringify(saved));
     setDiscoveryCreds(saved);
+    return canResumeLater;
   };
 
   useEffect(() => {
     try {
       // Only resume a discovery that is active in this browser tab. A saved
       // session must never make a later visit unexpectedly open an old chat.
-      const saved = sessionStorage.getItem(DISCOVERY_STORAGE_KEY);
+      const saved = readBrowserStorage('sessionStorage', DISCOVERY_STORAGE_KEY);
       if (!saved) return;
 
       const parsed = JSON.parse(saved);
@@ -736,10 +738,10 @@ export default function YourDigitalGrowthGuide() {
         setDiscoveryCreds(parsed);
         setDiscoveryMode(true);
       } else {
-        sessionStorage.removeItem(DISCOVERY_STORAGE_KEY);
+        removeBrowserStorage('sessionStorage', DISCOVERY_STORAGE_KEY);
       }
     } catch {
-      sessionStorage.removeItem(DISCOVERY_STORAGE_KEY);
+      removeBrowserStorage('sessionStorage', DISCOVERY_STORAGE_KEY);
     }
   }, []);
 
@@ -813,7 +815,7 @@ export default function YourDigitalGrowthGuide() {
         expires_at: creds.expires_at
       };
 
-      sessionStorage.setItem(DISCOVERY_STORAGE_KEY, JSON.stringify(storedCreds));
+      writeBrowserStorage('sessionStorage', DISCOVERY_STORAGE_KEY, JSON.stringify(storedCreds));
       setDiscoveryCreds(storedCreds);
       setDiscoveryMode(true);
 
