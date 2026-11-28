@@ -164,8 +164,8 @@ test('saved inquiry measurement excludes customer details and deduplicates confi
     phone: '5551234567', notes: 'Private message', source_url: '/?email=private@example.invalid' };
   await fixture.invoke('ntaUnifiedIntake', payload);
   await fixture.invoke('ntaUnifiedIntake', payload);
-  assert.equal(fixture.analytics.length, 1);
-  assert.equal(fixture.google.length, 1);
+  assert.deepEqual(fixture.analytics.map(e => e.eventName), ['inquiry_saved', 'contact_form_saved']);
+  assert.deepEqual(fixture.google.map(e => e[1]), ['inquiry_saved', 'contact_form_saved']);
   assert.deepEqual(JSON.parse(JSON.stringify(fixture.analytics[0])), {
     eventName: 'inquiry_saved', properties: { form_type: 'contact', site_surface: 'public' },
   });
@@ -208,8 +208,8 @@ for (const option of ['analyticsThrows', 'analyticsRejects', 'googleThrows']) {
     const fixture = setup('success', { [option]: true, result: { success: true, submission_id: 'saved-1' } });
     const response = await fixture.invoke('ntaUnifiedIntake', { submission_type: 'contact' });
     assert.equal(response.data.submission_id, 'saved-1');
-    assert.equal(fixture.analytics.length, 1);
-    assert.equal(fixture.google.length, 1);
+    assert.deepEqual(fixture.analytics.map(e => e.eventName), ['inquiry_saved', 'contact_form_saved']);
+    assert.deepEqual(fixture.google.map(e => e[1]), ['inquiry_saved', 'contact_form_saved']);
     await new Promise(resolve => setImmediate(resolve));
   });
 }
@@ -637,6 +637,17 @@ test('a caller cannot manufacture a funnel event from an arbitrary identifier or
     submission_type: 'contact',
     raw_payload: { lead_path: 'website_leads_question', content_context: { path: '/knowledge/questions/private-example', title: 'private@example.invalid' } },
   });
-  assert.deepEqual(fixture.google.map(event => event[1]), ['inquiry_saved']);
+  assert.deepEqual(fixture.google.map(event => event[1]), ['inquiry_saved', 'contact_form_saved']);
   assert.doesNotMatch(JSON.stringify(fixture.google), /private@example|lead_path/);
 });
+test('Contact saved diagnostics have the same confirmed-save owner and never label other inquiries as Contact', async () => {
+  const contact = setup('success', { result: { success: true, submission_id: 'private-receipt' } });
+  await contact.invoke('ntaUnifiedIntake', { submission_type: 'contact', name: 'Private Name', notes: 'Private question' });
+  await contact.invoke('ntaUnifiedIntake', { submission_type: 'contact' });
+  assert.deepEqual(contact.google.map(e => e[1]), ['inquiry_saved', 'contact_form_saved']);
+  assert.doesNotMatch(JSON.stringify([contact.google, contact.analytics]), /private-receipt|Private/);
+  const other = setup('success', { result: { success: true, submission_id: 'other-receipt' } });
+  await other.invoke('ntaUnifiedIntake', { submission_type: 'free_audit_request' });
+  assert.deepEqual(other.google.map(e => e[1]), ['inquiry_saved']);
+});
+
