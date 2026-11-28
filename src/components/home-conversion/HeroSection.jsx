@@ -109,7 +109,7 @@ export default function HeroSection() {
           </button>
         </div>
 
-        <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-slate-500">Understanding comes before technology. You can explore without pressure, and you do not have to understand any NTA system before getting a useful answer.</p>
+        <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-slate-400">Understanding comes before technology. You can explore without pressure, and you do not have to understand any NTA system before getting a useful answer.</p>
       </div>
     </section>
   );
