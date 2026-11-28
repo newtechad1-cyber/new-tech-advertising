@@ -125,7 +125,10 @@ export default function MarketingNav() {
     const desktop = window.matchMedia('(min-width: 1280px)');
     const synchronizeMenu = () => {
       if (desktop.matches) {
-        const focusWasInMenu = mobileMenuRef.current?.contains(document.activeElement);
+        const menu = mobileMenuRef.current;
+        // Hiding the drawer at this breakpoint can move focus to body before
+        // the media-query callback runs. Keep that keyboard path visible too.
+        const focusWasInMenu = menu && (menu.contains(document.activeElement) || document.activeElement === document.body);
         setMobileOpen(false);
         setMobileExpanded(null);
         if (focusWasInMenu) homeLinkRef.current?.focus({ preventScroll: true });
