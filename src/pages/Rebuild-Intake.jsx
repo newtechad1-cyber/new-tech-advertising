@@ -6,7 +6,6 @@ import { ArrowRight, CheckCircle, Building2, Mail, Phone, User, Globe, Wrench } 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { toast } from 'sonner';
 import SEOHead from '@/components/shared/SEOHead';
 
 const LOGO_URL = 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/691f41a18de4a7f498c8f884/45ced7207_nta_logo_header_1600x320.png';
@@ -22,6 +21,7 @@ const PAGE_COUNTS = ['1–10', '11–20', '21–50', '50+'];
 export default function RebuildIntake() {
   const [step, setStep] = useState(1); // 1=form, 2=success
   const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState('');
 
   // Detect source from URL param e.g. ?source=mason-city or ?source=website-rebuild-service
   const urlParams = new URLSearchParams(window.location.search);
@@ -42,9 +42,10 @@ export default function RebuildIntake() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (submitting) return; // prevent double-submit
+    setFormError('');
 
     if (!form.name || !form.email || !form.business_name || !form.phone || !form.website) {
-      toast.error('Please fill in all required fields.');
+      setFormError('Please fill in all required fields.');
       return;
     }
 
@@ -99,7 +100,7 @@ export default function RebuildIntake() {
       setStep(2);
     } catch {
       console.error('[RebuildIntake] Submit failed.');
-      toast.error('Something went wrong sending your request. Please try again or call us at 641-420-8816.');
+      setFormError('Something went wrong sending your request. Please try again or call us at 641-420-8816.');
     } finally {
       setSubmitting(false);
     }
@@ -299,6 +300,7 @@ export default function RebuildIntake() {
                 className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" />
             </div>
 
+            {formError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{formError}</p>}
             <Button type="submit" disabled={submitting} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 h-auto text-base rounded-xl">
               {submitting ? 'Submitting…' : 'Request My Free Quote'}
               {!submitting && <ArrowRight className="w-5 h-5 ml-2" />}
