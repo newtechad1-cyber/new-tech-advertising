@@ -49,9 +49,9 @@ export default function CanonCollectionView({ collectionSlug }) {
     return (
       <>
         <MarketingNav />
-        <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+        <main id="main-content" tabIndex={-1} className="min-h-screen bg-slate-950 flex items-center justify-center scroll-mt-16 focus:outline-none">
           <Loader2 className="w-8 h-8 text-cyan-400 animate-spin" />
-        </div>
+        </main>
       </>
     );
   }
@@ -60,14 +60,14 @@ export default function CanonCollectionView({ collectionSlug }) {
     return (
       <>
         <MarketingNav />
-        <div className="min-h-screen bg-slate-950 flex items-center justify-center text-white">
+        <main id="main-content" tabIndex={-1} className="min-h-screen bg-slate-950 flex items-center justify-center text-white scroll-mt-16 focus:outline-none">
           <div className="text-center">
             <h1 className="text-2xl font-black mb-4">Collection Not Found</h1>
             <Link to="/canon" className="text-cyan-400 hover:underline text-sm">
               ← Back to Canon
             </Link>
           </div>
-        </div>
+        </main>
       </>
     );
   }
@@ -86,7 +86,7 @@ export default function CanonCollectionView({ collectionSlug }) {
       />
       <MarketingNav />
 
-      <div className="min-h-screen bg-slate-950 text-white">
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-slate-950 text-white scroll-mt-16 focus:outline-none">
         {/* Header */}
         <section className="pt-24 pb-8 px-6">
           <div className="max-w-3xl mx-auto">
@@ -157,7 +157,7 @@ export default function CanonCollectionView({ collectionSlug }) {
             />
           </div>
         </section>
-      </div>
+      </main>
       <SiteFooter />
     </>
   );

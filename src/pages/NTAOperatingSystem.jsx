@@ -120,6 +120,7 @@ export default function NTAOperatingSystem() {
         serviceData={DIGITAL_GROWTH_OFFICE_SERVICE}
       />
       <MarketingNav />
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 scroll-mt-16 focus:outline-none">
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 overflow-hidden">
@@ -560,6 +561,7 @@ export default function NTAOperatingSystem() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </div>
   );

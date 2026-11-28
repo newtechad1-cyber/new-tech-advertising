@@ -115,13 +115,13 @@ export default function RebuildIntake() {
 
   if (step === 2) {
     return (
-      <div className="min-h-screen bg-white flex flex-col items-center justify-center p-4">
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-white flex flex-col items-center justify-center p-4 scroll-mt-16 focus:outline-none">
         {seoHead}
         <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
           <CheckCircle className="w-10 h-10 text-emerald-600" />
         </div>
         
-        <h2 className="text-3xl font-black text-slate-900 mb-4 text-center">Got It! We're Reviewing Your Project.</h2>
+        <h1 className="text-3xl font-black text-slate-900 mb-4 text-center">Got It! We're Reviewing Your Project.</h1>
         <p className="text-slate-600 text-lg mb-8 max-w-lg mx-auto text-center">
           We'll scope your rebuild and send a detailed quote. Want to speed things up?
         </p>
@@ -177,7 +177,7 @@ export default function RebuildIntake() {
             ← Back to home
           </Link>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -196,7 +196,7 @@ export default function RebuildIntake() {
         </div>
       </header>
 
-      <div className="flex-1 p-4 py-10">
+      <main id="main-content" tabIndex={-1} className="flex-1 p-4 py-10 scroll-mt-16 focus:outline-none">
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
           {/* Left: What happens */}
           <div>
@@ -308,7 +308,7 @@ export default function RebuildIntake() {
             <p className="text-center text-slate-500 text-xs">Free quote · No commitment · Response in 1–2 business days</p>
           </form>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

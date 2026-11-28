@@ -13,6 +13,7 @@ export default function POVCollection() {
         description="Understand the experience, principles, and business philosophy behind New Tech Advertising through this curated six-article journey."
       />
       <MarketingNav />
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 scroll-mt-16 focus:outline-none">
 
       {/* Header */}
       <section className="pt-32 pb-16 px-6 relative overflow-hidden">
@@ -173,6 +174,7 @@ export default function POVCollection() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </div>
   );

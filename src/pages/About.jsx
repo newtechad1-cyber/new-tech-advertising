@@ -24,6 +24,7 @@ export default function About() {
         description="Meet Rick Hesse, founder of New Tech Advertising. Learn how decades of business, advertising, sales, and technology experience shaped NTA's practical AI method."
       />
       <MarketingNav />
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 scroll-mt-16 focus:outline-none">
 
       {/* ── 1. HERO ─────────────────────────────────────────── */}
       <section className="relative bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 overflow-hidden">
@@ -528,6 +529,7 @@ export default function About() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </div>
   );

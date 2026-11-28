@@ -141,6 +141,7 @@ export default function ServicePageLayout({
   return (
     <div className="bg-white min-h-screen">
       <MarketingNav />
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 scroll-mt-16 focus:outline-none">
 
       {/* Hero */}
       <section className="bg-slate-900 text-white pt-24 pb-16 px-6">
@@ -263,6 +264,7 @@ export default function ServicePageLayout({
         </div>
       </div>
 
+      </main>
       <SiteFooter />
     </div>
   );
