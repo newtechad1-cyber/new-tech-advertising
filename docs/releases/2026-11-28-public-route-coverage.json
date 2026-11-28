@@ -14,7 +14,7 @@
   },
   "coverageDefinitions": {
     "production": "Required release gate verified each canonical route is indexable and has matching generated HTML and canonical metadata. A SPA HTTP 200 alone was not treated as page proof.",
-    "baselineBrowser": "All 55 pre-existing core canonical destinations rendered real content and correct canonical URLs in connected Edge. Image observations cover loaded images only.",
+    "baselineBrowser": "All 55 pre-existing core destinations rendered real content in connected Edge: 50 structured checks covered canonical URLs and already-loaded images; five earlier interactive checks covered the remaining routes.",
     "familyReview": "Knowledge, Journal, Growth Show, Learning Center and Business Planning Guide use governed data/templates and generated-output checks, with representative browser journeys; individual article interactions were not all manually clicked.",
     "staticLinks": "Independent read-only scan classified 646 static internal links in 373 public import-closure files. Routes, intentional redirects, public resources and data-backed hashes were distinguished.",
     "notTested": "No live form submission, email delivery, booking, purchase, microphone recording or fresh external-provider transaction was performed."
