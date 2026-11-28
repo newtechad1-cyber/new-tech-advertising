@@ -1,6 +1,5 @@
-import { motion } from 'framer-motion';
-
-const RICK_WELCOME_VIDEO_URL = '/brand/rick-digital-growth-guide-welcome.webm';
+import { motion, useReducedMotion } from 'framer-motion';
+import { RICK_GUIDE_IMAGE_URL } from '@/config/brandAssets';
 
 export default function RickGrowthGuideAvatar({
   guideMotion = 'idle',
@@ -8,6 +7,7 @@ export default function RickGrowthGuideAvatar({
   label = 'Your Digital Growth Guide',
   decorative = false,
 }) {
+  const reduceMotion = useReducedMotion();
   const motionByState = {
     hello: { y: [0, -7, 0], rotate: [0, -1.5, 0], transition: { duration: 1.1, repeat: 1 } },
     listening: { y: [0, -2, 0], transition: { duration: 1.8, repeat: Infinity, ease: 'easeInOut' } },
@@ -24,15 +24,14 @@ export default function RickGrowthGuideAvatar({
       aria-hidden={decorative || undefined}
     >
       {!decorative && <span className="sr-only">{label}</span>}
-      <motion.video
-        src={RICK_WELCOME_VIDEO_URL}
-        tabIndex={-1}
-        muted
-        autoPlay
-        loop
-        playsInline
+      <motion.img
+        src={RICK_GUIDE_IMAGE_URL}
+        alt=""
+        width={1920}
+        height={1080}
+        decoding="async"
         aria-hidden="true"
-        animate={motionByState[guideMotion] || motionByState.idle}
+        animate={reduceMotion ? undefined : (motionByState[guideMotion] || motionByState.idle)}
         className="h-full w-full object-cover object-center drop-shadow-[0_14px_18px_rgba(0,0,0,0.38)]"
       />
     </div>
