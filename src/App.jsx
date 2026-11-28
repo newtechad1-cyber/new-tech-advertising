@@ -168,6 +168,11 @@ const LEGACY_PUBLIC_REDIRECTS = {
   '/TheHiddenCostOfOutdatedMarketing': '/hidden-cost-of-outdated-marketing',
   '/SocialMediaRochesterMN': '/ai-social-media',
   '/book-a-call': '/book-call',
+  // Retired industry cards now continue to relevant reviewed questions.
+  '/industries/small-local': '/knowledge/questions/how-do-i-market-a-local-service-business',
+  '/industries/service-trades': '/knowledge/questions/how-can-ai-help-with-customer-follow-up',
+  '/industries/professionals': '/knowledge/questions/how-can-ai-use-knowledge-already-inside-my-company',
+  '/industries/nonprofits': '/knowledge/questions/how-can-ai-help-me-keep-track-of-several-projects',
 };
 
 function LegacyBookingRedirect() {
