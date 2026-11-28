@@ -161,9 +161,14 @@ for (const name of ['startDiscoverySession', 'submitPublicTrialSignup', 'submitR
 test('saved inquiry measurement excludes customer details and deduplicates confirmed IDs', async () => {
   const fixture = setup('success', { result: { success: true, submission_id: 'saved-123' } });
   const payload = { submission_type: 'contact', name: 'Private Name', email: 'private@example.invalid',
-    phone: '5551234567', notes: 'Private message', source_url: '/?email=private@example.invalid' };
+    phone: '5551234567', notes: 'Private message', source_url: '/?email=private@example.invalid',
+    intake_request_id: 'b34567ab-1234-4abc-8def-123456789abc' };
   await fixture.invoke('ntaUnifiedIntake', payload);
   await fixture.invoke('ntaUnifiedIntake', payload);
+  const submissions = fixture.requests.filter(request => !request.payload.verification_config);
+  assert.equal(submissions.length, 2);
+  assert.ok(submissions.every(request => request.payload.intake_request_id === payload.intake_request_id));
+  assert.notEqual(submissions[0].payload.verification_token, submissions[1].payload.verification_token);
   assert.deepEqual(fixture.analytics.map(e => e.eventName), ['inquiry_saved', 'contact_form_saved']);
   assert.deepEqual(fixture.google.map(e => e[1]), ['inquiry_saved', 'contact_form_saved']);
   assert.deepEqual(JSON.parse(JSON.stringify(fixture.analytics[0])), {
@@ -172,6 +177,8 @@ test('saved inquiry measurement excludes customer details and deduplicates confi
   assert.deepEqual(JSON.parse(JSON.stringify(fixture.google[0])), [
     'event', 'inquiry_saved', { page_location: 'https://newtechadvertising.com/contact', page_referrer: '', form_type: 'contact', site_surface: 'public' },
   ]);
+  assert.ok(!JSON.stringify([fixture.analytics, fixture.google]).includes(payload.intake_request_id));
+  assert.doesNotMatch(JSON.stringify([fixture.analytics, fixture.google]), /intake_request_id|saved-123/);
 });
 
 for (const result of [{ success: true }, { submission_id: 'saved-1' }, { success: true, submission_id: '' }]) {

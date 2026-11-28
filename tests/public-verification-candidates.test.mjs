@@ -24,7 +24,7 @@ const validPayloads = {
     email: 'unit-test@example.invalid', publication_title: 'The NTA Journal',
     publication_tag: 'nta-journal', create_delivery_request: false, consent: true,
   },
-  ntaUnifiedIntake: { email: 'unit-test@example.invalid', name: 'Test Visitor', submission_type: 'contact' },
+  ntaUnifiedIntake: { email: 'unit-test@example.invalid', name: 'Test Visitor', submission_type: 'contact', intake_request_id: 'b34567ab-1234-4abc-8def-123456789abc' },
 };
 function setup(name, { env = settings, user = null, result = {}, networkError = false, authError = false, intakeError = false, crossAppError = null, crossAppErrorData = null, crossAppErrorMessage = 'Unauthorized', crossAppResult = { success: true } } = {}) {
   const source = readFileSync(path.join(root, 'base44/functions', name, 'entry.ts'), 'utf8')
@@ -338,6 +338,7 @@ test('ntaUnifiedIntake: verified proof forwards only the normalized public intak
   const call = fixture.stats.crossAppCalls[0];
   assert.equal(call.appId, '6a7215451eb90dc843a94546');
   assert.equal(call.name, 'ntaUnifiedIntake');
+  assert.equal(call.payload.intake_request_id, validPayloads.ntaUnifiedIntake.intake_request_id);
   assert.equal(call.payload.name, 'Test Visitor');
   assert.equal(call.payload.source_system, 'website');
   assert.equal(call.payload.source_url, '/contact');
@@ -477,6 +478,56 @@ test('ntaUnifiedIntake: Core 4xx errors expose only allowlisted visitor messages
     }
     assert.equal(fixture.stats.crossAppCalls.length, 1);
     assert.equal(fixture.stats.provider, 1);
+  }
+});
+
+test('ntaUnifiedIntake: legacy callers can omit the optional request identity', async () => {
+  const fixture = setup('ntaUnifiedIntake');
+  const response = await fixture.request({
+    email: 'unit-test@example.invalid', submission_type: 'contact', verification_token: 'legacy-proof',
+  });
+  assert.equal(response.status, 200);
+  assert.equal(fixture.stats.crossAppCalls.length, 1);
+  assert.equal(Object.hasOwn(fixture.stats.crossAppCalls[0].payload, 'intake_request_id'), false);
+});
+
+test('ntaUnifiedIntake: supplied request identities must be exact canonical UUID v4 values before forwarding', async () => {
+  const validId = validPayloads.ntaUnifiedIntake.intake_request_id;
+  for (const invalidId of [
+    '', ' ', null, false, 123, [], {}, validId.toUpperCase(), ' ' + validId, validId + '\n',
+    validId.replace('-4abc-', '-1abc-'), validId.replace('-8def-', '-7def-'), validId.replaceAll('-', ''),
+  ]) {
+    const fixture = setup('ntaUnifiedIntake');
+    const response = await fixture.request({
+      ...validPayloads.ntaUnifiedIntake, intake_request_id: invalidId, verification_token: 'invalid-id-proof',
+    });
+    assert.equal(response.status, 400, 'Rejected invalid request identity: ' + JSON.stringify(invalidId));
+    assert.deepEqual(await response.json(), { code: 'NTA_INPUT_INVALID', error: 'Please check your information and try again.' });
+    assert.equal(fixture.stats.provider, 1, 'Identity validation does not bypass visitor verification');
+    assert.equal(fixture.stats.effects, 0, 'Invalid identities never reach Core or write data');
+  }
+});
+
+test('ntaUnifiedIntake: only the exact Core 409 intake conflict maps to the fixed request-identity conflict', async () => {
+  for (const [status, code, expectedStatus, expectedCode] of [
+    [409, 'NTA_INTAKE_REQUEST_CONFLICT', 409, 'NTA_INTAKE_REQUEST_CONFLICT'],
+    [409, 'NTA_INTAKE_REQUEST_CONFLICT-extra', 409, 'NTA_REQUEST_CONFLICT'],
+    [500, 'NTA_INTAKE_REQUEST_CONFLICT', 502, 'NTA_INTAKE_UNAVAILABLE'],
+  ]) {
+    const fixture = setup('ntaUnifiedIntake', {
+      crossAppError: status,
+      crossAppErrorData: { code, error: 'Private customer details', submission_id: 'private-receipt', debug: 'private-debug' },
+      crossAppErrorMessage: 'Private upstream failure',
+    });
+    const response = await fixture.request({ ...validPayloads.ntaUnifiedIntake, verification_token: 'conflict-proof' });
+    assert.equal(response.status, expectedStatus);
+    const body = await response.json();
+    assert.equal(body.code, expectedCode);
+    assert.deepEqual(Object.keys(body).sort(), ['code', 'error']);
+    assert.doesNotMatch(JSON.stringify(body), /Private|private-receipt|private-debug/);
+    assert.doesNotMatch(fixture.stats.errorLogs.join(' '), /Private|private-receipt|private-debug/);
+    assert.equal(fixture.stats.provider, 1);
+    assert.equal(fixture.stats.crossAppCalls.length, 1);
   }
 });
 

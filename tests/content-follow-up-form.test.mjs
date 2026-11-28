@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { webcrypto } from 'node:crypto';
 import vm from 'node:vm';
 import test from 'node:test';
 import ts from 'typescript';
@@ -14,6 +15,11 @@ const code = ts.transpileModule(readFileSync('src/pages/Contact.jsx', 'utf8'), {
 function harness(invoke, draftQuestion = '', options = {}) {
   const events = [];
   const effects = [];
+  const storageCalls = [];
+  const storage = {
+    getItem(key) { storageCalls.push(['read', key]); return null; },
+    setItem(key, value) { storageCalls.push(['write', key, value]); },
+  };
   const slots = [];
   let cursor = 0;
   const state = initial => {
@@ -35,6 +41,8 @@ function harness(invoke, draftQuestion = '', options = {}) {
   const context = {
     exports: {},
     URLSearchParams, Date,
+    crypto: Object.hasOwn(options, 'crypto') ? options.crypto : webcrypto,
+    localStorage: storage, sessionStorage: storage,
     window: { location: { pathname: '/contact', search, href: 'https://newtechadvertising.com/contact' + search } },
     document: { referrer: '' },
     console: { error() {} },
@@ -50,7 +58,7 @@ function harness(invoke, draftQuestion = '', options = {}) {
   };
   vm.runInNewContext(code, context);
   const render = () => { cursor = 0; return context.exports.default(); };
-  return { render, events, effects };
+  return { render, events, effects, storageCalls };
 }
 
 function nodes(node) {
@@ -115,6 +123,93 @@ test('an unconfirmed response or failed request preserves the message and displa
     assert.ok(find(tree, node => node.props?.role === 'alert'));
     assert.equal(find(tree, node => node.props?.id === 'contact-message').props.value, 'Keep my question.');
     assert.doesNotMatch(text(tree), /Your request is saved/);
+  }
+});
+
+test('Contact keeps one request identity through verification cancellation, uncertainty, and edits without automatic retry', async () => {
+  const requestId = 'b34567ab-1234-4abc-8def-123456789abc';
+  let generated = 0;
+  const calls = [];
+  const failures = ['Verification cancelled.', 'Response lost.', 'NTA_INTAKE_REQUEST_CONFLICT'];
+  const h = harness(async (name, payload) => {
+    calls.push({ name, payload });
+    throw new Error(failures[calls.length - 1]);
+  }, '', { crypto: { randomUUID() { generated++; return requestId; } } });
+  let tree = h.render();
+  find(tree, node => node.props?.id === 'contact-message').props.onChange({ target: { value: 'Original question.' } });
+  tree = h.render();
+  assert.equal(generated, 0, 'Rendering and editing do not allocate an inquiry identity');
+  await submit(tree);
+  assert.equal(calls.length, 1, 'Verification cancellation does not trigger an automatic retry');
+  await submit(h.render());
+  assert.equal(calls.length, 2, 'An uncertain response does not trigger an automatic retry');
+  tree = h.render();
+  find(tree, node => node.props?.id === 'contact-message').props.onChange({ target: { value: 'Revised question.' } });
+  tree = h.render();
+  find(tree, node => node.props?.name === 'preferred_contact' && node.props.value === 'text').props.onChange();
+  await submit(h.render());
+  assert.equal(generated, 1);
+  assert.equal(calls.length, 3);
+  assert.ok(calls.every(call => call.payload.intake_request_id === requestId));
+  assert.match(calls[2].payload.notes, /Revised question/);
+  assert.equal(calls[2].payload.raw_payload.preferred_contact, 'text');
+  assert.equal(calls[2].payload.raw_payload.consent_scope, 'Reply to this request; newsletter subscription is separate.');
+  tree = h.render();
+  assert.equal(find(tree, node => node.props?.id === 'contact-message').props.value, 'Revised question.');
+  assert.match(text(find(tree, node => node.props?.role === 'alert')), /could not confirm.*before trying again/);
+  assert.doesNotMatch(text(tree), /Your request is saved/);
+  assert.deepEqual(h.storageCalls, [], 'Identity and draft stay out of browser storage');
+  assert.ok(!JSON.stringify(h.events).includes(requestId), 'Request identity stays out of diagnostics');
+});
+
+test('Contact allocates a different identity only after the visitor explicitly starts another saved message', async () => {
+  const ids = ['b34567ab-1234-4abc-8def-123456789abc', 'b34567ab-1234-4abc-8def-123456789abd'];
+  let generated = 0;
+  const calls = [];
+  const h = harness(async (name, payload) => {
+    calls.push(payload);
+    return { data: { success: true, submission_id: 'mock-saved-' + calls.length } };
+  }, '', { crypto: { randomUUID() { return ids[generated++]; } } });
+  await submit(h.render());
+  let tree = h.render();
+  assert.match(text(tree), /Your request is saved/);
+  assert.equal(generated, 1);
+  find(tree, node => /Send Another Message/.test(text(node)) && typeof node.props?.onClick === 'function').props.onClick();
+  tree = h.render();
+  assert.equal(generated, 1, 'A new identity is generated on submit, not while opening the form');
+  await submit(tree);
+  assert.deepEqual(calls.map(payload => payload.intake_request_id), ids);
+  assert.equal(generated, 2);
+  assert.deepEqual(h.storageCalls, []);
+});
+
+test('Contact can create a canonical UUID v4 with secure random bytes when randomUUID is unavailable', async () => {
+  let entropyCalls = 0;
+  const calls = [];
+  const h = harness(async (name, payload) => {
+    calls.push(payload);
+    return { data: { success: true, submission_id: 'mock-fallback' } };
+  }, '', { crypto: { getRandomValues(bytes) {
+    entropyCalls++;
+    assert.equal(bytes.byteLength, 16);
+    for (let index = 0; index < bytes.length; index++) bytes[index] = index;
+    return bytes;
+  } } });
+  await submit(h.render());
+  assert.equal(entropyCalls, 1);
+  assert.equal(calls[0].intake_request_id, '00010203-0405-4607-8809-0a0b0c0d0e0f');
+});
+
+test('Contact never submits without secure request identity generation', async () => {
+  for (const crypto of [undefined, {}, { getRandomValues() { throw new Error('Entropy unavailable.'); } }]) {
+    let calls = 0;
+    const h = harness(async () => { calls++; }, 'Keep this draft.', { crypto });
+    await submit(h.render());
+    const tree = h.render();
+    assert.equal(calls, 0);
+    assert.equal(find(tree, node => node.props?.id === 'contact-message').props.value, 'Keep this draft.');
+    assert.match(text(find(tree, node => node.props?.role === 'alert')), /could not confirm.*before trying again/);
+    assert.deepEqual(h.storageCalls, []);
   }
 });
 

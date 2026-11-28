@@ -12,12 +12,26 @@ import MarketingNav from '../components/nav/MarketingNav';
 import SiteFooter from '../components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
 
+function createIntakeRequestId() {
+  const secureCrypto = globalThis.crypto;
+  if (typeof secureCrypto?.randomUUID === 'function') return secureCrypto.randomUUID();
+  if (typeof secureCrypto?.getRandomValues !== 'function') {
+    throw new Error('Secure request identity is unavailable.');
+  }
+  const bytes = secureCrypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, value => value.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
 export default function Contact() {
   const location = useLocation();
   const context = contextFromSearch(location.search);
   const [preference, setPreference] = useState('email');
   const [errorMessage, setErrorMessage] = useState('');
   const submissionLock = useRef(false);
+  const intakeRequestId = useRef(null);
   const [formData, setFormData] = useState({
     name: '',
     business_name: '',
@@ -68,6 +82,7 @@ export default function Contact() {
   };
 
   const startAnotherMessage = () => {
+    intakeRequestId.current = null;
     followUpStarted.current = false;
     contactProblemStages.current.clear();
     focusFormAfterReset.current = true;
@@ -84,6 +99,9 @@ export default function Contact() {
     setErrorMessage('');
 
     try {
+      // Keep the same identity after cancellation, uncertainty, or edits. Core
+      // binds it to the saved content; only an explicit new message resets it.
+      if (!intakeRequestId.current) intakeRequestId.current = createIntakeRequestId();
       const params = new URLSearchParams(window.location.search);
       const sourceCampaign = params.get('utm_campaign') || params.get('campaign') || '';
       const followUp = followUpDetails({ message: formData.message, context, preference });
@@ -92,6 +110,7 @@ export default function Contact() {
       // The server also creates the compatibility Lead record that powers the
       // existing direct email alert, with complete source details.
       const response = await invokeVerifiedPublicFunction('ntaUnifiedIntake', {
+        intake_request_id: intakeRequestId.current,
         submission_type: 'contact',
         offer_type: 'consultation',
         mapping_confidence: 'hardcoded',
