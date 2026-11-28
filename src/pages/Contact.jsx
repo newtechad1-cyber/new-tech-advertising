@@ -231,7 +231,7 @@ export default function Contact() {
                   <Input
                     type="text"
                     required
-                    id="contact-name" value={formData.name}
+                    id="contact-name" name="name" autoComplete="name" value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Your name"
                   />
@@ -256,7 +256,7 @@ export default function Contact() {
                     <Input
                       type="email"
                       required={preference === 'email'}
-                      id="contact-email" value={formData.email}
+                      id="contact-email" name="email" autoComplete="email" value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="your@email.com"
                     />
@@ -268,7 +268,7 @@ export default function Contact() {
                     <Input
                       type="tel"
                       required={preference !== 'email'}
-                      id="contact-phone" value={formData.phone}
+                      id="contact-phone" name="tel" autoComplete="tel" value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="(555) 123-4567"
                     />

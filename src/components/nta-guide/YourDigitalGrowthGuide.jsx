@@ -3,6 +3,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { motion, AnimatePresence, useDragControls } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { invokeVerifiedPublicFunction, getVisitorVerificationToken } from '@/lib/publicVerification';
+import { readBrowserStorage, writeBrowserStorage, removeBrowserStorage } from '@/lib/browserStorage';
 import { contentContext, followUpPath, guideQuestion } from '@/lib/contentJourney';
 import { appParams } from '@/lib/app-params';
 import { X, Send, Loader2, AlertCircle, Zap, ChevronRight, Brain, Mic, MicOff, RotateCcw, Phone, MessageSquare, Mail, Volume2, VolumeX, Minimize2, Maximize2 } from 'lucide-react';
@@ -201,7 +202,7 @@ const MessageBubble = ({ message, onSpeak, isSpeaking }) => {
 export default function YourDigitalGrowthGuide() {
   const [isOpen, setIsOpen] = useState(false);
   const [showHomeWelcome, setShowHomeWelcome] = useState(false);
-  const [isAvatarMinimized, setIsAvatarMinimized] = useState(false);
+  const [isAvatarMinimized, setIsAvatarMinimized] = useState(() => typeof window !== 'undefined' && window.innerWidth < 640);
   const [authStep] = useState('chat');
   const [messages, setMessages] = useState([{
     id: 'welcome',
@@ -681,7 +682,7 @@ export default function YourDigitalGrowthGuide() {
   const textLink = `sms:${RICK_PHONE_DIGITS}?body=${encodeURIComponent(textMessage)}`;
 
   const exitDiscovery = () => {
-    sessionStorage.removeItem(DISCOVERY_STORAGE_KEY);
+    removeBrowserStorage('sessionStorage', DISCOVERY_STORAGE_KEY);
     setDiscoveryCreds(null);
     setDiscoveryMode(false);
   };
@@ -689,10 +690,10 @@ export default function YourDigitalGrowthGuide() {
   const startFreshConversation = () => {
     cancelVoiceInput();
     if (discoveryCreds?.session_id) {
-      sessionStorage.removeItem(`nta_discovery_asked_${discoveryCreds.session_id}`);
+      removeBrowserStorage('sessionStorage', `nta_discovery_asked_${discoveryCreds.session_id}`);
     }
-    sessionStorage.removeItem(DISCOVERY_STORAGE_KEY);
-    localStorage.removeItem(SAVED_DISCOVERY_STORAGE_KEY);
+    removeBrowserStorage('sessionStorage', DISCOVERY_STORAGE_KEY);
+    removeBrowserStorage('localStorage', SAVED_DISCOVERY_STORAGE_KEY);
     setDiscoveryCreds(null);
     setDiscoveryMode(false);
     setMessages([{
@@ -718,16 +719,17 @@ export default function YourDigitalGrowthGuide() {
 
   const rememberSavedDiscovery = sessionUpdates => {
     const saved = { ...discoveryCreds, expires_at: sessionUpdates?.expires_at || discoveryCreds?.expires_at };
-    localStorage.setItem(SAVED_DISCOVERY_STORAGE_KEY, JSON.stringify(saved));
-    sessionStorage.setItem(DISCOVERY_STORAGE_KEY, JSON.stringify(saved));
+    const canResumeLater = writeBrowserStorage('localStorage', SAVED_DISCOVERY_STORAGE_KEY, JSON.stringify(saved));
+    writeBrowserStorage('sessionStorage', DISCOVERY_STORAGE_KEY, JSON.stringify(saved));
     setDiscoveryCreds(saved);
+    return canResumeLater;
   };
 
   useEffect(() => {
     try {
       // Only resume a discovery that is active in this browser tab. A saved
       // session must never make a later visit unexpectedly open an old chat.
-      const saved = sessionStorage.getItem(DISCOVERY_STORAGE_KEY);
+      const saved = readBrowserStorage('sessionStorage', DISCOVERY_STORAGE_KEY);
       if (!saved) return;
 
       const parsed = JSON.parse(saved);
@@ -736,10 +738,10 @@ export default function YourDigitalGrowthGuide() {
         setDiscoveryCreds(parsed);
         setDiscoveryMode(true);
       } else {
-        sessionStorage.removeItem(DISCOVERY_STORAGE_KEY);
+        removeBrowserStorage('sessionStorage', DISCOVERY_STORAGE_KEY);
       }
     } catch {
-      sessionStorage.removeItem(DISCOVERY_STORAGE_KEY);
+      removeBrowserStorage('sessionStorage', DISCOVERY_STORAGE_KEY);
     }
   }, []);
 
@@ -813,7 +815,7 @@ export default function YourDigitalGrowthGuide() {
         expires_at: creds.expires_at
       };
 
-      sessionStorage.setItem(DISCOVERY_STORAGE_KEY, JSON.stringify(storedCreds));
+      writeBrowserStorage('sessionStorage', DISCOVERY_STORAGE_KEY, JSON.stringify(storedCreds));
       setDiscoveryCreds(storedCreds);
       setDiscoveryMode(true);
 
@@ -966,7 +968,7 @@ export default function YourDigitalGrowthGuide() {
               "fixed z-50",
               showHomeWelcome && location.pathname === '/'
                 ? "left-3 right-3 top-[7rem] flex flex-col items-end sm:left-auto sm:right-6 sm:top-[7.5rem]"
-                : "bottom-8 right-6 flex flex-col items-end"
+                : "bottom-3 right-3 flex flex-col items-end sm:bottom-8 sm:right-6"
             )}
           >
             <div
@@ -1044,13 +1046,14 @@ export default function YourDigitalGrowthGuide() {
                   >
                     <Maximize2 className="h-3.5 w-3.5" />
                   </button>
-                  <span className="mt-1 max-w-[9rem] pr-1 text-right text-[10px] font-semibold leading-tight text-slate-100 drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]">What would you like to talk through?</span>
-                  <span className="max-w-[9rem] pr-1 text-right text-[9px] leading-tight text-slate-300 drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]">Start with whatever is on your mind.</span>
+                  <span className="mt-1 max-w-[5rem] rounded-md bg-slate-950 px-1.5 py-1 text-center text-[9px] font-semibold leading-tight text-slate-100">Your Digital Growth Guide</span>
                 </div>
               ) : (
                 <div className="flex flex-col items-end">
-                  <span className="mb-1 max-w-[13rem] pr-2 text-right text-sm font-semibold leading-tight text-slate-100 drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]">What would you like to talk through?</span>
-                  <span className="mb-1 max-w-[13rem] pr-2 text-right text-[10px] leading-tight text-slate-300 drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]">Start with whatever is on your mind.</span>
+                  <div className="mb-2 max-w-[13rem] rounded-xl bg-slate-950 px-3 py-2 text-right shadow-lg">
+                    <span className="block text-sm font-semibold leading-tight text-slate-100">What would you like to talk through?</span>
+                    <span className="mt-1 block text-[10px] leading-tight text-slate-300">Start with whatever is on your mind.</span>
+                  </div>
                   <div className="relative">
                     <button
                       type="button"

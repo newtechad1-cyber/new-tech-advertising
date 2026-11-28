@@ -4,15 +4,17 @@ import { getSeoMetadata } from "@/config/seoMetadata";
 import { clearStalePageSchemas } from "@/lib/seoSchema";
 import { installPublicIntentTracking, trackPublicPageView } from "@/lib/publicTracking";
 
-function upsertMeta(name, content) {
+function upsertMeta(name, content, isProperty = false) {
   if (!content) return;
-  let element = document.head.querySelector('meta[name="' + name + '"]');
+  const attribute = isProperty ? "property" : "name";
+  let element = document.head.querySelector('meta[' + attribute + '="' + name + '"]');
   if (!element) {
     element = document.createElement("meta");
-    element.setAttribute("name", name);
+    element.setAttribute(attribute, name);
     document.head.appendChild(element);
   }
   element.setAttribute("content", content);
+  element.setAttribute("data-route-meta", "true");
 }
 
 export default function RouteMeta() {
@@ -23,6 +25,12 @@ export default function RouteMeta() {
     clearStalePageSchemas(document, metadata.canonical);
     document.title = metadata.title;
     upsertMeta("description", metadata.description);
+    // Defaults also cover public pages without a page-level SEOHead.
+    upsertMeta("og:title", metadata.title, true);
+    upsertMeta("og:description", metadata.description, true);
+    upsertMeta("og:url", metadata.canonical, true);
+    upsertMeta("twitter:title", metadata.title);
+    upsertMeta("twitter:description", metadata.description);
     upsertMeta(
       "robots",
       metadata.noIndex

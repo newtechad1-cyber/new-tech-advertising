@@ -92,9 +92,9 @@ export default function CanonExplorer() {
     return (
       <>
         <MarketingNav />
-        <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+        <main id="main-content" tabIndex={-1} className="min-h-screen bg-slate-950 flex items-center justify-center scroll-mt-16 focus:outline-none">
           <Loader2 className="w-8 h-8 text-cyan-400 animate-spin" />
-        </div>
+        </main>
       </>
     );
   }
@@ -108,7 +108,7 @@ export default function CanonExplorer() {
       />
       <MarketingNav />
 
-      <div className="min-h-screen bg-slate-950 text-white">
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-slate-950 text-white scroll-mt-16 focus:outline-none">
         {/* Hero */}
         <section className="pt-24 pb-12 px-6">
           <div className="max-w-5xl mx-auto">
@@ -211,7 +211,7 @@ export default function CanonExplorer() {
             </div>
           </div>
         </section>
-      </div>
+      </main>
       <SiteFooter />
     </>
   );

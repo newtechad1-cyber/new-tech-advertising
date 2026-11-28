@@ -21,6 +21,7 @@ export default function Services() {
         description="Connect advertising, customer experience, and everyday operations. Practical growth help for small retailers, online sellers, restaurants, and service businesses."
       />
       <MarketingNav />
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 scroll-mt-16 focus:outline-none">
 
       {/* 1. Hero section */}
       <section className="pt-32 pb-16 px-6">
@@ -404,6 +405,7 @@ export default function Services() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </div>
   );

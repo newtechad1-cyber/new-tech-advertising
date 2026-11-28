@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Compass, Target, Activity, Map, ArrowRight, LayoutDashboard, CheckCircle2, RotateCcw, Briefcase } from 'lucide-react';
 import { getJourneyMemory, updateJourneyMemory, resetJourneyMemory } from '@/lib/journeyMemory';
+import { hasBrowserStorageFailure, readBrowserStorage } from '@/lib/browserStorage';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 
@@ -35,7 +36,7 @@ export default function GrowthGuide() {
 
     // Migrate from old local storage only when it contains a complete,
     // internally consistent journey. Otherwise start fresh.
-    const legacySaved = localStorage.getItem('nta_growth_guide_state');
+    const legacySaved = readBrowserStorage('localStorage', 'nta_growth_guide_state');
     if (legacySaved && memory.guideState.step === 0 && !memory.visitor.name) {
       try {
         return normalizeState(JSON.parse(legacySaved));
@@ -52,6 +53,8 @@ export default function GrowthGuide() {
     });
   });
 
+  const [isProgressPersisted, setIsProgressPersisted] = useState(() => !hasBrowserStorageFailure('localStorage'));
+
   useEffect(() => {
     // Save to Journey Memory layer automatically
     updateJourneyMemory({
@@ -62,6 +65,7 @@ export default function GrowthGuide() {
         focus: state.challenge
       }
     });
+    setIsProgressPersisted(!hasBrowserStorageFailure('localStorage'));
   }, [state]);
 
   const updateState = (updates) => {
@@ -97,7 +101,7 @@ export default function GrowthGuide() {
   ];
 
   const RecommendationCard = ({ title, description, icon: Icon, path }) => (
-    <div onClick={() => navigate(path)} className="bg-slate-900/60 border border-slate-800 p-6 rounded-xl hover:border-blue-500/50 hover:bg-slate-800/80 cursor-pointer transition-all group shadow-lg flex flex-col h-full">
+    <Link to={path} className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400 bg-slate-900/60 border border-slate-800 p-6 rounded-xl hover:border-blue-500/50 hover:bg-slate-800/80 cursor-pointer transition-all group shadow-lg flex flex-col h-full">
       <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-5 text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors">
         <Icon className="w-6 h-6" />
       </div>
@@ -107,7 +111,7 @@ export default function GrowthGuide() {
         <span>Launch Module</span>
         <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
       </div>
-    </div>
+    </Link>
   );
 
   const renderStep = () => {
@@ -154,9 +158,12 @@ export default function GrowthGuide() {
             exit={{ opacity: 0, y: -20 }}
             className="max-w-xl w-full"
           >
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-white mb-4">Let's start with an introduction.</h2>
-            <p className="text-xl text-slate-400 mb-10">What should I call you?</p>
+            <h1 className="text-4xl md:text-5xl font-heading font-bold text-white mb-4">Let's start with an introduction.</h1>
+            <label htmlFor="growth-guide-first-name" className="block text-xl text-slate-400 mb-10">What should I call you?</label>
             <input 
+              id="growth-guide-first-name"
+              name="given-name"
+              autoComplete="given-name"
               type="text" 
               autoFocus 
               value={state.name} 
@@ -184,21 +191,22 @@ export default function GrowthGuide() {
             exit={{ opacity: 0, y: -20 }}
             className="max-w-4xl w-full"
           >
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-white mb-4">Nice to meet you, {state.name}.</h2>
+            <h1 className="text-4xl md:text-5xl font-heading font-bold text-white mb-4">Nice to meet you, {state.name}.</h1>
             <p className="text-xl text-slate-400 mb-10">To make sure I point you in the right direction, tell me a bit about your role.</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {audienceOptions.map(opt => (
-                <div 
+                <button
+                  type="button"
                   key={opt.id} 
                   onClick={() => updateState({ audience: opt.id, step: 3 })}
-                  className="bg-slate-900/60 border border-slate-800 p-6 rounded-xl hover:border-blue-500 hover:bg-slate-800 cursor-pointer transition-all group text-left shadow-lg"
+                  className="bg-slate-900/60 border border-slate-800 p-6 rounded-xl hover:border-blue-500 hover:bg-slate-800 cursor-pointer transition-all group text-left shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400"
                 >
-                  <div className="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center mb-5 text-slate-300 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                  <span className="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center mb-5 text-slate-300 group-hover:bg-blue-500 group-hover:text-white transition-colors">
                     <opt.icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2">{opt.title}</h3>
-                  <p className="text-sm text-slate-400 leading-relaxed">{opt.desc}</p>
-                </div>
+                  </span>
+                  <span className="block text-xl font-bold text-white mb-2">{opt.title}</span>
+                  <span className="block text-sm text-slate-400 leading-relaxed">{opt.desc}</span>
+                </button>
               ))}
             </div>
           </motion.div>
@@ -212,18 +220,19 @@ export default function GrowthGuide() {
             exit={{ opacity: 0, y: -20 }}
             className="max-w-4xl w-full"
           >
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-white mb-4">What is the main question, frustration, or opportunity on your mind right now?</h2>
+            <h1 className="text-4xl md:text-5xl font-heading font-bold text-white mb-4">What is the main question, frustration, or opportunity on your mind right now?</h1>
             <p className="text-xl text-slate-400 mb-10">This helps connect your situation to the most useful NTA knowledge and next step.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {challengeOptions.map(opt => (
-                <div 
+                <button
+                  type="button"
                   key={opt.id} 
                   onClick={() => updateState({ challenge: opt.id, step: 4 })}
-                  className="bg-slate-900/60 border border-slate-800 p-6 rounded-xl hover:border-blue-500 hover:bg-slate-800 cursor-pointer transition-all group text-left shadow-lg"
+                  className="bg-slate-900/60 border border-slate-800 p-6 rounded-xl hover:border-blue-500 hover:bg-slate-800 cursor-pointer transition-all group text-left shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400"
                 >
-                  <h3 className="text-lg font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">{opt.title}</h3>
-                  <p className="text-sm text-slate-400">{opt.desc}</p>
-                </div>
+                  <span className="block text-lg font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">{opt.title}</span>
+                  <span className="block text-sm text-slate-400">{opt.desc}</span>
+                </button>
               ))}
             </div>
           </motion.div>
@@ -237,7 +246,7 @@ export default function GrowthGuide() {
             exit={{ opacity: 0, y: -20 }}
             className="max-w-5xl w-full"
           >
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-white mb-4">Here is a useful path forward.</h2>
+            <h1 className="text-4xl md:text-5xl font-heading font-bold text-white mb-4">Here is a useful path forward.</h1>
             <p className="text-xl text-slate-400 mb-10">Based on what you've shared, the Guide can connect you to learning, discovery, planning, and the Digital Growth Office without treating your situation like a one-size-fits-all package.</p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
@@ -270,9 +279,9 @@ export default function GrowthGuide() {
             <div className="p-5 bg-blue-900/20 border border-blue-800/50 rounded-xl flex items-start space-x-4 max-w-3xl">
               <CheckCircle2 className="w-6 h-6 text-blue-400 mt-0.5 shrink-0" />
               <div>
-                <h4 className="text-white font-bold mb-1">Your progress is safely stored</h4>
+                <h4 className="text-white font-bold mb-1">{isProgressPersisted ? 'Your progress is safely stored' : 'Your progress is available in this tab'}</h4>
                 <p className="text-slate-300 text-sm leading-relaxed">
-                  You can always return to <strong className="text-white">Your Digital Growth Guide™</strong> to find your next step. We'll remember where you left off.
+                  {isProgressPersisted ? <>You can always return to <strong className="text-white">Your Digital Growth Guide™</strong> to find your next step. We'll remember where you left off.</> : 'This browser could not save your progress for a later visit. You can keep exploring here; leave this tab open to keep your place.'}
                 </p>
               </div>
             </div>
@@ -286,16 +295,16 @@ export default function GrowthGuide() {
   return (
     <div className="flex flex-col min-h-screen bg-slate-950 text-slate-50 font-sans relative z-40">
       <MarketingNav />
-      <div className="flex flex-col md:flex-row flex-1 overflow-hidden relative">
+      <main id="main-content" tabIndex={-1} className="flex flex-col md:flex-row flex-1 overflow-hidden relative scroll-mt-16 focus:outline-none">
       
       {/* Sidebar / Timeline */}
       <div className="hidden md:flex w-80 bg-slate-900/30 border-r border-slate-800/50 p-8 flex-col shrink-0 z-10 backdrop-blur-xl">
-        <div className="flex items-center space-x-3 mb-16 mt-4 cursor-pointer hover:opacity-80 transition-opacity" onClick={() => navigate('/')}>
+        <Link to="/" className="flex items-center space-x-3 mb-16 mt-4 hover:opacity-80 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400">
           <div className="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center">
             <Compass className="text-blue-400 w-6 h-6" />
           </div>
           <span className="font-heading font-bold text-xl text-white">NTA Guide™</span>
-        </div>
+        </Link>
         
         <div className="space-y-10 relative flex-1">
           <div className="absolute left-[15px] top-6 bottom-6 w-0.5 bg-slate-800/50 z-0"></div>
@@ -335,11 +344,11 @@ export default function GrowthGuide() {
       <div className="flex-1 flex flex-col relative overflow-y-auto bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-900/10 via-slate-950 to-slate-950">
         {/* Mobile Header */}
         <div className="md:hidden flex items-center justify-between p-6 border-b border-slate-800/50 bg-slate-900/30 backdrop-blur-xl sticky top-0 z-20">
-          <div className="flex items-center space-x-2 cursor-pointer" onClick={() => navigate('/')}>
+          <Link to="/" className="flex items-center space-x-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400">
             <Compass className="text-blue-400 w-5 h-5" />
             <span className="font-heading font-bold text-lg text-white">NTA Guide™</span>
-          </div>
-          <button onClick={resetGuide} className="text-slate-500 hover:text-white">
+          </Link>
+          <button type="button" onClick={resetGuide} aria-label="Reset journey" className="text-slate-500 hover:text-white">
             <RotateCcw className="w-5 h-5" />
           </button>
         </div>
@@ -350,7 +359,7 @@ export default function GrowthGuide() {
           </AnimatePresence>
         </div>
       </div>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

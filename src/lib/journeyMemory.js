@@ -5,6 +5,8 @@
  * Currently uses local storage. Prepared for future CRM synchronization.
  */
 
+import { readBrowserStorage, writeBrowserStorage } from './browserStorage';
+
 const STORAGE_KEY = 'nta_journey_memory';
 
 const defaultMemory = {
@@ -34,7 +36,7 @@ const defaultMemory = {
 
 export const getJourneyMemory = () => {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = readBrowserStorage('localStorage', STORAGE_KEY);
     // Merge nested objects to avoid undefined errors if schema changes
     if (saved) {
       const parsed = JSON.parse(saved);
@@ -63,7 +65,7 @@ export const updateJourneyMemory = (updates) => {
         guideState: { ...current.guideState, ...(updates.guideState || {}) },
         learningProgress: { ...current.learningProgress, ...(updates.learningProgress || {}) }
     };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    writeBrowserStorage('localStorage', STORAGE_KEY, JSON.stringify(updated));
     return updated;
   } catch (error) {
     console.error('Error updating Journey Memory:', error);
@@ -72,7 +74,7 @@ export const updateJourneyMemory = (updates) => {
 };
 
 export const resetJourneyMemory = () => {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultMemory));
+  writeBrowserStorage('localStorage', STORAGE_KEY, JSON.stringify(defaultMemory));
   return { ...defaultMemory };
 };
 

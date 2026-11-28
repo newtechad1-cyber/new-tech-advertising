@@ -120,6 +120,7 @@ export default function OurWork() {
         description="See our work. AI-powered websites, social media campaigns, video production & marketing for small businesses. New Tech Advertising, Mason City IA."
       />
       <MarketingNav />
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 scroll-mt-16 focus:outline-none">
 
       {/* Header */}
       <section className="bg-slate-950 text-white pt-20 pb-16 px-6">
@@ -163,6 +164,7 @@ export default function OurWork() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </div>
   );

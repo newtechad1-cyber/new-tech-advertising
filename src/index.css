@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Keep every skip-link target visible below the shared fixed navigation. */
+#main-content { scroll-margin-top: 4rem; }
+
 
 /* :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;

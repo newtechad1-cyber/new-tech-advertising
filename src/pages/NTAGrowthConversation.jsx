@@ -1,4 +1,5 @@
 import { invokeVerifiedPublicFunction } from '@/lib/publicVerification';
+import { writeBrowserStorage } from '@/lib/browserStorage';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, ChevronRight, ShieldCheck } from 'lucide-react';
@@ -119,8 +120,8 @@ export default function NTAGrowthConversation() {
         saved_at: new Date().toISOString(),
       };
 
-      sessionStorage.setItem('nta_growth_conversation_handoff', JSON.stringify(handoff));
-      localStorage.setItem('nta_growth_conversation_last', JSON.stringify(handoff));
+      writeBrowserStorage('sessionStorage', 'nta_growth_conversation_handoff', JSON.stringify(handoff));
+      writeBrowserStorage('localStorage', 'nta_growth_conversation_last', JSON.stringify(handoff));
 
       try {
         const { addCompletedConversation } = await import('@/lib/journeyMemory');

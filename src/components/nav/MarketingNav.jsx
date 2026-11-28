@@ -29,7 +29,7 @@ const NAV_LINKS = [
       { label: 'Free Business Planning Guide', href: '/business-planning-guide', desc: 'Explore an idea or build a plan through conversation' },
       { label: 'Video Library', href: '/learning-center/videos', desc: 'Watch NTA videos by topic' },
       { label: 'Podcast Library — Listen', href: '/podcasts', desc: 'Listen to complete Growth Show episodes' },
-      { label: 'Books', href: '/books', desc: 'Explore both free business books' },
+      { label: 'Books', href: '/books', desc: 'Explore free practical business books' },
       { label: 'Questions & Answers', href: '/knowledge/questions', desc: 'Start with the question on your mind' },
       { label: 'Practical AI', href: '/practical-ai-for-small-business', desc: 'Practical AI for small businesses' },
       { label: 'Better Business Building Book', href: '/better-business-book', desc: 'A free, practical book for owners' },
@@ -176,7 +176,7 @@ export default function MarketingNav() {
     <>
       <nav
         aria-label="Main website navigation"
-        className="fixed inset-x-0 top-0 z-[100] h-16 isolate border-b border-slate-800 bg-slate-950/98 shadow-lg backdrop-blur"
+        className="fixed inset-x-0 top-0 z-[100] h-16 isolate border-b border-slate-800 bg-slate-950/[0.98] shadow-lg backdrop-blur"
       >
         <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-2 px-4 sm:px-6">
           <Link to="/" className="inline-flex min-w-0 shrink-0" aria-label="New Tech Advertising home">

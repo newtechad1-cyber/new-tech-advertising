@@ -22,11 +22,17 @@ function LeadForm({ source }) {
   const [form, setForm] = useState({ name: '', business: '', website: '', phone: '' });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState('');
   const [pageLoadTs] = useState(() => Date.now());
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.business.trim() || !form.phone.trim()) return;
+    if (submitting) return;
+    setFormError('');
+    if (!form.business.trim() || !form.phone.trim()) {
+      setFormError('Please enter your business name and a phone number or email so Rick can reply.');
+      return;
+    }
     setSubmitting(true);
 
     try {
@@ -62,6 +68,7 @@ function LeadForm({ source }) {
       setSubmitted(true);
     } catch (error) {
       console.error('[ServicePageLayout] Lead submission failed:', error);
+      setFormError('We could not send your request. Please try again or call Rick at 641-420-8816.');
     } finally {
       setSubmitting(false);
     }
@@ -96,6 +103,7 @@ function LeadForm({ source }) {
           />
         </div>
       ))}
+      {formError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{formError}</p>}
       <button
         type="submit"
         disabled={submitting || !form.business.trim()}
@@ -133,6 +141,7 @@ export default function ServicePageLayout({
   return (
     <div className="bg-white min-h-screen">
       <MarketingNav />
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 scroll-mt-16 focus:outline-none">
 
       {/* Hero */}
       <section className="bg-slate-900 text-white pt-24 pb-16 px-6">
@@ -255,6 +264,7 @@ export default function ServicePageLayout({
         </div>
       </div>
 
+      </main>
       <SiteFooter />
     </div>
   );
