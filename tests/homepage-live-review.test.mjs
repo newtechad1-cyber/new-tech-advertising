@@ -37,7 +37,8 @@ test('public Guide retains its current identity and assets with both approved na
   assert.match(hero, /What would you like to talk through\?/);
   assert.match(hero, /Your Digital Growth Guide™/);
   assert.match(guide, /const RICK_WELCOME_VIDEO_URL = '\/brand\/rick-digital-growth-guide-welcome\.webm'/);
-  assert.match(guide, /src=\{RICK_WELCOME_VIDEO_URL\}/);
+  assert.match(guide, /video\.src = RICK_WELCOME_VIDEO_URL/);
+  assert.match(guide, /poster=\{RICK_GUIDE_IMAGE_URL\}/);
   assert.match(guide, /<RickGrowthGuideAvatar\b/);
   assert.match(guide, /<h3[^>]*>Your Digital Growth Guide™<\/h3>/);
   assert.match(guide, /Open Your Digital Growth Guide/);
