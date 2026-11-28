@@ -29,7 +29,7 @@ const NAV_LINKS = [
       { label: 'Free Business Planning Guide', href: '/business-planning-guide', desc: 'Explore an idea or build a plan through conversation' },
       { label: 'Video Library', href: '/learning-center/videos', desc: 'Watch NTA videos by topic' },
       { label: 'Podcast Library — Listen', href: '/podcasts', desc: 'Listen to complete Growth Show episodes' },
-      { label: 'Books', href: '/books', desc: 'Explore both free business books' },
+      { label: 'Books', href: '/books', desc: 'Explore free practical business books' },
       { label: 'Questions & Answers', href: '/knowledge/questions', desc: 'Start with the question on your mind' },
       { label: 'Practical AI', href: '/practical-ai-for-small-business', desc: 'Practical AI for small businesses' },
       { label: 'Better Business Building Book', href: '/better-business-book', desc: 'A free, practical book for owners' },
