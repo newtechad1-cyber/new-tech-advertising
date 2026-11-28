@@ -464,6 +464,9 @@ export default function SEOHead({
     return () => {
       elements.forEach(el => {
         if (typeof el === 'function') { el(); return; }
+        // RouteMeta owns document-level defaults across page transitions.
+        // An old page must not remove tags already updated for its successor.
+        if (el?.getAttribute?.("data-route-meta") === "true") return;
         if (el && el.parentNode) {
           el.parentNode.removeChild(el);
         }
