@@ -155,6 +155,7 @@ const PUBLIC_CORE_REJECTIONS: Record<number, { code: string; error: string }> = 
   422: { code: 'NTA_INPUT_INVALID', error: 'Please check your information and try again.' },
   429: { code: 'NTA_REQUEST_LIMITED', error: 'Too many requests right now. Please try again later.' },
 };
+const INTAKE_REQUEST_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 const REQUEST_WINDOW_MS = 15 * 60 * 1000;
 const REQUEST_LIMIT = 12;
@@ -300,6 +301,7 @@ function normalizePublicPayload(payload) {
     : {};
 
   return {
+    ...(payload.intake_request_id !== undefined ? { intake_request_id: payload.intake_request_id } : {}),
     submission_type: submissionType,
     offer_type: cleanText(payload.offer_type, 100),
     mapping_confidence: cleanText(payload.mapping_confidence, 50),
@@ -406,6 +408,16 @@ Deno.serve(async (req) => {
       if (verificationError) return verificationError;
     }
 
+    // Legacy callers may omit the key. A supplied key must remain exact so a
+    // malformed identity cannot silently become a new, unprotected request.
+    if (Object.prototype.hasOwnProperty.call(incoming, 'intake_request_id') && (
+      typeof incoming.intake_request_id !== 'string'
+      || incoming.intake_request_id.length !== 36
+      || !INTAKE_REQUEST_ID_PATTERN.test(incoming.intake_request_id)
+    )) {
+      return Response.json(PUBLIC_CORE_REJECTIONS[400], { status: 400 });
+    }
+
     const payload = normalizePublicPayload(incoming);
     const elapsedMs = payload.anti_spam.form_started_at
       ? Date.now() - payload.anti_spam.form_started_at
@@ -441,6 +453,12 @@ Deno.serve(async (req) => {
     }
     // Preserve only known, intentional visitor actions. Unknown Core errors
     // are connection failures, not public diagnostic or resource details.
+    if (upstreamStatus === 409 && error?.response?.data?.code === 'NTA_INTAKE_REQUEST_CONFLICT') {
+      return Response.json({
+        code: 'NTA_INTAKE_REQUEST_CONFLICT',
+        error: PUBLIC_CORE_REJECTIONS[409].error,
+      }, { status: 409 });
+    }
     const safeRejection = PUBLIC_CORE_REJECTIONS[upstreamStatus];
     console.error('[public ntaUnifiedIntake] Office intake failed; upstream status:', upstreamStatus || 'unknown');
     if (safeRejection) {
