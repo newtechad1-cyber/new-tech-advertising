@@ -103,6 +103,7 @@ export default function FreeAudit() {
         description="Start a free small-business gap audit to identify what is working, what is missing, and what deserves attention next."
       />
       <MarketingNav />
+      <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-16 focus:outline-none">
 
       <section className="bg-slate-950 text-white pt-24 pb-20 px-6">
         <div className="max-w-4xl mx-auto text-center">
@@ -118,7 +119,11 @@ export default function FreeAudit() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
-              onClick={() => document.getElementById('audit-form').scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => {
+                const target = document.getElementById('audit-form');
+                target?.focus({ preventScroll: true });
+                target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-xl text-lg transition-colors"
             >
               Start Below
@@ -161,9 +166,10 @@ export default function FreeAudit() {
 
           <div
             id="audit-form"
+            tabIndex={-1}
             className={step === 2
-              ? 'bg-white border border-slate-200 rounded-3xl p-6 md:p-10 shadow-xl'
-              : 'bg-white border border-slate-200 rounded-3xl p-8 shadow-xl'}
+              ? 'scroll-mt-24 focus:outline-none bg-white border border-slate-200 rounded-3xl p-6 md:p-10 shadow-xl'
+              : 'scroll-mt-24 focus:outline-none bg-white border border-slate-200 rounded-3xl p-8 shadow-xl'}
           >
             {step === 2 ? (
               <div className="text-center py-2 md:py-4">
@@ -270,28 +276,28 @@ export default function FreeAudit() {
 
                 <div className="space-y-1.5">
                   <Label htmlFor="audit-name" className="text-slate-700 text-sm font-semibold">Full Name <span className="text-red-500">*</span></Label>
-                  <Input required id="audit-name" value={form.name} onChange={e => set('name', e.target.value)} placeholder="Jane Smith" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
+                  <Input required id="audit-name" name="name" autoComplete="name" value={form.name} onChange={e => set('name', e.target.value)} placeholder="Jane Smith" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
                 </div>
 
                 <div className="space-y-1.5">
                   <Label htmlFor="audit-business_name" className="text-slate-700 text-sm font-semibold">Business Name <span className="text-red-500">*</span></Label>
-                  <Input required id="audit-business_name" value={form.business_name} onChange={e => set('business_name', e.target.value)} placeholder="Smith Plumbing" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
+                  <Input required id="audit-business_name" name="organization" autoComplete="organization" value={form.business_name} onChange={e => set('business_name', e.target.value)} placeholder="Smith Plumbing" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
                     <Label htmlFor="audit-email" className="text-slate-700 text-sm font-semibold">Email <span className="text-red-500">*</span></Label>
-                    <Input required type="email" id="audit-email" value={form.email} onChange={e => set('email', e.target.value)} placeholder="jane@business.com" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
+                    <Input required type="email" id="audit-email" name="email" autoComplete="email" value={form.email} onChange={e => set('email', e.target.value)} placeholder="jane@business.com" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
                   </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="audit-phone" className="text-slate-700 text-sm font-semibold">Phone <span className="text-red-500">*</span></Label>
-                    <Input required type="tel" id="audit-phone" value={form.phone} onChange={e => set('phone', e.target.value)} placeholder="(555) 123-4567" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
+                    <Input required type="tel" id="audit-phone" name="tel" autoComplete="tel" value={form.phone} onChange={e => set('phone', e.target.value)} placeholder="(555) 123-4567" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
                   <Label htmlFor="audit-website" className="text-slate-700 text-sm font-semibold">Business Website <span className="text-red-500">*</span></Label>
-                  <Input required type="url" id="audit-website" value={form.website} onChange={e => set('website', e.target.value)} placeholder="https://yourbusiness.com" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
+                  <Input required type="url" id="audit-website" name="url" autoComplete="url" value={form.website} onChange={e => set('website', e.target.value)} placeholder="https://yourbusiness.com" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
                 </div>
 
                 <div className="space-y-1.5">
@@ -329,6 +335,7 @@ export default function FreeAudit() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </div>
   );
