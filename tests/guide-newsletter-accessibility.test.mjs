@@ -470,4 +470,3 @@ test('Guide requests the welcome movie only after the explicit welcome action an
   assert.equal(plays, 1, 'Stop cannot start or duplicate a playback');
   assert.equal(video.muted, true);
 });
-
