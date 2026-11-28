@@ -10,7 +10,7 @@ export default function PrivacyPolicy() {
         description="Read the privacy policy for New Tech Advertising. Learn how we protect your data and information."
       />
       <MarketingNav />
-      <div className="flex-1 max-w-3xl mx-auto px-6 py-12 w-full">
+      <main id="main-content" tabIndex={-1} className="flex-1 max-w-3xl mx-auto px-6 py-12 w-full scroll-mt-16 focus:outline-none">
         <h1 className="text-3xl font-bold mb-2">Privacy Policy</h1>
         <p className="text-slate-500 mb-8">Last updated: October 19, 2026</p>
 
@@ -77,7 +77,7 @@ export default function PrivacyPolicy() {
             <p>If you have questions about this privacy policy, please contact us at <a href="mailto:info@newtechadvertising.com" className="text-blue-600 hover:underline">info@newtechadvertising.com</a> or call <a href="tel:641-420-8816" className="text-blue-600 hover:underline">641-420-8816</a>.</p>
           </section>
         </div>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

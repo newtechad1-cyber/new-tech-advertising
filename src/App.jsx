@@ -1,6 +1,7 @@
 // Public production entry point: the private app remains at app.newtechadvertising.com.
 import React, { useEffect, useRef } from 'react';
 import { Toaster } from '@/components/ui/toaster';
+import { Toaster as SonnerToaster } from '@/components/ui/sonner';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { queryClientInstance } from '@/lib/query-client';
@@ -167,6 +168,11 @@ const LEGACY_PUBLIC_REDIRECTS = {
   '/TheHiddenCostOfOutdatedMarketing': '/hidden-cost-of-outdated-marketing',
   '/SocialMediaRochesterMN': '/ai-social-media',
   '/book-a-call': '/book-call',
+  // Retired industry cards now continue to relevant reviewed questions.
+  '/industries/small-local': '/knowledge/questions/how-do-i-market-a-local-service-business',
+  '/industries/service-trades': '/knowledge/questions/how-can-ai-help-with-customer-follow-up',
+  '/industries/professionals': '/knowledge/questions/how-can-ai-use-knowledge-already-inside-my-company',
+  '/industries/nonprofits': '/knowledge/questions/how-can-ai-help-me-keep-track-of-several-projects',
 };
 
 function LegacyBookingRedirect() {
@@ -287,6 +293,7 @@ export default function App() {
             </ExperienceProvider>
           </Router>
           <Toaster />
+          <SonnerToaster position="top-center" richColors closeButton />
         </NTADataProvider>
       </QueryClientProvider>
     </AuthProvider>

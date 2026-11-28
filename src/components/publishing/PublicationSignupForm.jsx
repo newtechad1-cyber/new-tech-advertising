@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { BookOpen, CheckCircle2, Download, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { invokeVerifiedPublicFunction } from '@/lib/publicVerification';
+import { isPublicMeasurementEnabled } from '@/lib/visitorAttribution';
 
 function getFunctionError(error, fallback) {
   return error?.response?.data?.error || error?.data?.error || error?.message || fallback;
@@ -40,6 +41,7 @@ export default function PublicationSignupForm({
   const update = (field) => (event) => setForm((current) => ({ ...current, [field]: event.target.type === 'checkbox' ? event.target.checked : event.target.value }));
 
   async function trackBookEvent(eventType) {
+    if (!isPublicMeasurementEnabled()) return;
     try {
       base44.analytics.track({
         eventName: `book_${eventType}`,

@@ -1,4 +1,4 @@
-// Public facts for NTA's two free books. Keep identifiers and publication
+// Public facts for NTA's free books. Keep identifiers and publication
 // dates out until an official edition record supplies them.
 export const BOOK_PAGES = [
   {

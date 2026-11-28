@@ -104,6 +104,7 @@ export default function OurStory() {
         description="Discover how Rick Hesse became the first client of the NTA Operating System™ and how New Tech Advertising evolved into a practical AI education and business growth platform."
       />
       <MarketingNav />
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 scroll-mt-16 focus:outline-none">
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 px-6 border-b border-slate-800/50">
@@ -247,6 +248,7 @@ export default function OurStory() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </div>
   );

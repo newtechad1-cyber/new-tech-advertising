@@ -11,7 +11,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ArrowRight, CheckCircle, MapPin, TrendingUp, Users } from 'lucide-react';
-import { toast } from 'sonner';
 
 const SERVICE_LABELS = {
   'streaming-tv': 'Streaming TV Advertising',
@@ -26,12 +25,15 @@ function LeadForm({ city, service }) {
   const [form, setForm] = useState({ business_name: '', city: city || '', phone: '', email: '' });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [formError, setFormError] = useState('');
   const [pageLoadTs] = useState(() => Date.now());
 
   const set = (f, v) => setForm(p => ({ ...p, [f]: v }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
+    setFormError('');
     setLoading(true);
     try {
       // Save the complete submission through NTA Unified Intake
@@ -60,7 +62,7 @@ function LeadForm({ city, service }) {
       // ntaUnifiedIntake already sent the internal notification through info@newtechadvertising.com Gmail.
       setSubmitted(true);
     } catch {
-      toast.error('Something went wrong. Please try again.');
+      setFormError('Something went wrong. Please try again or call Rick at 641-420-8816.');
     } finally {
       setLoading(false);
     }
@@ -98,6 +100,7 @@ function LeadForm({ city, service }) {
         <Input required type="email" value={form.email} onChange={e => set('email', e.target.value)}
           placeholder="you@business.com" className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-500" />
       </div>
+      {formError && <p role="alert" className="rounded-lg border border-red-800 bg-red-950 px-4 py-3 text-sm text-red-100">{formError}</p>}
       <Button type="submit" disabled={loading}
         className="w-full bg-violet-600 hover:bg-violet-500 text-white font-bold h-11">
         {loading ? 'Sending…' : 'Get Results Like This'} <ArrowRight className="w-4 h-4" />

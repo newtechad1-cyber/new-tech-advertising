@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { invokeVerifiedPublicFunction } from '@/lib/publicVerification';
+import { readBrowserStorage, writeBrowserStorage } from '@/lib/browserStorage';
 
 function getFunctionError(error, fallback) {
   return error?.response?.data?.error || error?.data?.error || error?.message || fallback;
@@ -15,7 +16,7 @@ export default function NewsletterFooterSection() {
   const [pageLoadTs] = useState(() => Date.now());
 
   useEffect(() => {
-    if (localStorage.getItem('nta_newsletter_subscribed')) {
+    if (readBrowserStorage('localStorage', 'nta_newsletter_subscribed')) {
       setStatus('success');
     }
   }, []);
@@ -60,7 +61,7 @@ export default function NewsletterFooterSection() {
       }
 
       setStatus('success');
-      localStorage.setItem('nta_newsletter_subscribed', 'true');
+      writeBrowserStorage('localStorage', 'nta_newsletter_subscribed', 'true');
     } catch (error) {
       setErrorMessage(getFunctionError(error, 'Something went wrong — please try again.'));
       setStatus('error');

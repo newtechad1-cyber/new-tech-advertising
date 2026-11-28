@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { toast } from 'sonner';
 import { trackLeadSubmit } from '../analytics/trackingUtils';
 
 // Route → offer_type inference for SignupModal
@@ -32,14 +31,16 @@ export default function SignupModal({ isOpen, onClose, submissionType, offerType
     selectedService: 'complete-marketing'
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState('');
   const [showSuccess, setShowSuccess] = useState(false);
   const [checkoutUrl, setCheckoutUrl] = useState('');
   const [pageLoadTs] = useState(() => Date.now());
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    setFormError('');
     setIsSubmitting(true);
-    console.log('SIGNUP_CLICK', { email: formData.email });
 
     try {
       // Resolve offer_type: prop override > route inference > fallback
@@ -80,23 +81,12 @@ export default function SignupModal({ isOpen, onClose, submissionType, offerType
 
       // ntaUnifiedIntake sends the internal notification through info@newtechadvertising.com Gmail.
 
-      // Preserve UTM parameters
-      const currentParams = new URLSearchParams(window.location.search);
-      const utmParams = new URLSearchParams();
-      for (const [key, value] of currentParams.entries()) {
-        if (key.startsWith('utm_') || key === 'source' || key === 'campaign') {
-          utmParams.append(key, value);
-        }
-      }
-
-      // Set onboarding URL with UTM params
-      const onboardingUrl = window.location.origin + '/onboarding-start' + 
-        (utmParams.toString() ? `?${utmParams.toString()}` : '');
-      setCheckoutUrl(onboardingUrl);
+      // This form saves an inquiry; it does not provision an onboarding account.
+      setCheckoutUrl('/book-call?source=advertising-inquiry');
       setShowSuccess(true);
     } catch (error) {
       console.error('SIGNUP_FAIL', error);
-      toast.error(error.message || 'Something went wrong. Please call us at 641-420-8816 or email info@newtechadvertising.com');
+      setFormError('We could not send your request. Please try again, call 641-420-8816, or email info@newtechadvertising.com.');
     } finally {
       setIsSubmitting(false);
     }
@@ -134,14 +124,14 @@ export default function SignupModal({ isOpen, onClose, submissionType, offerType
                   Your information has been submitted successfully.
                 </p>
                 <p className="text-slate-600 mb-8">
-                  Click below to continue to your onboarding dashboard!
+                  Your request is saved. You can choose a time to talk with Rick about the next step.
                 </p>
                 <div className="space-y-4">
                   <Button
                     onClick={() => window.location.href = checkoutUrl}
-                    className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-6 text-lg rounded-xl"
+                    className="w-full whitespace-normal h-auto bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-6 text-lg rounded-xl"
                   >
-                    Continue to Onboarding
+                    Choose a Time with Rick
                     <ArrowRight className="ml-2 w-5 h-5" />
                   </Button>
                   <Button
@@ -158,6 +148,7 @@ export default function SignupModal({ isOpen, onClose, submissionType, offerType
               <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-8 relative">
                 <button
                   onClick={onClose}
+                  aria-label="Close inquiry form"
                   className="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
                 >
                   <X className="w-6 h-6" />
@@ -170,7 +161,8 @@ export default function SignupModal({ isOpen, onClose, submissionType, offerType
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="p-8 space-y-6">
+              <form onSubmit={handleSubmit} className="p-5 sm:p-8 space-y-6">
+                {formError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{formError}</p>}
                 <div>
                   <Label htmlFor="service" className="text-slate-700 font-medium">
                     Select Service *
@@ -289,7 +281,7 @@ export default function SignupModal({ isOpen, onClose, submissionType, offerType
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white py-6 text-lg rounded-xl shadow-lg group"
+                  className="w-full whitespace-normal h-auto bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white py-6 text-lg rounded-xl shadow-lg group"
                 >
                   {isSubmitting ? (
                     <>

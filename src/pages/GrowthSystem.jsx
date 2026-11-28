@@ -125,6 +125,7 @@ export default function GrowthSystem() {
         }}
       />
       <MarketingNav />
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 scroll-mt-16 focus:outline-none">
 
       {/* Hero */}
       <section className="bg-slate-950 pt-24 pb-16 px-4 border-b border-slate-800">
@@ -446,6 +447,7 @@ export default function GrowthSystem() {
         </div>
       </section>
 
+      </main>
       <SiteFooter />
     </div>
   );

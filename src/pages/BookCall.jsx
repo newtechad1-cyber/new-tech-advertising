@@ -11,6 +11,7 @@ import BCBookingSection from '@/components/book-call/BCBookingSection';
 import SEOHead from '@/components/shared/SEOHead';
 import { CheckCircle2 } from 'lucide-react';
 import { trackJourneyEvent } from '@/lib/journeyAnalytics';
+import { readBrowserStorage } from '@/lib/browserStorage';
 
 export default function BookCall() {
   const [handoff, setHandoff] = useState(null);
@@ -18,7 +19,7 @@ export default function BookCall() {
   useEffect(() => {
     let savedHandoff = null;
     try {
-      const saved = sessionStorage.getItem('nta_growth_conversation_handoff');
+      const saved = readBrowserStorage('sessionStorage', 'nta_growth_conversation_handoff');
       if (saved) {
         savedHandoff = JSON.parse(saved);
         setHandoff(savedHandoff);

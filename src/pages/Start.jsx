@@ -32,6 +32,7 @@ export default function Start() {
   };
 
   const scrollToForm = () => {
+    formRef.current?.focus({ preventScroll: true });
     formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -48,6 +49,7 @@ export default function Start() {
         description="You don't have to know what service you need before talking with NTA. Start with what's on your mind. The conversation is free—and the purpose is understanding your business better."
       />
       <MarketingNav />
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 scroll-mt-16 focus:outline-none">
 
       {submitted ? (
         <div className="flex-1 bg-slate-950">
@@ -101,7 +103,7 @@ export default function Start() {
           </section>
 
           {/* Simplified conversation form */}
-          <section className="bg-slate-950 pb-16 pt-2 px-4 sm:px-6" ref={formRef}>
+          <section className="bg-slate-950 pb-16 pt-2 px-4 sm:px-6 scroll-mt-24 focus:outline-none" ref={formRef} tabIndex={-1}>
             <div className="max-w-3xl mx-auto">
               <StartForm sourceData={sourceData} onSuccess={handleSuccess} />
             </div>
@@ -109,6 +111,7 @@ export default function Start() {
         </div>
       )}
 
+      </main>
       <SiteFooter />
     </div>
   );

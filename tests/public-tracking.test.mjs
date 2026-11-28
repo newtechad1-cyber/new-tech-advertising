@@ -297,3 +297,43 @@ test('internal QA exclusion survives navigation and explicit clearing takes effe
     assert.equal(fresh.google[0][2].page_location, 'https://newtechadvertising.com/contact');
   }
 });
+
+
+function legacyLandingTracker(f) {
+  f.context.window = f.context;
+  const source = readFileSync('src/components/analytics/trackingUtils.jsx', 'utf8').replace(/^import[^\n]*\n/gm, '');
+  const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+  return vm.runInContext('(() => { const exports = {};\n' + compiled + '\nreturn exports; })()', f.context);
+}
+
+test('legacy landing measurement excludes inquiry identity and arbitrary URL fields', async () => {
+  const f = fixture({ href: 'https://newtechadvertising.com/ai-advertising?utm_source=facebook&email=private%40example.invalid&utm_term=private%40example.invalid', storageBlocked: true, baseThrows: true });
+  const legacy = legacyLandingTracker(f);
+  await legacy.trackEvent('lead_submit', { selected_service: 'complete-marketing', business_name: 'Private Company', email: 'private@example.invalid', notes: 'Private message' });
+  assert.equal(f.base.length, 1);
+  assert.equal(f.google.length, 1, 'a failed optional Base44 event cannot prevent GA from recording');
+  assert.equal(f.google[0][2].selected_service, 'complete-marketing');
+  assert.equal(f.google[0][2].page_location, 'https://newtechadvertising.com/ai-advertising?utm_source=facebook');
+  assert.equal(f.google[0][2].utm_source, 'facebook');
+  assert.doesNotMatch(JSON.stringify([f.base, f.google]), /private|business_name|email=|notes|utm_term/i);
+});
+
+test('legacy landing events honor preview, noindex, explicit test, and existing opt-out exclusions', async () => {
+  for (const options of [
+    { href: 'https://preview.example.test/ai-advertising' },
+    { href: 'https://newtechadvertising.com/ai-advertising?nta_internal_test=1' },
+    { preExistingOptOut: true },
+    { initializeEligibility: false },
+  ]) {
+    const f = fixture(options);
+    await legacyLandingTracker(f).trackLeadSubmit({ business_name: 'Private Company', selectedService: 'complete-marketing' });
+    assert.equal(f.google.length + f.base.length, 0);
+  }
+  const f = fixture();
+  const legacy = legacyLandingTracker(f);
+  await legacy.trackEvent('arbitrary_custom_event', { private: 'value' });
+  assert.equal(f.google.length + f.base.length, 0);
+  f.attribution.setPublicMeasurementEligibility(false);
+  await legacy.trackCTAClick('Header - Start Free Trial');
+  assert.equal(f.google.length + f.base.length, 0);
+});

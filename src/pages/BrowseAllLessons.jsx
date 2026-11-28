@@ -32,12 +32,12 @@ const subjects = [
 export default function BrowseAllLessons() {
   const [query, setQuery] = useState('');
   const [subject, setSubject] = useState('All topics');
-  const [level, setLevel] = useState('All levels');
+  const [level, setLevel] = useState('Any level');
   const [sort, setSort] = useState('library');
 
   const levels = useMemo(() => {
     const found = Array.from(new Set(masterCurriculumMap.map(item => item.level).filter(Boolean)));
-    return ['All levels', ...found];
+    return ['Any level', ...found];
   }, []);
 
   const lessons = useMemo(() => {
@@ -45,7 +45,7 @@ export default function BrowseAllLessons() {
     const filtered = masterCurriculumMap.filter(item => {
       const itemSubject = subjectForCollection[item.collectionSlug] || item.collectionTitle;
       const matchesSubject = subject === 'All topics' || itemSubject === subject;
-      const matchesLevel = level === 'All levels' || item.level === level;
+      const matchesLevel = level === 'Any level' || item.level === level;
       const searchable = [
         item.lessonTitle,
         item.collectionTitle,
@@ -132,9 +132,9 @@ export default function BrowseAllLessons() {
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
               <p className="font-semibold text-slate-300">{lessons.length} lesson{lessons.length === 1 ? '' : 's'} shown</p>
-              {(query || subject !== 'All topics' || level !== 'All levels' || sort !== 'library') && (
+              {(query || subject !== 'All topics' || level !== 'Any level' || sort !== 'library') && (
                 <button
-                  onClick={() => { setQuery(''); setSubject('All topics'); setLevel('All levels'); setSort('library'); }}
+                  onClick={() => { setQuery(''); setSubject('All topics'); setLevel('Any level'); setSort('library'); }}
                   className="inline-flex items-center gap-2 font-semibold text-cyan-300 hover:text-white"
                 >
                   <SlidersHorizontal className="h-4 w-4" /> Clear filters

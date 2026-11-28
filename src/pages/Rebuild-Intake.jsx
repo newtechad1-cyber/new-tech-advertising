@@ -6,7 +6,6 @@ import { ArrowRight, CheckCircle, Building2, Mail, Phone, User, Globe, Wrench } 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { toast } from 'sonner';
 import SEOHead from '@/components/shared/SEOHead';
 
 const LOGO_URL = 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/691f41a18de4a7f498c8f884/45ced7207_nta_logo_header_1600x320.png';
@@ -22,6 +21,7 @@ const PAGE_COUNTS = ['1–10', '11–20', '21–50', '50+'];
 export default function RebuildIntake() {
   const [step, setStep] = useState(1); // 1=form, 2=success
   const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState('');
 
   // Detect source from URL param e.g. ?source=mason-city or ?source=website-rebuild-service
   const urlParams = new URLSearchParams(window.location.search);
@@ -42,9 +42,10 @@ export default function RebuildIntake() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (submitting) return; // prevent double-submit
+    setFormError('');
 
     if (!form.name || !form.email || !form.business_name || !form.phone || !form.website) {
-      toast.error('Please fill in all required fields.');
+      setFormError('Please fill in all required fields.');
       return;
     }
 
@@ -99,7 +100,7 @@ export default function RebuildIntake() {
       setStep(2);
     } catch {
       console.error('[RebuildIntake] Submit failed.');
-      toast.error('Something went wrong sending your request. Please try again or call us at 641-420-8816.');
+      setFormError('Something went wrong sending your request. Please try again or call us at 641-420-8816.');
     } finally {
       setSubmitting(false);
     }
@@ -114,13 +115,13 @@ export default function RebuildIntake() {
 
   if (step === 2) {
     return (
-      <div className="min-h-screen bg-white flex flex-col items-center justify-center p-4">
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-white flex flex-col items-center justify-center p-4 scroll-mt-16 focus:outline-none">
         {seoHead}
         <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
           <CheckCircle className="w-10 h-10 text-emerald-600" />
         </div>
         
-        <h2 className="text-3xl font-black text-slate-900 mb-4 text-center">Got It! We're Reviewing Your Project.</h2>
+        <h1 className="text-3xl font-black text-slate-900 mb-4 text-center">Got It! We're Reviewing Your Project.</h1>
         <p className="text-slate-600 text-lg mb-8 max-w-lg mx-auto text-center">
           We'll scope your rebuild and send a detailed quote. Want to speed things up?
         </p>
@@ -176,7 +177,7 @@ export default function RebuildIntake() {
             ← Back to home
           </Link>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -195,7 +196,7 @@ export default function RebuildIntake() {
         </div>
       </header>
 
-      <div className="flex-1 p-4 py-10">
+      <main id="main-content" tabIndex={-1} className="flex-1 p-4 py-10 scroll-mt-16 focus:outline-none">
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
           {/* Left: What happens */}
           <div>
@@ -299,6 +300,7 @@ export default function RebuildIntake() {
                 className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" />
             </div>
 
+            {formError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{formError}</p>}
             <Button type="submit" disabled={submitting} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 h-auto text-base rounded-xl">
               {submitting ? 'Submitting…' : 'Request My Free Quote'}
               {!submitting && <ArrowRight className="w-5 h-5 ml-2" />}
@@ -306,7 +308,7 @@ export default function RebuildIntake() {
             <p className="text-center text-slate-500 text-xs">Free quote · No commitment · Response in 1–2 business days</p>
           </form>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

@@ -1,0 +1,1783 @@
+{
+  "reviewDate": "2026-11-28",
+  "baselineCommit": "09a52c46a2ead273460348a4594b4379d1541785",
+  "testedCodeCommit": "837e9ca46e9134f59748c4878b46477624966fad",
+  "testedCodeTree": "fd47a2c6db0f175909fbd208c42650487cb7fcc6",
+  "status": "Candidate source verified; website not published by this repair pass.",
+  "canonicalCounts": {
+    "Core": 56,
+    "Learning Center": 11,
+    "Knowledge": 139,
+    "Journal": 19,
+    "Growth Show": 15,
+    "Business Planning Guide": 6
+  },
+  "coverageDefinitions": {
+    "production": "Required release gate verified each canonical route is indexable and has matching generated HTML and canonical metadata. A SPA HTTP 200 alone was not treated as page proof.",
+    "baselineBrowser": "All 55 pre-existing core destinations rendered real content in connected Edge: 50 structured checks covered canonical URLs and already-loaded images; five earlier interactive checks covered the remaining routes.",
+    "familyReview": "Knowledge, Journal, Growth Show, Learning Center and Business Planning Guide use governed data/templates and generated-output checks, with representative browser journeys; individual article interactions were not all manually clicked.",
+    "staticLinks": "Independent read-only scan classified 646 static internal links in 373 public import-closure files. Routes, intentional redirects, public resources and data-backed hashes were distinguished.",
+    "notTested": "No live form submission, email delivery, booking, purchase, microphone recording or fresh external-provider transaction was performed."
+  },
+  "aliasCoverage": {
+    "baselineRegisteredEntries": 426,
+    "baselineUniquePatterns": 370,
+    "dynamicPatterns": 14,
+    "legacyPublicRedirectEntriesAfterRepair": 73,
+    "generatedCleanupAliasOutputs": 1181,
+    "manuallyOpenedEveryAlias": false
+  },
+  "formsReviewed": [
+    "Contact",
+    "Free Audit",
+    "Growth Conversation",
+    "Start conversation",
+    "Website rebuild inquiry",
+    "Case-study inquiry",
+    "Shared service-page inquiry",
+    "Restaurant demo inquiry",
+    "Advertising inquiry modal",
+    "Journal popup",
+    "Journal footer",
+    "Publication signup",
+    "Growth Guide chat",
+    "Discovery walkthrough",
+    "Discovery handoff",
+    "Discovery Journal choice",
+    "Community partner",
+    "Regional account manager",
+    "Advisor discovery",
+    "Legacy chat entry"
+  ],
+  "resourceReview": {
+    "pdfFiles": 3,
+    "coverImages": 3,
+    "mp3Files": 16,
+    "rssReadyEnclosures": 12,
+    "scope": "Public GETs confirmed valid file signatures or parseable feed metadata; this is not a PDF accessibility or media transcript review."
+  },
+  "canonicalRoutes": [
+    {
+      "path": "/",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/about",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/services",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/growth-system",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/industries",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/ai-marketing-platform",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/restaurants",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/streaming-tv-advertising",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/ada-website-compliance",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/contact",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/pricing",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/learning-center",
+      "family": "Learning Center",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/ai-visibility-basics",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/ai-seo",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/ai-social-media",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/ai-websites",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/ai-advertising",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/operating-system",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/work-with-nta",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/point-of-view",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/canon",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/canon/collection/nta-principles",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/canon/the-work-you-dont-see-why-setup-matters",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/books",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/better-business-book",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/practical-ai-for-small-business",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/ai-curious",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-show",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-guide",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/growth-conversation",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/free-audit",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/book-call",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/why-nta",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/our-story",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/our-work",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/community-partner",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/community-growth-conversation",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/account-manager",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/digital-growth-advisor",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/local-lead-systems",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/ai-video-marketing",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/back-office-solutions",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/accessibility",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/accessible-websites",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/web-accessibility-trust",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/digital-risks",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/reputation-is-now-a-growth-engine",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/growth-systems-vs-campaigns",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/hvac-marketing-north-iowa",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/small-businesses-nationwide",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/case-studies/appliance-outlet",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/case-studies/how-nta-became-a-digital-growth-office",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/case-studies",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/privacy-policy",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/terms-of-service",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/knowledge/business-foundations",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/business-foundations/why-nta-exists",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/business-foundations/how-businesses-really-grow",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/business-foundations/marketing-isnt-magic",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/business-foundations/every-system-produces-exactly-what-it-was-designed-to-produce",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/business-foundations/understanding-before-spending",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/business-foundations/ai-is-my-team-not-my-replacement",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/business-foundations/why-trust-comes-before-marketing",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/business-foundations/what-building-my-own-digital-growth-office-taught-me",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/truth-about-business-growth",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/truth-about-business-growth/businesses-dont-need-more-marketing-they-need-a-better-growth-system",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/truth-about-business-growth/marketing-doesnt-create-great-businesses",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/truth-about-business-growth/every-business-is-already-perfectly-designed",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/truth-about-business-growth/the-difference-between-activity-and-progress",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/truth-about-business-growth/why-growth-is-a-system",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/truth-about-business-growth/what-business-owners-really-buy",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/truth-about-business-growth/why-understanding-comes-before-advertising",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-customers-decide-who-to-trust",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-customers-decide-who-to-trust/trust-begins-before-the-first-conversation",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-customers-decide-who-to-trust/people-trust-what-they-can-understand",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-customers-decide-who-to-trust/customers-trust-evidence-more-than-claims",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-customers-decide-who-to-trust/trust-is-built-through-kept-promises",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-customers-decide-who-to-trust/people-remember-how-a-business-made-them-feel",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-customers-decide-who-to-trust/trust-means-putting-the-relationship-before-the-transaction",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-businesses-turn-trust-into-lasting-relationships",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-businesses-turn-trust-into-lasting-relationships/the-sale-is-the-beginning-not-the-end",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-businesses-turn-trust-into-lasting-relationships/staying-connected-without-always-selling",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-businesses-turn-trust-into-lasting-relationships/a-business-should-remember-its-customers",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-businesses-turn-trust-into-lasting-relationships/every-customer-relationship-should-teach-the-business-something",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-businesses-turn-trust-into-lasting-relationships/customer-feedback-should-change-the-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-businesses-turn-trust-into-lasting-relationships/customers-become-loyal-when-they-help-shape-the-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/how-businesses-turn-trust-into-lasting-relationships/the-strongest-growth-comes-from-relationships-that-create-more-relationships",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/turning-what-a-business-knows-into-an-asset",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/turning-what-a-business-knows-into-an-asset/your-business-knows-more-than-it-has-documented",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/turning-what-a-business-knows-into-an-asset/the-most-valuable-knowledge-usually-lives-in-the-owners-head",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/turning-what-a-business-knows-into-an-asset/customer-questions-reveal-what-the-business-should-teach",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/turning-what-a-business-knows-into-an-asset/stories-turn-experience-into-understanding",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/turning-what-a-business-knows-into-an-asset/documenting-a-process-makes-knowledge-repeatable",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/turning-what-a-business-knows-into-an-asset/ai-becomes-more-valuable-when-it-learns-from-the-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/turning-what-a-business-knows-into-an-asset/knowledge-becomes-an-asset-when-it-can-keep-working-without-you",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/ai-isnt-magic-either",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/start-with-the-work-not-the-tool",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/ai-needs-context-before-it-can-be-helpful",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/ai-can-assist-judgment-it-cannot-own-it",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/a-prompt-is-the-beginning-of-a-conversation",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/automation-comes-after-understanding",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/building-your-first-ai-teammate",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/when-ai-tells-you-youre-different",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/the-team-i-spent-my-life-trying-to-build",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/ai-makes-complicated-work-easier",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/i-see-artificial-intelligence-differently",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/ai-does-not-have-to-be-a-monster",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/you-can-do-what-i-do-but-you-dont-have-to",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/use-the-model-that-gets-the-job-done",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-is-digital-trust",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-is-digital-trust/what-is-digital-trust",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-is-digital-trust/your-website-is-no-longer-just-a-website",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-is-digital-trust/why-traditional-marketing-is-no-longer-enough",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-is-digital-trust/digital-assets-keep-working",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-is-digital-trust/ai-is-changing-how-customers-find-businesses",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-is-digital-trust/relationships-are-your-greatest-competitive-advantage",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-is-digital-trust/the-connected-business-is-the-future",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/business-foundations/the-right-decision-should-make-sense",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-humanity",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-humanity/ai-is-a-mirror-not-a-god",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/building-a-small-business-with-ai",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/building-a-small-business-with-ai/the-problems-we-learn-to-live-with",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/building-a-small-business-with-ai/ai-gives-small-business-its-speed-back",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/building-a-small-business-with-ai/you-dont-have-to-become-an-ai-expert",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-5-build-with-the-budget-you-have",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-can-a-small-business-use-ai",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/where-should-i-start-with-ai",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/what-can-chatgpt-do-for-a-small-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/do-i-need-a-perfect-prompt",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/why-does-ai-give-bad-answers",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/what-ai-tools-does-a-small-business-really-need",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-can-employees-use-ai-at-work",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-much-should-a-small-business-spend-on-marketing",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/what-should-i-do-with-my-first-500-marketing-budget",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/why-does-marketing-require-ongoing-spending",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-do-i-know-whether-my-marketing-is-working",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/why-isnt-my-website-generating-leads",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-do-i-build-customer-trust",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-do-i-market-a-local-service-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/is-social-media-enough-for-a-small-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/should-a-small-business-still-advertise-on-tv",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-can-ai-use-knowledge-already-inside-my-company",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/ai-finally-taught-me-how-to-multitask",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-can-ai-help-with-customer-follow-up",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-can-ai-help-market-my-small-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-can-ai-help-me-get-more-customers",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-can-ai-save-me-time-in-my-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-can-ai-help-with-social-media-for-my-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-can-ai-help-my-small-business-website",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-can-my-business-show-up-in-chatgpt-and-ai-search",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/what-should-i-automate-in-my-small-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/is-ai-safe-for-my-small-business-and-customer-data",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/is-ai-worth-it-for-a-small-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-7-are-you-building-a-business-or-just-a-website",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/learning-center/videos",
+      "family": "Learning Center",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-a-lifetime-in-business-taught-me",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-a-lifetime-in-business-taught-me/i-learned-business-by-watching-people",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-a-lifetime-in-business-taught-me/i-tried-a-lot-of-businesses",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-a-lifetime-in-business-taught-me/the-gold-is-in-the-niche-the-business-is-in-the-connections",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-a-lifetime-in-business-taught-me/free-is-free",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-a-lifetime-in-business-taught-me/ai-didnt-give-me-my-experience",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/what-a-lifetime-in-business-taught-me/i-was-afraid-ai-would-take-my-voice-it-helped-me-find-it",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-1-the-system-behind-the-work",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-2-what-i-learned-while-rebuilding-nta",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-3-what-i-learned-about-making-complicated-things-simple",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/the-free-ai-guy-comes-to-life",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-6-ai-finally-taught-me-how-to-multitask",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-9-start-with-the-work-then-choose-the-ai",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-8-your-business-already-knows-more-than-you-think",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-show/before-you-add-ai-understand-your-business",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-show/ai-finally-taught-me-how-to-multitask",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-show/you-dont-need-more-marketing-connected-system",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-show/nta-growth-show-episode-2",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/learning-center/videos/CbNxn-P74D8",
+      "family": "Learning Center",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/learning-center/videos/scPcJSMFn-E",
+      "family": "Learning Center",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/learning-center/videos/6kB55gnGGHo",
+      "family": "Learning Center",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/learning-center/videos/MsiyOAZrCNo",
+      "family": "Learning Center",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/learning-center/videos/3_P36VrK9jc",
+      "family": "Learning Center",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/learning-center/videos/elcnGAfYdgk",
+      "family": "Learning Center",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/learning-center/videos/odp74hcdjEA",
+      "family": "Learning Center",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/learning-center/videos/Wkm8FfpxBl0",
+      "family": "Learning Center",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/learning-center/videos/tmpy20Xz1vU",
+      "family": "Learning Center",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/how-do-you-put-ai-to-work-in-a-real-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/why-should-a-business-listen-before-selling",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/what-can-customer-questions-teach-my-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/why-do-customers-say-one-thing-and-do-another",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-do-i-know-what-my-customers-really-need",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/what-should-happen-before-i-add-ai-to-my-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/can-ai-turn-my-business-ideas-into-useful-work",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/why-does-ai-need-to-understand-my-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-do-i-give-different-ai-tools-different-jobs",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/which-business-decisions-should-ai-not-make",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/can-ai-find-gaps-in-my-website-and-social-media",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-can-ai-help-me-keep-track-of-several-projects",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/what-if-a-new-idea-interrupts-my-work",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/can-ai-help-me-stop-starting-over-every-day",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/is-using-ai-the-same-as-multitasking",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/what-should-i-save-when-i-pause-ai-work",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-do-i-stay-in-control-when-ai-helps-with-many-projects",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/do-i-need-the-newest-ai-model-for-my-business",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/when-is-a-cheaper-ai-model-good-enough",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-do-i-compare-ai-cost-with-business-value",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/when-should-i-pay-for-a-stronger-ai-model",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/am-i-paying-for-too-many-ai-tools",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/questions/how-do-i-test-an-ai-model-on-real-work",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/truth-about-business-growth/business-owners-are-tired-of-being-sold",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/podcasts",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/growth-show/business-owners-are-tired-of-being-sold",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-show/they-sold-me-the-tools-they-didnt-give-me-a-system",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-show/automation-is-the-last-step-not-the-first",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-show/i-didnt-set-out-to-build-an-ai-team",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-10-a-better-way-to-buy-advertising",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/rebuild-intake",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/hidden-cost-of-outdated-marketing",
+      "family": "Core",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": true
+    },
+    {
+      "path": "/knowledge/truth-about-business-growth/show-me-before-you-sell-me",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-11-show-me-before-you-sell-me",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-show/show-me-before-you-sell-me",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/is-using-ai-cheating",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/business-planning-guide",
+      "family": "Business Planning Guide",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/business-planning-guide/questions/is-my-business-idea-worth-pursuing",
+      "family": "Business Planning Guide",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/business-planning-guide/questions/start-a-business-while-working-full-time",
+      "family": "Business Planning Guide",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/business-planning-guide/questions/how-much-money-to-start-small-business",
+      "family": "Business Planning Guide",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/business-planning-guide/questions/borrow-money-or-start-small",
+      "family": "Business Planning Guide",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/business-planning-guide/questions/start-business-without-running-one-before",
+      "family": "Business Planning Guide",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/truth-about-business-growth/representation-or-deception-using-ai-without-misleading-people",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-12-representation-or-deception",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-show/representation-or-deception",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/from-ideas-to-finished-work",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-13-from-ideas-to-finished-work",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-show/from-ideas-to-finished-work",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/what-is-geo-getting-your-business-ready-for-ai-search",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/i-asked-ai-to-seo-my-website-why-wasnt-that-enough",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/the-ai-bubble-isnt-what-you-think",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-show/i-asked-ai-to-seo-my-website-why-wasnt-that-enough",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-14-ai-seo-growth-show-video-follow-up",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-14-i-asked-ai-to-seo-my-website-why-wasnt-that-enough",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-show/what-is-geo-getting-your-business-ready-for-ai-search",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-15-can-ai-understand-your-business",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/knowledge/ai-foundations/the-person-behind-the-ai-matters",
+      "family": "Knowledge",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/growth-show/the-person-behind-the-ai-matters",
+      "family": "Growth Show",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-17-the-person-behind-the-ai-matters",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    },
+    {
+      "path": "/journal/issue-16-i-build-with-ai",
+      "family": "Journal",
+      "productionOutputVerified": true,
+      "indexableMetadataVerified": true,
+      "baselineRenderedInBrowser": false
+    }
+  ]
+}

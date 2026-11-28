@@ -23,11 +23,14 @@ export default function RestaurantNTASection({ config, demoLabel }) {
   const { name, city } = config;
   const [form, setForm] = useState({ contactName: '', phone: '', email: '', restaurant: '', city: '' });
   const [loading, setLoading] = useState(false);
+  const [formError, setFormError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [pageLoadTs] = useState(() => Date.now());
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
+    setFormError('');
     setLoading(true);
     try {
       const response = await invokeVerifiedPublicFunction('ntaUnifiedIntake', {
@@ -65,6 +68,7 @@ export default function RestaurantNTASection({ config, demoLabel }) {
       setSubmitted(true);
     } catch (err) {
       console.error('[RestaurantNTASection] Submission failed:', err);
+      setFormError('We could not send your request. Please try again or call Rick at 641-420-8816.');
     } finally {
       setLoading(false);
     }
@@ -112,6 +116,7 @@ export default function RestaurantNTASection({ config, demoLabel }) {
                 <p className="text-slate-400 text-sm leading-relaxed">See exactly how your restaurant appears in Google, AI search, voice search, and on mobile. No cost. No obligation. Real insights.</p>
               </div>
               <form onSubmit={handleSubmit} className="space-y-4">
+                {formError && <p role="alert" className="rounded-lg border border-red-800 bg-red-950 px-4 py-3 text-sm text-red-100">{formError}</p>}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <input
                     required

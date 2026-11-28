@@ -4,10 +4,10 @@ import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
 
 const industries=[
- {icon:Building2,title:'Small Local Businesses',description:'Connect customer questions, team knowledge, visibility, follow-up and everyday operations.',href:'/industries/small-local'},
- {icon:Wrench,title:'Service Trades',description:'Capture field knowledge and connect seasonal demand, customer communication and operations.',href:'/industries/service-trades'},
- {icon:Briefcase,title:'Professional Offices',description:'Turn expertise, client questions and internal knowledge into clearer communication and systems.',href:'/industries/professionals'},
- {icon:Heart,title:'Nonprofits & Community',description:'Help teams preserve knowledge, communicate their mission and make practical growth decisions.',href:'/industries/nonprofits'}
+ {icon:Building2,title:'Small Local Businesses',description:'Connect customer questions, team knowledge, visibility, follow-up and everyday operations.',href:'/knowledge/questions/how-do-i-market-a-local-service-business'},
+ {icon:Wrench,title:'Service Trades',description:'Capture field knowledge and connect seasonal demand, customer communication and operations.',href:'/knowledge/questions/how-can-ai-help-with-customer-follow-up'},
+ {icon:Briefcase,title:'Professional Offices',description:'Turn expertise, client questions and internal knowledge into clearer communication and systems.',href:'/knowledge/questions/how-can-ai-use-knowledge-already-inside-my-company'},
+ {icon:Heart,title:'Nonprofits & Community',description:'Help teams preserve knowledge, communicate their mission and make practical growth decisions.',href:'/knowledge/questions/how-can-ai-help-me-keep-track-of-several-projects'}
 ];
 
 export default function IndustriesHub(){return <div className="min-h-screen bg-white text-slate-900">
