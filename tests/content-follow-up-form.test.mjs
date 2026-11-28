@@ -231,4 +231,3 @@ test('saved Contact confirmation receives focus and a new message restores form 
   assert.deepEqual(h.events.map(e => e.name), ['contact_form_started', 'contact_form_started']);
   assert.ok(!h.events.some(e => e.name === 'contact_form_saved'), 'Confirmed-save measurement belongs only to the shared wrapper');
 });
-
