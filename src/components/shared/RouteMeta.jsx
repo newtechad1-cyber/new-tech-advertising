@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { getSeoMetadata } from "@/config/seoMetadata";
+import { NTA_SOCIAL_IMAGE_URL } from "@/config/brandAssets";
 import { clearStalePageSchemas } from "@/lib/seoSchema";
 import { installPublicIntentTracking, trackPublicPageView } from "@/lib/publicTracking";
 
@@ -29,6 +30,9 @@ export default function RouteMeta() {
     upsertMeta("og:title", metadata.title, true);
     upsertMeta("og:description", metadata.description, true);
     upsertMeta("og:url", metadata.canonical, true);
+    upsertMeta("og:image", NTA_SOCIAL_IMAGE_URL, true);
+    upsertMeta("twitter:image", NTA_SOCIAL_IMAGE_URL);
+    upsertMeta("twitter:card", "summary_large_image");
     upsertMeta("twitter:title", metadata.title);
     upsertMeta("twitter:description", metadata.description);
     upsertMeta(
