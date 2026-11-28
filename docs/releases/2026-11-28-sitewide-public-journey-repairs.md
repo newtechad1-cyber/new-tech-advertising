@@ -38,7 +38,7 @@ The companion [route coverage inventory](2026-11-28-public-route-coverage.json) 
 | Business Planning Guide | 6 |
 | **Total** | **246** |
 
-All 55 pre-existing core destinations were rendered in connected Edge, with real page content and correct canonical URLs. The newly indexed AI Curious page already existed and was verified separately through its live book links, resource delivery and crawler metadata. Representative browser checks exercised Library search/topic/sort, video search, the question-to-Contact path, navigation, mobile menu, Guide controls and form-entry anchors.
+All 55 pre-existing core destinations rendered real page content in connected Edge: 50 structured checks covered canonical URLs and already-loaded images, and five earlier interactive checks covered the remaining routes. The newly indexed AI Curious page already existed and was verified separately through its live book links, resource delivery and crawler metadata. Representative browser checks exercised Library search/topic/sort, video search, the question-to-Contact path, navigation, mobile menu, Guide controls and form-entry anchors.
 
 The required generated-output checks cover all 246 canonical destinations and 1,181 cleanup/alias outputs. An independent static scan classified 646 internal links across 373 public import-closure files, distinguishing routes, redirects, resources and data-backed hash targets. The route registry also contains aliases and 14 dynamic patterns; every alias was not manually opened. Twenty form or handoff components were reviewed at the source/contract boundary.
 
@@ -58,10 +58,14 @@ Three PDFs, three cover images and sixteen MP3 resources returned valid media si
 
 No live form, newsletter, email, booking or paid-provider transaction was submitted. Existing server-contract and delivery tests used mocks. A historical owner request verified in the preceding release remains historical evidence, not a fresh test of every form.
 
-Google Enhanced Measurement history behavior and live network events remain unverified. The previously approved conservative opt-out behavior stays intact: once a document is excluded, a fresh eligible document is required to resume collection. No consent grant, analytics property setting or key-event registration was added.
+The history-based page-change setting was verified off in the preceding release; live receipt of every new follow-up event remains unverified. The previously approved conservative opt-out behavior stays intact: once a document is excluded, a fresh eligible document is required to resume collection. No consent grant, analytics property setting or key-event registration was added.
 
 This is not a comprehensive WCAG, legal, security or all-browser certification. Browser image checks cover already-loaded images, and the media review does not cover every lazy external asset or transcript. Demo social placeholders remain explicitly demo placeholders; no invented social URLs were added.
 
 For rollback, revert the repair merge through a reviewed change based on current main. The clean baseline above identifies the prior source state; do not overwrite newer unrelated work or force-reset main. A source rollback must be synchronized and separately published to change the live website. Before publication, use the isolated checkpoint to restore the candidate if needed.
 
-Final independent review and rendered-candidate evidence are recorded in the pull request. Rick performs the website Publish action after the reviewed merge and Base44 main synchronization.
+Final independent review found no blocking product issue. The rendered candidate passed all 15 repaired core main-landmark checks plus Start, narrow-phone Audit card/CTA fit and focused form entry, Growth Guide keyboard choices and destination links with saved-state return, four industry question destinations, and route-specific social metadata after navigation from a book to the video library. No live form was submitted.
+
+Facebook publication is a separate provider workflow and is not evidence that this website repair has been deployed.
+
+Rick performs the website Publish action after the reviewed merge and Base44 main synchronization.
