@@ -715,4 +715,3 @@ test('founder portrait and publisher logo use the existing identity assets rathe
   assert.equal(article.image, brandAssets.NTA_SOCIAL_IMAGE_URL);
   assert.equal(doc.head.querySelector('meta[property="og:image"]').getAttribute('content'), brandAssets.NTA_SOCIAL_IMAGE_URL);
 });
-
