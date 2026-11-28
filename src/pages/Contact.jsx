@@ -31,6 +31,9 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const followUpHeading = useRef(null);
   const followUpStarted = useRef(false);
+  const contactProblemStages = useRef(new Set());
+  const confirmationHeading = useRef(null);
+  const focusFormAfterReset = useRef(false);
 
   useEffect(() => {
     if (location.hash !== '#follow-up-request') return;
@@ -38,17 +41,45 @@ export default function Contact() {
     followUpHeading.current?.scrollIntoView({ block: 'start' });
   }, [location.key, location.hash]);
 
-  const markFollowUpStarted = () => {
-    const funnel = followUpFunnel(context);
-    if (!funnel || followUpStarted.current) return;
+  useEffect(() => {
+    if (submitted) {
+      confirmationHeading.current?.focus({ preventScroll: true });
+      confirmationHeading.current?.scrollIntoView({ block: 'nearest' });
+    } else if (focusFormAfterReset.current) {
+      focusFormAfterReset.current = false;
+      followUpHeading.current?.focus({ preventScroll: true });
+      followUpHeading.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [submitted]);
+
+  const markFollowUpStarted = (event) => {
+    if (event?.target?.name === 'company_fax' || followUpStarted.current) return;
     followUpStarted.current = true;
-    trackJourneyEvent(funnel.startedEvent, { route: context.path, source: 'contact_form' });
+    // Fixed diagnostic stages carry no form values, topic text or receipt IDs.
+    trackJourneyEvent('contact_form_started', { route: '/contact', source: 'contact_form' });
+    const funnel = followUpFunnel(context);
+    if (funnel) trackJourneyEvent(funnel.startedEvent, { route: context.path, source: 'contact_form' });
+  };
+
+  const markContactProblem = (eventName) => {
+    if (contactProblemStages.current.has(eventName)) return;
+    contactProblemStages.current.add(eventName);
+    trackJourneyEvent(eventName, { route: '/contact', source: 'contact_form' });
+  };
+
+  const startAnotherMessage = () => {
+    followUpStarted.current = false;
+    contactProblemStages.current.clear();
+    focusFormAfterReset.current = true;
+    setErrorMessage('');
+    setSubmitted(false);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (submissionLock.current) return;
     submissionLock.current = true;
+    markFollowUpStarted();
     setLoading(true);
     setErrorMessage('');
 
@@ -102,8 +133,10 @@ export default function Contact() {
       setFormData({ name: '', business_name: '', email: '', phone: '', message: '', company_fax: '' });
       formStartedAt.current = Date.now();
     } catch (error) {
-      console.error('Error submitting contact form:', error);
-      setErrorMessage(error?.response?.data?.error || error?.message || 'We could not save your request. Please call or text Rick at 641-420-8816.');
+      markContactProblem('contact_form_submit_unconfirmed');
+      // A lost response can follow a saved request. Retain the visitor's text
+      // and avoid implying that an immediate duplicate submission is safe.
+      setErrorMessage('We could not confirm that your request was saved. Your message is still here. Please call or text Rick at 641-420-8816 before trying again.');
     } finally {
       submissionLock.current = false;
       setLoading(false);
@@ -188,20 +221,29 @@ export default function Contact() {
                 <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
                   <CheckCircle2 className="w-8 h-8 text-green-600" />
                 </div>
-                <h3 className="text-2xl font-bold text-slate-900 mb-2">Your request is saved</h3>
-                <p className="text-slate-600 mb-6">
+                <h2 ref={confirmationHeading} tabIndex={-1} aria-describedby="contact-confirmation-details" className="scroll-mt-28 text-2xl font-bold text-slate-900 mb-2">Your request is saved</h2>
+                <p id="contact-confirmation-details" className="text-slate-600 mb-6">
                   Rick will review your message and your preferred reply method: {preference === 'call' ? 'a phone call' : preference === 'text' ? 'a text message' : 'email'}. {context ? 'The article or video topic is included with your request.' : 'You can keep exploring while you wait.'}
                 </p>
                 <p className="mb-6"><Link to={context?.path || '/knowledge'} className="font-semibold text-blue-600 hover:text-blue-700">{context ? 'Return to the article or video' : 'Keep exploring the Knowledge Library'} →</Link></p>
                 <Button
-                  onClick={() => setSubmitted(false)}
+                  onClick={startAnotherMessage}
                   variant="outline"
                 >
                   Send Another Message
                 </Button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} onChangeCapture={markFollowUpStarted} className="space-y-6">
+              <form
+                onSubmit={handleSubmit}
+                onChangeCapture={markFollowUpStarted}
+                onInvalidCapture={() => {
+                  markFollowUpStarted();
+                  markContactProblem('contact_form_validation_failed');
+                }}
+                aria-busy={loading}
+                className="space-y-6"
+              >
                 <h2 id="follow-up-request" ref={followUpHeading} tabIndex={-1} className="scroll-mt-28 text-2xl font-bold text-slate-900 mb-3">Ask Rick to follow up</h2>
                 <p className="text-slate-600">Share the question you want help with. Rick will use the information you provide to reply to this request.</p>
                 {location.state?.nta_follow_up_question && <p className="text-sm leading-6 text-slate-600">Your question from the Guide is filled in below. Review or edit it before sending.</p>}

@@ -9,6 +9,7 @@ import { appParams } from '@/lib/app-params';
 import { X, Send, Loader2, AlertCircle, Zap, ChevronRight, Brain, Mic, MicOff, RotateCcw, Phone, MessageSquare, Mail, Volume2, VolumeX, Minimize2, Maximize2 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import RickGrowthGuideAvatar from "./RickGrowthGuideAvatar";
+import { RICK_GUIDE_IMAGE_URL } from '@/config/brandAssets';
 
 const RICK_PHONE_DISPLAY = '641-420-8816';
 const RICK_PHONE_DIGITS = '16414208816';
@@ -399,6 +400,9 @@ export default function YourDigitalGrowthGuide() {
       // Explicitly disabling loop and leaving the stream at its final frame
       // prevents a completed welcome from restarting in browsers that retain
       // media state while the Guide is open.
+      // Do not request the welcome movie until this explicit visitor action.
+      // The idle launcher and header use the existing lightweight portrait.
+      if (!video.getAttribute('src')) video.src = RICK_WELCOME_VIDEO_URL;
       video.pause();
       video.loop = false;
       video.autoplay = false;
@@ -1025,16 +1029,14 @@ export default function YourDigitalGrowthGuide() {
                     aria-label="Open Your Digital Growth Guide"
                     className="h-16 w-14 rounded-2xl border border-slate-700/80 bg-slate-950/90 p-1 shadow-[0_12px_24px_rgba(0,0,0,0.38)] transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
                   >
-                    <video
-                      src={RICK_WELCOME_VIDEO_URL}
-                      tabIndex={-1}
-                      preload="metadata"
-                      muted
-                      autoPlay
-                      loop
-                      playsInline
+                    <img
+                      src={RICK_GUIDE_IMAGE_URL}
+                      alt=""
+                      width={1920}
+                      height={1080}
+                      decoding="async"
                       aria-hidden="true"
-                      className="h-full w-full object-contain object-center pointer-events-none"
+                      className="h-full w-full object-cover object-center pointer-events-none"
                     />
                   </button>
                   <button
@@ -1070,14 +1072,12 @@ export default function YourDigitalGrowthGuide() {
                           : "h-56 w-40 sm:h-72 sm:w-52"
                       )}
                     >
-                      <video
-                        src={RICK_WELCOME_VIDEO_URL}
-                      tabIndex={-1}
-                        preload="metadata"
-                        muted
-                        autoPlay
-                        loop
-                        playsInline
+                      <img
+                        src={RICK_GUIDE_IMAGE_URL}
+                        alt=""
+                        width={1920}
+                        height={1080}
+                        decoding="async"
                         aria-hidden="true"
                         className="h-full w-full object-cover object-center drop-shadow-[0_18px_22px_rgba(0,0,0,0.48)] pointer-events-none"
                       />
@@ -1199,9 +1199,9 @@ export default function YourDigitalGrowthGuide() {
                   <div className="flex min-w-0 flex-1 items-center gap-2">
                     <video
                       ref={guideWelcomeVideoRef}
-                      src={RICK_WELCOME_VIDEO_URL}
+                      poster={RICK_GUIDE_IMAGE_URL}
                       tabIndex={-1}
-                      preload="metadata"
+                      preload="none"
                       muted={!isRickWelcomePlaying}
                       autoPlay={false}
                       loop={false}

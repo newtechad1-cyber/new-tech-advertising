@@ -47,23 +47,23 @@ test('mobile menu source retains keyboard exits and its actual scroll effect rel
   assert.match(nav, /!event\.shiftKey && document\.activeElement === last/);
   assert.match(nav, /event\.preventDefault\(\);\s*last\.focus\(\)/);
   assert.match(nav, /event\.preventDefault\(\);\s*first\.focus\(\)/);
-  const body = nav.match(/useEffect\(\(\) => \{\n(    if \(mobileOpen\) \{[\s\S]*?)\n  \}, \[mobileOpen\]\);/)?.[1];
+  const body = nav.match(/useEffect\(\(\) => \{\n(    if \(!mobileOpen\) return;\n    const previousOverflow = document\.body\.style\.overflow;[\s\S]*?)\n  \}, \[mobileOpen\]\);/)?.[1];
   assert.ok(body, 'The actual mobile scroll effect must be located');
   const effect = vm.runInNewContext('(mobileOpen, document) => {\n' + body + '\n}', {}, { timeout: 1000 });
-  const classes = new Set();
-  const document = { body: { style: { overflow: '' }, classList: { add: value => classes.add(value), remove: value => classes.delete(value) } } };
-  const cleanup = effect(true, document);
-  assert.equal(document.body.style.overflow, 'hidden');
-  assert.ok(classes.has('mobile-nav-open'));
-  assert.equal(typeof cleanup, 'function');
-  cleanup();
-  assert.equal(document.body.style.overflow, '');
-  assert.ok(!classes.has('mobile-nav-open'));
-  document.body.style.overflow = 'hidden';
-  classes.add('mobile-nav-open');
-  effect(false, document);
-  assert.equal(document.body.style.overflow, '');
-  assert.ok(!classes.has('mobile-nav-open'));
+  for (const previousOverflow of ['', 'auto', 'clip']) {
+    const classes = new Set();
+    const document = { body: { style: { overflow: previousOverflow }, classList: { add: value => classes.add(value), remove: value => classes.delete(value) } } };
+    assert.equal(effect(false, document), undefined);
+    assert.equal(document.body.style.overflow, previousOverflow, 'A closed menu must not alter another scroll state');
+    assert.ok(!classes.has('mobile-nav-open'));
+    const cleanup = effect(true, document);
+    assert.equal(document.body.style.overflow, 'hidden');
+    assert.ok(classes.has('mobile-nav-open'));
+    assert.equal(typeof cleanup, 'function');
+    cleanup();
+    assert.equal(document.body.style.overflow, previousOverflow, 'Cleanup must restore the exact previous scroll state');
+    assert.ok(!classes.has('mobile-nav-open'));
+  }
 });
 
 test('Guide source retains verified response, visible fallback and retry affordances without a silent connect gate', async () => {

@@ -50,13 +50,15 @@ function trackConfirmedInquiry(name, payload, result) {
   // inquiry_saved event above remains the single inquiry conversion signal.
   const funnel = payload?.submission_type === 'contact'
     ? followUpFunnel(payload?.raw_payload?.content_context) : null;
-  if (funnel) {
+  const diagnosticEvents = payload?.submission_type === 'contact' ? ['contact_form_saved'] : [];
+  if (funnel) diagnosticEvents.push(funnel.savedEvent);
+  for (const eventName of diagnosticEvents) {
     try {
-      Promise.resolve(base44.analytics.track({ eventName: funnel.savedEvent, properties })).catch(() => {});
+      Promise.resolve(base44.analytics.track({ eventName, properties })).catch(() => {});
     } catch { /* The request is already saved. */ }
     try {
       if (typeof globalThis.gtag === 'function') {
-        Promise.resolve(globalThis.gtag('event', funnel.savedEvent, { ...publicMeasurementContext(), ...properties })).catch(() => {});
+        Promise.resolve(globalThis.gtag('event', eventName, { ...publicMeasurementContext(), ...properties })).catch(() => {});
       }
     } catch { /* The request is already saved. */ }
   }

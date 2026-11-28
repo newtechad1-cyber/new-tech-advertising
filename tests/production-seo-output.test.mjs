@@ -398,6 +398,7 @@ import ts from 'typescript';
 import * as schemaManager from '../src/lib/seoSchema.js';
 import { getSeoMetadata } from '../src/config/seoMetadata.js';
 import * as socialLinks from '../src/config/socialLinks.js';
+import * as brandAssets from '../src/config/brandAssets.js';
 import * as videoPublication from '../src/lib/videoPublication.js';
 import { VIDEO_WATCH_PAGES } from '../src/data/videoSeo.js';
 import * as bookSeo from '../src/data/bookSeo.js';
@@ -452,6 +453,7 @@ function headEffects(doc, pathname, componentPath = 'src/components/shared/SEOHe
       if (id === 'react-router-dom') return { useLocation: () => ({ pathname }) };
       if (id === '@/config/seoMetadata') return { getSeoMetadata };
       if (id === '@/config/socialLinks') return socialLinks;
+      if (id === '@/config/brandAssets') return brandAssets;
       if (id === '@/lib/videoPublication') return videoPublication;
       if (id === '@/lib/seoSchema') return schemaManager;
       if (id === '@/data/bookSeo.js') return bookSeo;
@@ -656,7 +658,7 @@ test('route-default social metadata survives navigation from SEOHead to a page w
   // React runs a departing page's passive cleanup after the new layout effect.
   cleanupHome();
   const metadata = getSeoMetadata(route);
-  for (const [name, value] of [['og:title', metadata.title], ['og:description', metadata.description], ['og:url', metadata.canonical]]) {
+  for (const [name, value] of [['og:title', metadata.title], ['og:description', metadata.description], ['og:url', metadata.canonical], ['og:image', brandAssets.NTA_SOCIAL_IMAGE_URL]]) {
     const elements = doc.head.querySelectorAll('meta[property="' + name + '"]');
     assert.equal(elements.length, 1, name);
     assert.equal(elements[0].getAttribute('content'), value, name);
@@ -690,4 +692,26 @@ test('industry cards continue into real reviewed question pages and video watch 
   }
   const lesson = fs.readFileSync(path.join(root, 'src/pages/BusinessOwnersAreTiredOfBeingSold.jsx'), 'utf8');
   assert.equal([...lesson.matchAll(/id="watch"/g)].length, 1);
+});
+test('important public initial HTML exposes one verified sharing image and never hides text behind a script-only cover', () => {
+  for (const route of ['/', '/contact', '/knowledge', '/books', '/knowledge/questions/why-isnt-my-website-generating-leads']) {
+    const html = readOutputForRoute(route);
+    assert.ok(html.includes('<meta property="og:image" content="' + brandAssets.NTA_SOCIAL_IMAGE_URL + '"'));
+    assert.ok(html.includes('<meta name="twitter:image" content="' + brandAssets.NTA_SOCIAL_IMAGE_URL + '"'));
+    assert.equal((html.match(/property="og:image"/g) || []).length, 1, route);
+    assert.equal((html.match(/name="twitter:image"/g) || []).length, 1, route);
+    assert.doesNotMatch(html, /og-image\.png|nta-public-startup-cover/);
+    assert.match(html, /<h1[\s>]/);
+    assert.match(html, /background:\s*#020617/);
+  }
+});
+
+test('founder portrait and publisher logo use the existing identity assets rather than the social fallback', () => {
+  const doc = schemaHead();
+  headEffects(doc, '/contact')({ articleData: { title: 'Test article' } });
+  assert.equal(schemasOfType(doc, 'Person')[0].image, brandAssets.RICK_HEADSHOT_URL);
+  const article = schemasOfType(doc, 'Article')[0];
+  assert.equal(article.publisher.logo.url, brandAssets.NTA_LOGO_URL);
+  assert.equal(article.image, brandAssets.NTA_SOCIAL_IMAGE_URL);
+  assert.equal(doc.head.querySelector('meta[property="og:image"]').getAttribute('content'), brandAssets.NTA_SOCIAL_IMAGE_URL);
 });

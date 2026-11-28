@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { getSeoMetadata } from '@/config/seoMetadata';
 import { NTA_SOCIAL_PROFILE_URLS, RICK_SOCIAL_PROFILE_URLS } from '@/config/socialLinks';
+import { NTA_SOCIAL_IMAGE_URL, NTA_LOGO_URL, RICK_HEADSHOT_URL } from '@/config/brandAssets';
 
 /**
  * SEOHead — Unified SEO & Structured Data management for every page.
@@ -45,7 +46,7 @@ const PERSON_SCHEMA = {
   "jobTitle": "Founder and Digital Growth Guide",
   "description": "Founder of New Tech Advertising with more than 45 years of experience in business ownership, advertising, sales, and technology. Teaches small-business owners to use AI collaboratively while keeping human judgment and authority.",
   "url": `${SITE_ORIGIN}/about`,
-  "image": `${SITE_ORIGIN}/og-image.png`,
+  "image": RICK_HEADSHOT_URL,
   "worksFor": {
     "@type": "Organization",
     "@id": `${SITE_ORIGIN}/#organization`
@@ -174,7 +175,7 @@ export default function SEOHead({
     elements.push(setMeta('og:url', resolvedCanonical, true));
     elements.push(setMeta('og:title', resolvedTitle, true));
     elements.push(setMeta('og:description', resolvedDescription, true));
-    elements.push(setMeta('og:image', `${SITE_ORIGIN}/og-image.png`, true));
+    elements.push(setMeta('og:image', NTA_SOCIAL_IMAGE_URL, true));
     elements.push(setMeta('og:site_name', SITE_NAME, true));
     elements.push(setMeta('og:locale', "en_US", true));
 
@@ -189,7 +190,7 @@ export default function SEOHead({
     elements.push(setMeta('twitter:card', 'summary_large_image'));
     elements.push(setMeta('twitter:title', resolvedTitle));
     elements.push(setMeta('twitter:description', resolvedDescription));
-    elements.push(setMeta('twitter:image', `${SITE_ORIGIN}/og-image.png`));
+    elements.push(setMeta('twitter:image', NTA_SOCIAL_IMAGE_URL));
 
     // ── 4. WEBSITE + SEARCH ACTION SCHEMA (sitewide) ──────────────────────
     // Sitewide definitions share the marked graph from index.html.
@@ -277,7 +278,7 @@ export default function SEOHead({
           "name": SITE_NAME,
           "logo": {
             "@type": "ImageObject",
-            "url": `${SITE_ORIGIN}/og-image.png`
+            "url": NTA_LOGO_URL
           }
         },
         ...(articleData.datePublished ? { "datePublished": articleData.datePublished } : {}),
@@ -286,7 +287,7 @@ export default function SEOHead({
           "@type": "WebPage",
           "@id": resolvedCanonical
         },
-        "image": articleData.image || `${SITE_ORIGIN}/og-image.png`,
+        "image": articleData.image || NTA_SOCIAL_IMAGE_URL,
         "url": resolvedCanonical
       };
       elements.push(addSchema(articleSchema));
