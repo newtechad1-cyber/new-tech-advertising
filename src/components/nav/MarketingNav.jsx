@@ -99,6 +99,9 @@ export default function MarketingNav() {
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [mobileExpanded, setMobileExpanded] = useState(null);
   const mobileToggleRef = useRef(null);
+  const mobileCloseRef = useRef(null);
+  const mobileMenuRef = useRef(null);
+  const homeLinkRef = useRef(null);
   const desktopDropdownTriggerRef = useRef(null);
 
   useEffect(() => {
@@ -108,22 +111,36 @@ export default function MarketingNav() {
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-      document.body.classList.add('mobile-nav-open');
-    } else {
-      document.body.style.overflow = '';
-      document.body.classList.remove('mobile-nav-open');
-    }
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('mobile-nav-open');
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
       document.body.classList.remove('mobile-nav-open');
     };
   }, [mobileOpen]);
 
   useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1280px)');
+    const synchronizeMenu = () => {
+      if (desktop.matches) {
+        const focusWasInMenu = mobileMenuRef.current?.contains(document.activeElement);
+        setMobileOpen(false);
+        setMobileExpanded(null);
+        if (focusWasInMenu) homeLinkRef.current?.focus({ preventScroll: true });
+      } else {
+        setActiveDropdown(null);
+      }
+    };
+    synchronizeMenu();
+    desktop.addEventListener('change', synchronizeMenu);
+    return () => desktop.removeEventListener('change', synchronizeMenu);
+  }, []);
+
+  useEffect(() => {
     if (!mobileOpen) return;
-    document.querySelector('#mobile-main-menu a')?.focus();
+    mobileCloseRef.current?.focus();
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -159,6 +176,7 @@ export default function MarketingNav() {
     const focusable = [...event.currentTarget.querySelectorAll('a[href], button:not([disabled])')];
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
+    if (!first || !last) return;
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
       last.focus();
@@ -179,7 +197,7 @@ export default function MarketingNav() {
         className="fixed inset-x-0 top-0 z-[100] h-16 isolate border-b border-slate-800 bg-slate-950/[0.98] shadow-lg backdrop-blur"
       >
         <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-2 px-4 sm:px-6">
-          <Link to="/" className="inline-flex min-w-0 shrink-0" aria-label="New Tech Advertising home">
+          <Link ref={homeLinkRef} to="/" className="inline-flex min-w-0 shrink-0" aria-label="New Tech Advertising home">
             <img src={LOGO_URL} alt="New Tech Advertising" className="h-8 max-w-[155px] object-contain sm:h-10 sm:max-w-none" />
           </Link>
 
@@ -254,7 +272,18 @@ export default function MarketingNav() {
         </div>
 
         {mobileOpen && (
-          <div id="mobile-main-menu" role="dialog" aria-label="Website menu" aria-modal="true" onKeyDown={keepFocusInMobileMenu} className="absolute inset-x-0 top-16 z-40 h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-slate-950 xl:hidden">
+          <div ref={mobileMenuRef} id="mobile-main-menu" role="dialog" aria-label="Website menu" aria-modal="true" onKeyDown={keepFocusInMobileMenu} className="absolute inset-x-0 top-16 z-40 h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-slate-950 xl:hidden">
+            <div className="flex items-center justify-between border-b border-slate-800 px-4 py-2">
+              <span className="font-semibold text-white">Website menu</span>
+              <button
+                ref={mobileCloseRef}
+                type="button"
+                onClick={closeMobile}
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-slate-200 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+              >
+                <X className="h-5 w-5" aria-hidden="true" /> Close menu
+              </button>
+            </div>
             <div className="space-y-1 px-4 py-4">
               {NAV_LINKS.map((link) => (
                 <div key={link.label}>
