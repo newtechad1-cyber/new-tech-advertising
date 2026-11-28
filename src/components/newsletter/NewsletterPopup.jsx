@@ -133,7 +133,7 @@ export default function NewsletterPopup() {
         <DialogPrimitive.Close asChild>
         <button
           type="button"
-          className="absolute right-4 top-4 text-slate-400 hover:text-slate-600 transition-colors"
+          className="absolute right-2 top-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700 transition-colors"
           aria-label="Close newsletter signup"
         >
           ✕
@@ -149,7 +149,7 @@ export default function NewsletterPopup() {
         </div>
 
         {status === 'success' ? (
-          <div role="status" aria-live="polite" className="flex items-center justify-center gap-2 text-[#10B981] font-medium py-6 bg-emerald-50 rounded-lg">
+          <div role="status" aria-live="polite" className="flex items-center justify-center gap-2 text-emerald-800 font-medium py-6 bg-emerald-50 rounded-lg">
             <span>🎉</span> You're in! The NTA Journal arrives by email every Tuesday morning.
           </div>
         ) : (
@@ -170,7 +170,7 @@ export default function NewsletterPopup() {
                 onChange={(e) => setName(e.target.value)}
                 placeholder="First name"
                 required
-                className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-[#10B981] focus:outline-none focus:ring-1 focus:ring-[#10B981]"
+                className="w-full rounded-lg border border-slate-500 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-500 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700"
               />
             </div>
             <div>
@@ -184,10 +184,10 @@ export default function NewsletterPopup() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@yourbusiness.com"
                 required
-                className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-[#10B981] focus:outline-none focus:ring-1 focus:ring-[#10B981]"
+                className="w-full rounded-lg border border-slate-500 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-500 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700"
               />
             </div>
-            <label className="flex items-start gap-2 text-xs leading-5 text-slate-500">
+            <label className="flex items-start gap-2 text-xs leading-5 text-slate-600">
               <input
                 type="checkbox"
                 required
@@ -200,12 +200,12 @@ export default function NewsletterPopup() {
               </span>
             </label>
             {status === 'error' && (
-              <p role="alert" className="text-red-500 text-sm text-center">{errorMessage || 'Something went wrong — please try again.'}</p>
+              <p role="alert" className="text-red-700 text-sm text-center">{errorMessage || 'Something went wrong — please try again.'}</p>
             )}
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="w-full rounded-lg bg-[#10B981] px-4 py-3 font-semibold text-white transition-colors hover:bg-emerald-600 disabled:opacity-70 flex justify-center items-center h-12"
+              className="w-full rounded-lg bg-emerald-700 px-4 py-3 font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:opacity-70 flex justify-center items-center h-12"
             >
               {status === 'loading' ? (
                 <>
@@ -216,7 +216,7 @@ export default function NewsletterPopup() {
                 "Subscribe — It's Free →"
               )}
             </button>
-            <p className="text-center text-xs text-slate-400 mt-3">
+            <p className="text-center text-xs text-slate-600 mt-3">
               No spam. Unsubscribe in one click.
             </p>
           </form>
