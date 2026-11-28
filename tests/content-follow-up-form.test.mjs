@@ -30,7 +30,7 @@ function harness(invoke, draftQuestion = '', options = {}) {
       return slots[index];
     },
   };
-  const search = options.search || '?from=%2Fcanon%2Fworking-with-ai&topic=Working+with+AI';
+  const search = options.search ?? '?from=%2Fcanon%2Fworking-with-ai&topic=Working+with+AI';
   const hash = options.hash || '';
   const context = {
     exports: {},
@@ -147,14 +147,17 @@ test('question follow-up targets the form heading and starts measurement only af
   const form = find(tree, node => node.type === 'form');
   form.props.onChangeCapture();
   form.props.onChangeCapture();
-  assert.deepEqual(JSON.parse(JSON.stringify(h.events)), [{ name: 'website_leads_follow_up_started', details: { route: path, source: 'contact_form' } }]);
+  assert.deepEqual(JSON.parse(JSON.stringify(h.events)), [
+    { name: 'contact_form_started', details: { route: '/contact', source: 'contact_form' } },
+    { name: 'website_leads_follow_up_started', details: { route: path, source: 'contact_form' } },
+  ]);
 });
 
-test('other content paths retain the existing follow-up behavior without manufacturing the measured funnel', () => {
+test('other content paths record a Contact start without manufacturing the website-leads funnel', () => {
   const h = harness(() => { throw new Error('No submission expected'); });
   const tree = h.render();
   find(tree, node => node.type === 'form').props.onChangeCapture();
-  assert.equal(h.events.length, 0);
+  assert.deepEqual(h.events.map(e => e.name), ['contact_form_started']);
 });
 
 
@@ -184,3 +187,48 @@ test('the actual question CTA keeps its context, targets the form, and emits onl
   assert.equal(events[1].details.route, path);
   assert.doesNotMatch(JSON.stringify(events), /Why isn|topic=/);
 });
+test('direct Contact diagnostics are fixed, exclude form values, and do not repeat within one request', async () => {
+  const h = harness(async () => { throw new Error('Private provider detail'); }, '', { search: '?email=private@example.invalid' });
+  let tree = h.render();
+  const form = find(tree, n => n.type === 'form');
+  form.props.onChangeCapture({ target: { name: 'company_fax' } });
+  assert.equal(h.events.length, 0, 'Honeypot changes are not visitor starts');
+  form.props.onChangeCapture();
+  form.props.onChangeCapture();
+  form.props.onInvalidCapture();
+  form.props.onInvalidCapture();
+  find(tree, n => n.props?.id === 'contact-message').props.onChange({ target: { value: 'Keep private question' } });
+  await submit(h.render());
+  await submit(h.render());
+  tree = h.render();
+  assert.deepEqual(h.events.map(e => e.name), ['contact_form_started', 'contact_form_validation_failed', 'contact_form_submit_unconfirmed']);
+  assert.ok(h.events.every(e => e.details.route === '/contact' && e.details.source === 'contact_form'));
+  assert.doesNotMatch(JSON.stringify(h.events), /Private|private@|Keep private|topic=|email=/);
+  assert.equal(find(tree, n => n.props?.id === 'contact-message').props.value, 'Keep private question');
+  assert.match(text(find(tree, n => n.props?.role === 'alert')), /could not confirm.*before trying again/);
+  assert.doesNotMatch(text(tree), /Your request is saved|Private provider/);
+});
+
+test('saved Contact confirmation receives focus and a new message restores form focus and diagnostic guards', async () => {
+  const h = harness(async () => ({ data: { success: true, submission_id: 'mock-saved' } }), '', { search: '' });
+  let tree = h.render();
+  assert.equal(h.events.length, 0);
+  await submit(tree);
+  tree = h.render();
+  const heading = find(tree, n => n.type === 'h2' && text(n) === 'Your request is saved');
+  assert.equal(heading.props.tabIndex, -1);
+  assert.equal(heading.props['aria-describedby'], 'contact-confirmation-details');
+  const focus = [];
+  heading.ref.current = { focus() { focus.push('saved'); }, scrollIntoView() {} };
+  h.effects.splice(0).forEach(effect => effect());
+  assert.deepEqual(focus, ['saved']);
+  find(tree, n => /Send Another Message/.test(text(n)) && typeof n.props?.onClick === 'function').props.onClick();
+  tree = h.render();
+  find(tree, n => n.props?.id === 'follow-up-request').ref.current = { focus() { focus.push('form'); }, scrollIntoView() {} };
+  h.effects.splice(0).forEach(effect => effect());
+  assert.deepEqual(focus, ['saved', 'form']);
+  find(tree, n => n.type === 'form').props.onChangeCapture();
+  assert.deepEqual(h.events.map(e => e.name), ['contact_form_started', 'contact_form_started']);
+  assert.ok(!h.events.some(e => e.name === 'contact_form_saved'), 'Confirmed-save measurement belongs only to the shared wrapper');
+});
+
