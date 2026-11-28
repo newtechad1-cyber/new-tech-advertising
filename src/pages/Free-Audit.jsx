@@ -139,7 +139,7 @@ export default function FreeAudit() {
       </section>
 
       <section className="py-16 px-6 flex-1">
-        <div className={step === 2 ? 'max-w-6xl mx-auto' : 'max-w-5xl mx-auto grid lg:grid-cols-2 gap-16 items-start'}>
+        <div className={step === 2 ? 'max-w-6xl mx-auto' : 'max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start'}>
           {step !== 2 && (
             <div>
               <h2 className="text-3xl font-black text-slate-900 mb-6">What the Free Audit Covers</h2>
@@ -168,8 +168,8 @@ export default function FreeAudit() {
             id="audit-form"
             tabIndex={-1}
             className={step === 2
-              ? 'scroll-mt-24 focus:outline-none bg-white border border-slate-200 rounded-3xl p-6 md:p-10 shadow-xl'
-              : 'scroll-mt-24 focus:outline-none bg-white border border-slate-200 rounded-3xl p-8 shadow-xl'}
+              ? 'min-w-0 w-full scroll-mt-24 focus:outline-none bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 md:p-10 shadow-xl'
+              : 'min-w-0 w-full scroll-mt-24 focus:outline-none bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-xl'}
           >
             {step === 2 ? (
               <div className="text-center py-2 md:py-4">
@@ -314,7 +314,7 @@ export default function FreeAudit() {
                   <Button
                     type="submit"
                     disabled={submitting}
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 h-auto text-lg rounded-xl shadow-lg shadow-blue-600/20"
+                    className="w-full min-w-0 whitespace-normal bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 h-auto text-base sm:text-lg leading-snug rounded-xl shadow-lg shadow-blue-600/20"
                   >
                     {submitting ? 'Submitting...' : 'Start My Free Business Gap Audit'}
                     {!submitting && <ArrowRight className="w-5 h-5 ml-2" />}
