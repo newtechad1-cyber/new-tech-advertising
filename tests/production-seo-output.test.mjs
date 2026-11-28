@@ -646,3 +646,48 @@ test('the cost worksheet exposes the full comparison as a semantic table with qu
   assert.ok(html.includes('fictional figures'));
 });
 
+
+test('route-default social metadata survives navigation from SEOHead to a page without it', () => {
+  const doc = schemaHead();
+  headEffects(doc, '/', 'src/components/shared/RouteMeta.jsx')();
+  const cleanupHome = headEffects(doc, '/')({});
+  const route = '/learning-center/videos';
+  headEffects(doc, route, 'src/components/shared/RouteMeta.jsx')();
+  // React runs a departing page's passive cleanup after the new layout effect.
+  cleanupHome();
+  const metadata = getSeoMetadata(route);
+  for (const [name, value] of [['og:title', metadata.title], ['og:description', metadata.description], ['og:url', metadata.canonical]]) {
+    const elements = doc.head.querySelectorAll('meta[property="' + name + '"]');
+    assert.equal(elements.length, 1, name);
+    assert.equal(elements[0].getAttribute('content'), value, name);
+  }
+  assert.equal(doc.head.querySelector('meta[name="twitter:title"]').getAttribute('content'), metadata.title);
+  assert.equal(doc.head.querySelector('meta[name="description"]').getAttribute('content'), metadata.description);
+  headEffects(doc, '/contact', 'src/components/shared/RouteMeta.jsx')();
+  assert.equal(doc.head.querySelector('meta[property="og:url"]').getAttribute('content'), getSeoMetadata('/contact').canonical);
+});
+
+test('all published book pages are in both discovery indexes and have an indexable output', () => {
+  const sitemap = fs.readFileSync(path.join(root, 'public/sitemap.xml'), 'utf8');
+  const ai = JSON.parse(fs.readFileSync(path.join(root, 'public/ai-sitemap.json'), 'utf8'));
+  for (const book of bookSeo.BOOK_PAGES) {
+    const canonical = 'https://newtechadvertising.com' + book.path;
+    assert.ok(sitemap.includes('<loc>' + canonical + '</loc>'), book.path);
+    assert.ok(ai.publicPages.some(page => page.canonicalUrl === canonical), book.path);
+    const html = readOutputForRoute(book.path);
+    assert.ok(html.includes('rel="canonical" href="' + canonical + '"'), book.path);
+    assert.doesNotMatch(html, /<meta name="robots" content="noindex/);
+  }
+});
+
+test('industry cards continue into real reviewed question pages and video watch IDs are unique', () => {
+  const hub = fs.readFileSync(path.join(root, 'src/pages/IndustriesHub.jsx'), 'utf8');
+  const links = [...hub.matchAll(/href:'(\/knowledge\/questions\/[^']+)'/g)].map(match => match[1]);
+  assert.equal(links.length, 4);
+  for (const route of links) {
+    assert.equal(getSeoMetadata(route).noIndex, false, route);
+    assert.ok(readOutputForRoute(route).includes('https://newtechadvertising.com' + route));
+  }
+  const lesson = fs.readFileSync(path.join(root, 'src/pages/BusinessOwnersAreTiredOfBeingSold.jsx'), 'utf8');
+  assert.equal([...lesson.matchAll(/id="watch"/g)].length, 1);
+});
