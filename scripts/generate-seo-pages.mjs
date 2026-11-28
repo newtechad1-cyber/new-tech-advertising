@@ -9,6 +9,7 @@ import { READ_WATCH_TOPICS, VIDEO_WORK_EXAMPLES, readingForVideo, videoWatchPath
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getSeoMetadata } from "../src/config/seoMetadata.js";
+import { NTA_SOCIAL_IMAGE_URL } from "../src/config/brandAssets.js";
 import { collectionsOrder } from "../src/data/masterCurriculum.js";
 import {
   KNOWLEDGE_QUESTION_LAST_UPDATED,
@@ -1631,6 +1632,8 @@ function shellMarkup(metadata, pathname) {
 function renderHtml(template, metadata, pathname) {
   const shell = shellMarkup(metadata, pathname);
   let html = template;
+  // Preserve one verified image through both static output and client routing.
+  html = html.replace(/<meta\b[^>]*(?:property|name)=["'](?:og:image|twitter:image|twitter:card)["'][^>]*>/gi, '');
   html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + shell.title + "</title>");
   html = html.replace(/<meta name="description"[^>]*>/i, '<meta name="description" content="' + shell.description + '" />');
   html = html.replace(/<meta name="robots"[^>]*>/i, "");
@@ -1667,7 +1670,7 @@ function renderHtml(template, metadata, pathname) {
     caseStudySchemaMarkup(pathname, metadata) + servicePageSchemaMarkup(pathname, metadata),
     metadata.canonical
   );
-  html = html.replace("</head>", criticalStyles + pageSchemas + '<meta name="robots" content="' + shell.robots + '" />\n    <meta property="og:title" content="' + shell.title + '" />\n    <meta property="og:description" content="' + shell.description + '" />\n    <meta property="og:url" content="' + shell.canonical + '" />\n  </head>');
+  html = html.replace("</head>", criticalStyles + pageSchemas + '<meta property="og:image" content="' + NTA_SOCIAL_IMAGE_URL + '" />\n    <meta name="twitter:image" content="' + NTA_SOCIAL_IMAGE_URL + '" />\n    <meta name="twitter:card" content="summary_large_image" />\n    <meta name="robots" content="' + shell.robots + '" />\n    <meta property="og:title" content="' + shell.title + '" />\n    <meta property="og:description" content="' + shell.description + '" />\n    <meta property="og:url" content="' + shell.canonical + '" />\n  </head>');
   html = html.replace('<div id="root"></div>', '<div id="root">' + shell.body + '</div>');
   return html;
 }
