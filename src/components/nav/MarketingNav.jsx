@@ -176,7 +176,7 @@ export default function MarketingNav() {
     <>
       <nav
         aria-label="Main website navigation"
-        className="fixed inset-x-0 top-0 z-[100] h-16 isolate border-b border-slate-800 bg-slate-950/98 shadow-lg backdrop-blur"
+        className="fixed inset-x-0 top-0 z-[100] h-16 isolate border-b border-slate-800 bg-slate-950/[0.98] shadow-lg backdrop-blur"
       >
         <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-2 px-4 sm:px-6">
           <Link to="/" className="inline-flex min-w-0 shrink-0" aria-label="New Tech Advertising home">
