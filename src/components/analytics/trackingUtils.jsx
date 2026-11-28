@@ -1,108 +1,51 @@
 import { base44 } from '@/api/base44Client';
+import { captureVisitorAttribution, isPublicMeasurementEnabled, publicMeasurementContext } from '@/lib/visitorAttribution';
 
-// Track conversion events with UTM parameters
+const EVENTS = new Set(['cta_click', 'lead_submit', 'onboarding_step_complete', 'onboarding_complete']);
+const CTA_LABELS = new Set(['Header - Start Free Trial', 'Final CTA - Start Free Trial']);
+const SERVICES = new Set(['complete-marketing', 'dfy-social', 'diy-social']);
+
+// Legacy landing-page events use the same public/test/opt-out boundary as the
+// rest of the site. Only fixed categories enter analytics, never inquiry data.
 export const trackEvent = async (eventName, properties = {}) => {
-  try {
-    // Get UTM parameters from URL or sessionStorage
-    const utmParams = getUTMParams();
-    
-    // Combine properties with UTM params
-    const eventData = {
-      ...properties,
-      ...utmParams,
-      timestamp: new Date().toISOString(),
-      page: window.location.pathname,
-      url: window.location.href
-    };
-    
-    // Track with Base44 analytics
-    await base44.analytics.track({
-      eventName,
-      properties: eventData
-    });
-    
-    // Also send to GA4 if available
-    if (window.gtag) {
-      window.gtag('event', eventName, eventData);
-    }
-    
-    console.log(`[Analytics] Tracked: ${eventName}`, eventData);
-  } catch (error) {
-    console.error(`[Analytics] Failed to track ${eventName}:`, error);
-  }
+  if (!EVENTS.has(eventName) || !isPublicMeasurementEnabled()) return;
+  const categories = {};
+  if (CTA_LABELS.has(properties.button_label)) categories.button_label = properties.button_label;
+  if (SERVICES.has(properties.selected_service)) categories.selected_service = properties.selected_service;
+  if (Number.isInteger(properties.step_id) && properties.step_id >= 1 && properties.step_id <= 10) categories.step_id = properties.step_id;
+  if (Number.isInteger(properties.goals_count) && properties.goals_count >= 0 && properties.goals_count <= 100) categories.goals_count = properties.goals_count;
+  const eventData = { ...getUTMParams(), ...categories, ...publicMeasurementContext() };
+  try { Promise.resolve(base44.analytics.track({ eventName, properties: eventData })).catch(() => {}); }
+  catch { /* Measurement must not interrupt a confirmed request. */ }
+  try { if (typeof window.gtag === 'function') window.gtag('event', eventName, eventData); }
+  catch { /* Provider failures are independent and optional. */ }
 };
 
-// Get UTM parameters from URL or sessionStorage
+// Reuse the reviewed session attribution and its safe campaign-label filter.
 export const getUTMParams = () => {
-  const params = new URLSearchParams(window.location.search);
-  const utmParams = {};
-  
-  // Check URL first
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'source', 'campaign'].forEach(key => {
-    const value = params.get(key);
-    if (value) {
-      utmParams[key] = value;
-      // Store in sessionStorage for persistence
-      sessionStorage.setItem(key, value);
-    }
-  });
-  
-  // Fall back to sessionStorage if not in URL
-  if (Object.keys(utmParams).length === 0) {
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'source', 'campaign'].forEach(key => {
-      const value = sessionStorage.getItem(key);
-      if (value) {
-        utmParams[key] = value;
-      }
-    });
-  }
-  
-  return utmParams;
+  const attribution = captureVisitorAttribution();
+  return Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+    .filter(key => attribution[key]).map(key => [key, attribution[key]]));
 };
 
-// Save UTM params to lead/client record
+// Save safe attribution to an existing record when its caller requests it.
 export const saveUTMsToRecord = async (entityName, recordId) => {
   try {
     const utmParams = getUTMParams();
     if (Object.keys(utmParams).length > 0) {
-      await base44.entities[entityName].update(recordId, {
-        utm_data: JSON.stringify(utmParams)
-      });
+      await base44.entities[entityName].update(recordId, { utm_data: JSON.stringify(utmParams) });
     }
-  } catch (error) {
-    console.error('[Analytics] Failed to save UTM params:', error);
-  }
+  } catch { /* Optional attribution cannot change the record-save outcome. */ }
 };
 
-// Track CTA clicks
-export const trackCTAClick = (buttonLabel, additionalProps = {}) => {
-  trackEvent('cta_click', {
-    button_label: buttonLabel,
-    ...additionalProps
-  });
-};
+export const trackCTAClick = (buttonLabel) =>
+  trackEvent('cta_click', { button_label: buttonLabel });
 
-// Track lead submission
-export const trackLeadSubmit = (leadData) => {
-  trackEvent('lead_submit', {
-    business_name: leadData.business_name,
-    selected_service: leadData.selectedService
-  });
-};
+export const trackLeadSubmit = (leadData) =>
+  trackEvent('lead_submit', { selected_service: leadData.selectedService });
 
-// Track onboarding step completion
-export const trackOnboardingStep = (stepId, stepName) => {
-  trackEvent('onboarding_step_complete', {
-    step_id: stepId,
-    step_name: stepName
-  });
-};
+export const trackOnboardingStep = (stepId) =>
+  trackEvent('onboarding_step_complete', { step_id: stepId });
 
-// Track onboarding completion
-export const trackOnboardingComplete = (profileData) => {
-  trackEvent('onboarding_complete', {
-    business_name: profileData.business_name,
-    industry: profileData.industry,
-    goals_count: profileData.marketing_goals?.length || 0
-  });
-};
+export const trackOnboardingComplete = (profileData) =>
+  trackEvent('onboarding_complete', { goals_count: profileData.marketing_goals?.length || 0 });
