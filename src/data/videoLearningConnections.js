@@ -6,6 +6,12 @@ export const VIDEO_GALLERY_PATH = '/learning-center/videos';
 // Editorial topic connections, not claims that a video is a word-for-word
 // recording of the lesson. Add only verified public videos and existing pages.
 export const VIDEO_READING_CONNECTIONS = [
+{
+  "videoId": "-0QjRQ0ZeAc",
+  "title": "I Still Have to Remind Myself to Ask First | NTA Growth Show 19",
+  "href": "/knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first",
+  "audioPending": true
+},
   {
     videoId: '0WvTalkYedk',
     title: 'The Person Behind the AI Matters | NTA Growth Show 17',

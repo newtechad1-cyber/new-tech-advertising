@@ -1,5 +1,19 @@
 // Verified audio metadata keyed by existing episode identity.
 export const GROWTH_SHOW_AUDIO = {
+  "-0QjRQ0ZeAc": {
+  "audio_status": "Ready",
+  "audio_url": "https://newtechadvertising.com/audio/growth-show/-0QjRQ0ZeAc.mp3",
+  "audio_content_type": "audio/mpeg",
+  "audio_byte_length": 7736686,
+  "audio_duration_seconds": 322.324898,
+  "audio_source_url": "https://www.youtube.com/watch?v=-0QjRQ0ZeAc",
+  "audio_verified_at": "2026-11-30T16:35:15.789Z",
+  "audio_complete": true,
+  "audio_sound_checked": true,
+  "audio_seek_checked": true,
+  "audio_verification_method": "Complete original audio extracted from Rick's approved final 322.28-second video master, including his intro, accepted conversation and outro. MP3 duration 322.324898 seconds; full decode, program audio match and non-silent beginning/end checks passed in production QA. Exact 7,736,686-byte SHA256 matches the approved MP3. Base44 asset and the canonical local preview path returned audio/mpeg with correct HTTP 206 byte ranges. This source entry verifies the prepared artifact; the live entity remains Review until the deployed canonical URL is checked. Human whole-program listening is not claimed.",
+  "audio_sha256": "ea721873097bc61c2597490bab415317377cf568eb1a1e0cfc5358835c8e02bd"
+},
   "0WvTalkYedk": {
     "audio_status": "Ready",
     "audio_url": "https://newtechadvertising.com/audio/growth-show/0WvTalkYedk.mp3",

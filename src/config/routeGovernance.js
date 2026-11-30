@@ -292,6 +292,8 @@ export const ROUTE_OVERRIDES = {
   '/journal/:slug':              'public',
   '/growth-show.xml': 'public',
   '/growth-show':                'public',
+  '/growth-show/i-still-have-to-remind-myself-to-ask-first': 'public',
+  '/journal/issue-19-i-still-have-to-remind-myself-to-ask-first': 'public',
   '/growth-show/i-asked-ai-to-seo-my-website-why-wasnt-that-enough': 'public',
   '/journal/issue-14-i-asked-ai-to-seo-my-website-why-wasnt-that-enough': 'public',
   '/journal/issue-14-ai-seo-growth-show-video-follow-up': 'public',

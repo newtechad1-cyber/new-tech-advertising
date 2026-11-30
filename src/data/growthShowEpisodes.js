@@ -9,6 +9,34 @@ const PERSON_BEHIND_AI_LESSON_PATH = '/knowledge/ai-foundations/' + lesson22.slu
  */
 export const SEED_GROWTH_SHOW_EPISODES = [
 {
+  "id": "6b0adf795be9b9b1ad540aec",
+  "episode_number": 19,
+  "title": "I Still Have to Remind Myself to Ask First | NTA Growth Show 19",
+  "slug": "i-still-have-to-remind-myself-to-ask-first",
+  "summary": "The Free AI Guy interviews Rick Hesse about a recent sales call, the habit Rick still catches in himself, and how listening helps a business owner discover what to work on first.",
+  "status": "Published",
+  "featured": true,
+  "youtube_video_id": "-0QjRQ0ZeAc",
+  "published_date": "2026-11-30",
+  "thumbnail_url": "https://i.ytimg.com/vi/-0QjRQ0ZeAc/hqdefault.jpg",
+  "youtube_knowledge_id": "6b0da5a760e5160ccf76a463",
+  "publishing_article_id": "6b0adf634c938a8262a38008",
+  "source_article_slug": "i-still-have-to-remind-myself-to-ask-first",
+  "related_lesson_canon_ids": [
+    "what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first"
+  ],
+  "related_journal_issue_ids": [
+    "6b0adf77fd7e1381851a12db",
+    "issue-19-i-still-have-to-remind-myself-to-ask-first"
+  ],
+  "playlist_slug": "nta-growth-show",
+  "cta_text": "Read the full lesson",
+  "cta_url": "https://newtechadvertising.com/knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first",
+  "podcast_url": "https://newtechadvertising.com/audio/growth-show/-0QjRQ0ZeAc.mp3",
+  "audio_status": "Review",
+  "notes": "Verified public YouTube video published 2026-11-30T16:29:47Z; complete 5:22 owner-approved program. The source release includes the full original MP3 and locally verified audio metadata. Production Listen remains Review until canonical live audio verification and entity activation after Rick's Publish. Journal 19 retains its approved 2026-12-01 issue date; no subscriber email is sent."
+},
+{
   id: '6b02ee6faa06b5b7173b8d94',
   episode_number: 17,
   title: 'The Person Behind the AI Matters | NTA Growth Show 17',
@@ -214,6 +242,15 @@ export const SEED_GROWTH_SHOW_EPISODES = [
  * adapter makes that source available to the relationship graph.
  */
 export const GROWTH_SHOW_SOURCE_ARTICLES = [
+{
+  "id": "6b0adf634c938a8262a38008",
+  "slug": "i-still-have-to-remind-myself-to-ask-first",
+  "title": "I Still Have to Remind Myself to Ask First",
+  "summary": "Rick Hesse reflects on a recent sales call and the habit he still catches in himself: presenting an idea before understanding the other person's situation. He explores how listening helps people discover a useful first step together.",
+  "canonical_url": "https://newtechadvertising.com/knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first",
+  "status": "Published",
+  "related_lesson_ids": []
+},
 {
   id: 'lesson-' + lesson22.slug,
   slug: lesson22.slug,

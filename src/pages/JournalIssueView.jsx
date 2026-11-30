@@ -9,6 +9,8 @@ import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
 import ContentNextSteps from '@/components/knowledge/ContentNextSteps';
+import LessonMediaOptions from '@/components/knowledge/LessonMediaOptions';
+import { VIDEO_READING_CONNECTIONS } from '@/data/videoLearningConnections';
 import { useKnowledgeGraph } from '@/lib/knowledgeGraph';
 import { SEED_JOURNAL_ENTRIES } from '@/data/canonSeed';
 import { isJournalFollowUp, getPublicJournalArchive, getJournalLessonPath } from '@/lib/journalIssueIdentity';
@@ -91,6 +93,9 @@ export default function JournalIssueView({ issueSlug }) {
 
   const weeklyIssues = getPublicJournalArchive(published);
   const lessonPath = getJournalLessonPath(issue);
+  const hasConnectedFormats = VIDEO_READING_CONNECTIONS.some(connection =>
+    connection.href === lessonPath && issue.related_video_url?.includes(connection.videoId)
+  );
   const issueIndex = issue ? weeklyIssues.indexOf(issue) : -1;
   const nextIssue = issueIndex > 0 ? weeklyIssues[issueIndex - 1] : null;
   const prevIssue = issueIndex >= 0 && issueIndex < weeklyIssues.length - 1
@@ -164,7 +169,7 @@ export default function JournalIssueView({ issueSlug }) {
                   </div>
                 )}
 
-                {issue.cta_text && lessonPath && (
+                {issue.cta_text && lessonPath && !hasConnectedFormats && (
                   <div className="mt-8 mb-6 rounded-2xl border border-indigo-500/20 bg-indigo-500/10 p-5">
                     <p className="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2">
                       Related Knowledge Library lesson
@@ -179,7 +184,9 @@ export default function JournalIssueView({ issueSlug }) {
                   </div>
                 )}
 
-                {issue.related_video_url && (
+                {hasConnectedFormats && <LessonMediaOptions path={lessonPath} readHref={lessonPath} />}
+
+                {issue.related_video_url && !hasConnectedFormats && (
                   <div className="mb-6 rounded-2xl border border-blue-500/20 bg-blue-500/10 p-5">
                     <p className="text-xs font-bold uppercase tracking-wider text-blue-400 mb-2">
                       This week's video

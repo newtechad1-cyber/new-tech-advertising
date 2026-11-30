@@ -8,6 +8,14 @@ export const NTA_YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@RickHesse';
 // Two additional Growth Show uploads verified from the official feed on 2026-09-29.
 export const VERIFIED_VIDEO_SELECTION = [
 {
+  "youtubeId": "-0QjRQ0ZeAc",
+  "title": "I Still Have to Remind Myself to Ask First | NTA Growth Show 19",
+  "publishedAt": "2026-11-30T16:29:47Z",
+  "galleryCategory": "Growth Show",
+  "relatedUrl": "/growth-show/i-still-have-to-remind-myself-to-ask-first",
+  "summary": "The Free AI Guy interviews Rick Hesse about a recent sales call, the habit Rick still catches in himself, and how listening helps a business owner discover what to work on first."
+},
+{
   youtubeId: '0WvTalkYedk',
   title: 'The Person Behind the AI Matters | NTA Growth Show 17',
   publishedAt: '2026-11-22T08:19:49-08:00',

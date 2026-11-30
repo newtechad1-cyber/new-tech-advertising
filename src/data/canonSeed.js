@@ -132,6 +132,65 @@ export const DUPLICATE_GROUPS = [
 // available even before Base44 contains its first JournalIssue record.
 export const SEED_JOURNAL_ENTRIES = [
 {
+  "id": "6b0adf77fd7e1381851a12db",
+  "issue_number": 19,
+  "volume": 1,
+  "title": "I Still Have to Remind Myself to Ask First",
+  "subtitle": "Let the other person's answer shape the conversation.",
+  "slug": "issue-19-i-still-have-to-remind-myself-to-ask-first",
+  "date": "2026-12-01",
+  "status": "Published",
+  "estimated_reading_time": "3 min read",
+  "closing_message": "What helps you feel understood when someone offers your business advice? Take a moment to consider it, or reply and share your thoughts.\n\nRick Hesse\nNew Tech Advertising",
+  "editor_signature": "Rick Hesse",
+  "selected_articles": [
+    {
+      "source_type": "PublishingArticle",
+      "source_id": "6b0adf634c938a8262a38008",
+      "title": "I Still Have to Remind Myself to Ask First",
+      "url": "https://newtechadvertising.com/knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first",
+      "excerpt": "Rick Hesse reflects on a recent sales call and the habit he still catches in himself: presenting an idea before understanding the other person's situation. He explores how listening helps people discover a useful first step together.",
+      "reading_time": "8 min read",
+      "featured_image_url": null,
+      "is_lead": true,
+      "display_order": 1
+    }
+  ],
+  "from_ricks_desk": "Recently, someone contacted me about services similar to ones I already offer. Before agreeing to a call, I asked whether she was interested in selling me something or looking for support with her advertising. I explained that I offered the services she was presenting.\n\nShe replied, “I may have some leads for you.”\n\nThat gave me a reason to speak with her. When the call began, she launched into what her company did, without showing interest in my business.\n\nThe experience made me look at myself. Throughout my career, I presented ideas through the particular media I represented. I would see possibilities and explain how what I offered might help.\n\nI still catch myself doing it. An idea seems clear to me, and I can start explaining before I understand what the other person is struggling with. That is why I still need the reminder to ask first.",
+  "what_we_built": "I developed this week's Knowledge Library lesson, “I Still Have to Remind Myself to Ask First,” from that experience and the questions it raised about my own work.\n\nThe lesson explores how a conversation can help us understand where our ideas fit in someone else's situation. It is a reminder I want to carry into my work at NTA, where I have plenty of possibilities to explain and still need to understand which ones would be useful to the person in front of me.",
+  "what_we_learned": "Experience helps me notice opportunities. A first look at a business still leaves a lot to understand about its history, pressures, and priorities.\n\nImagine seeing an opportunity to attract more customers, then learning that the owner is struggling to respond to the inquiries already coming in. Organizing those responses may be where the owner wants to begin.\n\nTheir answer needs to influence my recommendation. It may change the idea, its timing, or the next question I ask.\n\nThat is the reminder I am taking from this: asking first matters when I give the answer room to change what happens next.",
+  "what_it_means_for_your_business": "You may recognize this in your own conversations with customers. You know your work, see a possible solution, and want to explain it. Taking time to understand their concern helps you decide how your experience can serve them.\n\nI find it useful to ask what they have already tried, where the difficulty shows up, and what they wish would happen differently. Then I can explain what I think I heard and ask whether I understood correctly.\n\nSometimes a first step becomes clear quickly. Sometimes we need another conversation.\n\nThe outcome I want is that we agree to continue the conversation and discover their next step or what they want to work on first. I believe trust can begin when someone feels their concerns are being taken seriously and their answers affect the direction we take.",
+  "this_weeks_challenge": "In your next conversation with a customer or prospective client, give yourself a moment before presenting an idea. Ask what they are trying to work through, and let their answer guide your next question.\n\nAfterward, consider:\n\n- What did I learn about what matters to this person?\n- How did that influence what I suggested?\n- Did we find a useful reason to continue?\n\nI will be asking myself those questions, too. I still have ideas to offer. I want them to grow from a conversation in which the other person has been heard.",
+  "summary": "A recent sales call made me examine my own habit of explaining an idea before understanding the other person's situation. This week, I explore how listening can help us discover a useful place to begin together.",
+  "featured_image_url": "https://i.ytimg.com/vi/-0QjRQ0ZeAc/hqdefault.jpg",
+  "category": "Founder Reflections",
+  "series": "NTA Journal",
+  "tags": [
+    "NTA Point of View",
+    "listening",
+    "customer discovery",
+    "sales conversations",
+    "trust"
+  ],
+  "related_article_ids": [
+    "6b0adf634c938a8262a38008"
+  ],
+  "related_video_ids": [
+    "6b0da5a760e5160ccf76a463"
+  ],
+  "related_learning_lesson_ids": [
+    "what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first"
+  ],
+  "related_service_slugs": [],
+  "publishing_article_id": "6b0adf634c938a8262a38008",
+  "author": "Rick Hesse",
+  "featured": false,
+  "cta_text": "Read the full lesson",
+  "cta_url": "https://newtechadvertising.com/knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first",
+  "related_video_url": "https://www.youtube.com/watch?v=-0QjRQ0ZeAc",
+  "related_video_title": "I Still Have to Remind Myself to Ask First | NTA Growth Show 19"
+},
+{
   "subtitle": "Experience, judgment, and seeing how everything fits together",
   "estimated_reading_time": "3 min read",
   "introduction_headline": null,
