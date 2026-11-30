@@ -106,6 +106,7 @@ export default function GrowthShowEpisode({ initialVideo = null, initialSlug = n
               <iframe
                 className="h-full w-full"
                 src={`https://www.youtube-nocookie.com/embed/${episode.youtubeVideoId}`}
+                referrerPolicy="strict-origin-when-cross-origin"
                 title={episode.title}
                 loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
