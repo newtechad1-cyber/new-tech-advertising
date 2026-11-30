@@ -9,7 +9,7 @@ export default function LessonMediaOptions({ path, readHref = '#lesson-reading' 
   const { episodes } = useGrowthShow();
   const [selected, setSelected] = useState(null);
   const connections = VIDEO_READING_CONNECTIONS.filter(connection => connection.href === path);
-  const { hash } = useLocation();
+  const { hash, pathname } = useLocation();
   useEffect(() => {
     if ((hash !== '#listen' && hash !== '#watch') || !connections.length) return;
     const connection = connections[0];
@@ -36,6 +36,7 @@ export default function LessonMediaOptions({ path, readHref = '#lesson-reading' 
           {(connection.audioReady || episode?.audioReady) && <button type="button" aria-pressed={selected?.mode === 'listen' && selected.connection.videoId === connection.videoId} onClick={() => setSelected({ mode: 'listen', connection })} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-cyan-300 px-5 py-3 font-bold text-slate-950"><Headphones aria-hidden="true" className="h-5 w-5" /> Listen to the podcast</button>}
         </div>
         {episode && <Link to={'/growth-show/' + episode.slug} className="mt-4 inline-block font-semibold text-cyan-300">Episode resources →</Link>}
+        {connection.journalHref && connection.journalHref !== pathname && <Link to={connection.journalHref} className="mt-4 block font-semibold text-cyan-300">{connection.journalTitle || 'Read the related Journal'} →</Link>}
       </div>;
     })}
     {selected?.mode === 'watch' && <div id="watch" className="mt-6 aspect-video scroll-mt-24 overflow-hidden rounded-xl bg-black"><iframe className="h-full w-full" src={'https://www.youtube-nocookie.com/embed/' + selected.connection.videoId + '?rel=0'} title={selectedEpisode?.title || selected.connection.title} referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div>}

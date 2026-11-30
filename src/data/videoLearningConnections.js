@@ -10,6 +10,8 @@ export const VIDEO_READING_CONNECTIONS = [
   "videoId": "-0QjRQ0ZeAc",
   "title": "I Still Have to Remind Myself to Ask First | NTA Growth Show 19",
   "href": "/knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first",
+  "journalHref": "/journal/issue-19-i-still-have-to-remind-myself-to-ask-first",
+  "journalTitle": "Read Journal Issue 19",
   "audioPending": true
 },
   {
