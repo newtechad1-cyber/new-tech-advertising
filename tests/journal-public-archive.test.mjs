@@ -18,12 +18,12 @@ const restricted = Object.keys(schema.properties).filter(key => schema.propertie
 const publicRecord = issue => Object.fromEntries(Object.entries(issue).filter(([key]) => !restricted.includes(key)));
 const publicIssues = seeds.map(publicRecord);
 
-test('all 17 weekly issues remain visible without any admin-only email fields', () => {
+test('all 18 published weekly issues remain visible without any admin-only email fields', () => {
   const archive = getPublicJournalArchive(publicIssues);
-  assert.deepEqual(archive.map(issue => issue.issue_number), Array.from({ length: 17 }, (_, i) => 17 - i));
-  assert.equal(archive[0].slug, 'issue-17-the-person-behind-the-ai-matters');
-  assert.equal(archive[0].date, '2026-11-23');
-  assert.equal(archive[0].related_video_url, 'https://www.youtube.com/watch?v=0WvTalkYedk');
+  assert.deepEqual(archive.map(issue => issue.issue_number), [19, ...Array.from({ length: 17 }, (_, i) => 17 - i)]);
+  assert.equal(archive[0].slug, 'issue-19-i-still-have-to-remind-myself-to-ask-first');
+  assert.equal(archive[0].date, '2026-12-01');
+  assert.equal(archive[0].related_video_url, 'https://www.youtube.com/watch?v=-0QjRQ0ZeAc');
   assert.equal(archive.find(issue => issue.issue_number === 15).related_video_url, 'https://youtu.be/8PQyPhqT_LE');
   assert.ok(archive.every(issue => restricted.every(key => !(key in issue))));
   assert.equal(archive.find(issue => issue.issue_number === 1).slug, 'issue-1-the-system-behind-the-work');
@@ -43,8 +43,8 @@ test('drafts, archived records, legacy articles, follow-ups and duplicates stay 
     { ...issue, slug: 'older-alias' },
   ];
   const archive = getPublicJournalArchive(records);
-  assert.equal(archive.length, 17);
-  assert.equal(archive[0].slug, issue.slug);
+  assert.equal(archive.length, 18);
+  assert.equal(archive.find(item => item.issue_number === 17).slug, issue.slug);
   assert.equal(JSON.stringify(publicIssues), before);
   assert.deepEqual(getPublicJournalArchive(), []);
   assert.deepEqual(getPublicJournalArchive(null), []);
@@ -57,13 +57,13 @@ test('public saved editions replace snapshots without depending on newsletter_su
   const mergedIssue = archive.find(item => item.issue_number === 15);
   assert.equal(mergedIssue.id, 'saved-public');
   assert.equal(mergedIssue.title, saved.title);
-  assert.equal(archive[0].issue_number, 17);
-  assert.equal(archive.length, 17);
+  assert.equal(archive[0].issue_number, 19);
+  assert.equal(archive.length, 18);
 });
-test('Issues 16 and 17 preserve their approved teaching in the static archive source', () => {
+test('Issues 16, 17 and 19 preserve their approved teaching in the static archive source', () => {
   const data = JSON.parse(readFileSync(new URL('../public/ai-sitemap.json', import.meta.url), 'utf8'));
   const fields = ['from_ricks_desk', 'what_we_built', 'what_we_learned', 'what_it_means_for_your_business', 'this_weeks_challenge'];
-  for (const number of [16, 17]) {
+  for (const number of [16, 17, 19]) {
     const issue = publicIssues.find(item => item.issue_number === number);
     const matches = data.journalIssues.filter(item => item.issueNumber === number);
     assert.equal(matches.length, 1);
