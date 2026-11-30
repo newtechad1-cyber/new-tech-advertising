@@ -49,25 +49,26 @@ function listRenderedHtml(directory = distDir) {
   return files;
 }
 
-test('Journal archive initial HTML links to all 17 weekly editions with the newest first', () => {
+test('Journal archive initial HTML links to all 18 published weekly editions with the newest first', () => {
   const html = readOutputForRoute('/journal');
   const data = JSON.parse(fs.readFileSync(path.join(root, 'public', 'ai-sitemap.json'), 'utf8'));
   const weekly = data.journalIssues.filter(issue =>
     issue.publicStatus === 'published' && !issue.canonicalUrl.endsWith('-follow-up')
   );
-  assert.equal(weekly.length, 17);
+  assert.equal(weekly.length, 18);
   assert.match(html, /data-static-journal-archive="true"/);
-  assert.match(html, /17 published issues/);
+  assert.match(html, /18 published issues/);
   for (const issue of weekly) {
     const route = new URL(issue.canonicalUrl).pathname;
     assert.ok(html.includes('href="' + route + '"'), route);
     assert.ok(fs.existsSync(path.join(distDir, route.slice(1), 'index.html')), route);
   }
   const links = [...html.matchAll(/href="(\/journal\/[^"]+)"/g)].map(match => match[1]);
-  assert.equal(links.length, 17);
-  assert.equal(new Set(links).size, 17);
-  assert.equal(links[0], '/journal/issue-17-the-person-behind-the-ai-matters');
-  assert.equal(links[1], '/journal/issue-16-i-build-with-ai');
+  assert.equal(links.length, 18);
+  assert.equal(new Set(links).size, 18);
+  assert.equal(links[0], '/journal/issue-19-i-still-have-to-remind-myself-to-ask-first');
+  assert.equal(links[1], '/journal/issue-17-the-person-behind-the-ai-matters');
+  assert.equal(links[2], '/journal/issue-16-i-build-with-ai');
   assert.doesNotMatch(html, /First Issue Coming Soon|launches with Issue #1|video-follow-up/);
 });
 
