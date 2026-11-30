@@ -230,6 +230,7 @@ export const ROUTE_OVERRIDES = {
   '/our-work':                   'public',
   '/our-story':                  'public',
   '/knowledge':                  'public',
+  '/knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first': 'public',
   '/knowledge/questions':        'public',
   ...KNOWLEDGE_QUESTION_ROUTE_OVERRIDES,
   '/brand-book':                 'public',
