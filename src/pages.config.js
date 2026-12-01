@@ -8,6 +8,8 @@ import NativeGrowthEpisode19 from './pages/growth-show/i-still-have-to-remind-my
 import NativeGrowthEpisode15 from './pages/growth-show/what-is-geo-getting-your-business-ready-for-ai-search';
 import NativeGrowthEpisode14 from './pages/growth-show/i-asked-ai-to-seo-my-website-why-wasnt-that-enough';
 import JournalIssue17 from './pages/journal/issue-17-the-person-behind-the-ai-matters';
+import BookQuestionLesson from './pages/knowledge/a-book-for-the-question-you-are-working-through';
+import JournalIssue18 from './pages/journal/issue-18-a-book-for-the-question-you-are-working-through';
 import JournalIssue19 from './pages/journal/issue-19-i-still-have-to-remind-myself-to-ask-first';
 import JournalIssue14 from './pages/journal/issue-14-i-asked-ai-to-seo-my-website-why-wasnt-that-enough';
 import JournalIssue14FollowUp from './pages/journal/issue-14-ai-seo-growth-show-video-follow-up';
@@ -282,6 +284,8 @@ const PAGES = {
   'growth-show/what-is-geo-getting-your-business-ready-for-ai-search': NativeGrowthEpisode15,
   'growth-show/i-asked-ai-to-seo-my-website-why-wasnt-that-enough': NativeGrowthEpisode14,
   'journal/issue-17-the-person-behind-the-ai-matters': JournalIssue17,
+  'knowledge/a-book-for-the-question-you-are-working-through': BookQuestionLesson,
+  'journal/issue-18-a-book-for-the-question-you-are-working-through': JournalIssue18,
   'journal/issue-19-i-still-have-to-remind-myself-to-ask-first': JournalIssue19,
   'journal/issue-14-i-asked-ai-to-seo-my-website-why-wasnt-that-enough': JournalIssue14,
   'journal/issue-14-ai-seo-growth-show-video-follow-up': JournalIssue14FollowUp,
