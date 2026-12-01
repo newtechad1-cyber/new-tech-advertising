@@ -214,7 +214,7 @@ export const SEED_JOURNAL_ENTRIES = [
     "a-book-for-the-question-you-are-working-through"
   ],
   "related_service_slugs": [],
-  "publishing_article_id": null,
+  "publishing_article_id": "6b0eeeae910073b07ed42562",
   "canon_entry_id": null,
   "newsletter_sent": false,
   "newsletter_subject": "A book for the question you are working through",
