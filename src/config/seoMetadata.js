@@ -746,6 +746,16 @@ export function getSeoMetadata(pathname, { publishedJournal = false } = {}) {
     };
   }
 
+  if (canonicalPath === "/knowledge/a-book-for-the-question-you-are-working-through") {
+    return {
+      title: "A Book for the Question You Are Working Through | NTA Knowledge Library",
+      description: "Choose a question, explore three free NTA books, and put one practical business idea to work.",
+      canonical: canonicalUrl(canonicalPath),
+      noIndex: false,
+      routeSpecific: true,
+    };
+  }
+
   const segments = canonicalPath.split("/").filter(Boolean);
   if (segments[0] === "knowledge" && segments[1] === "questions") {
     const question = segments.length === 3
