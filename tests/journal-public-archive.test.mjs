@@ -18,9 +18,9 @@ const restricted = Object.keys(schema.properties).filter(key => schema.propertie
 const publicRecord = issue => Object.fromEntries(Object.entries(issue).filter(([key]) => !restricted.includes(key)));
 const publicIssues = seeds.map(publicRecord);
 
-test('all 18 published weekly issues remain visible without any admin-only email fields', () => {
+test('all 19 published weekly issues remain visible without any admin-only email fields', () => {
   const archive = getPublicJournalArchive(publicIssues);
-  assert.deepEqual(archive.map(issue => issue.issue_number), [19, ...Array.from({ length: 17 }, (_, i) => 17 - i)]);
+  assert.deepEqual(archive.map(issue => issue.issue_number), [19, ...Array.from({ length: 18 }, (_, i) => 18 - i)]);
   assert.equal(archive[0].slug, 'issue-19-i-still-have-to-remind-myself-to-ask-first');
   assert.equal(archive[0].date, '2026-12-01');
   assert.equal(archive[0].related_video_url, 'https://www.youtube.com/watch?v=-0QjRQ0ZeAc');
@@ -43,7 +43,7 @@ test('drafts, archived records, legacy articles, follow-ups and duplicates stay 
     { ...issue, slug: 'older-alias' },
   ];
   const archive = getPublicJournalArchive(records);
-  assert.equal(archive.length, 18);
+  assert.equal(archive.length, 19);
   assert.equal(archive.find(item => item.issue_number === 17).slug, issue.slug);
   assert.equal(JSON.stringify(publicIssues), before);
   assert.deepEqual(getPublicJournalArchive(), []);
@@ -58,7 +58,7 @@ test('public saved editions replace snapshots without depending on newsletter_su
   assert.equal(mergedIssue.id, 'saved-public');
   assert.equal(mergedIssue.title, saved.title);
   assert.equal(archive[0].issue_number, 19);
-  assert.equal(archive.length, 18);
+  assert.equal(archive.length, 19);
 });
 test('Issues 16, 17 and 19 preserve their approved teaching in the static archive source', () => {
   const data = JSON.parse(readFileSync(new URL('../public/ai-sitemap.json', import.meta.url), 'utf8'));
