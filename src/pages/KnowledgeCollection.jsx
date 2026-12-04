@@ -102,7 +102,7 @@ export default function KnowledgeCollection({ collectionSlug: collectionSlugOver
               {collection.description}
             </p>
             <p className="text-sm text-slate-500 mb-10">
-              {isLifetimeCollection ? 'People → Experience → Connections → Economics → AI → Voice. Follow the six lessons in order to see how these ideas came together.' : 'A learning series is a group of related lessons. Choose any lesson below, or begin with Lesson 1 and work through them in order.'}
+              {isLifetimeCollection ? 'People, experience, connections, AI, listening, and feedback. Follow the lessons in order to see how these ideas came together.' : 'A learning series is a group of related lessons. Choose any lesson below, or begin with Lesson 1 and work through them in order.'}
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-6">
