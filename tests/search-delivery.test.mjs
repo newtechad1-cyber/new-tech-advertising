@@ -39,6 +39,21 @@ test('podcast initial content and error output are distinct from the homepage', 
   assert.equal(getSeoMetadata('/knowledge/business-foundations/nonexistent-lesson').noIndex, true);
 });
 
+test('Contact initial HTML identifies the inquiry page and offers usable call and text links without JavaScript', () => {
+  const metadata = getSeoMetadata('/contact');
+  const html = fs.readFileSync('dist/contact.html', 'utf8');
+  const dir = fs.readFileSync('dist/contact/index.html', 'utf8');
+  assert.equal(html, dir);
+  assert.ok(html.includes('<title>' + metadata.title + '</title>'));
+  assert.ok(html.includes('<link rel="canonical" href="' + metadata.canonical + '"'));
+  assert.match(html, /<h1>Talk to My Office™<\/h1>/);
+  assert.match(html, /<h2>Ask Rick to follow up<\/h2>/);
+  assert.match(html, /href="tel:6414208816"/);
+  assert.match(html, /href="sms:16414208816"/);
+  assert.match(html, /require JavaScript/);
+  assert.doesNotMatch(html, /<form\b|name="robots" content="[^"]*noindex/);
+});
+
 test('clean public routes have matching directory indexes for exact-path hosting', () => {
   const sitemap = fs.readFileSync('public/sitemap.xml', 'utf8');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);

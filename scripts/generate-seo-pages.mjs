@@ -1582,6 +1582,27 @@ function podcastStaticBody(pathname) {
   return '<main data-prerendered="true" class="seo-shell"><h1>Prefer to listen? Start here.</h1><p>Full audio episodes of the NTA Growth Show with Rick Hesse. Choose an episode, listen here, or explore its related video and reading.</p>' + episodes.map(e => '<article id="' + escapeHtml(e.slug) + '"><h2>' + escapeHtml(e.title) + '</h2><p>' + escapeHtml(e.summary) + '</p><audio controls preload="none" src="' + escapeHtml(GROWTH_SHOW_AUDIO[e.youtube_video_id].audio_url) + '"></audio><p><a href="/growth-show/' + escapeHtml(e.slug) + '#watch">Watch video and explore episode resources</a></p></article>').join('') + '<nav aria-label="Learning formats"><a href="/knowledge">Read lessons</a><a href="/learning-center/videos">Watch videos</a><a href="/books">Explore books</a><a href="/growth-show.xml">Podcast RSS feed</a></nav></main>';
 }
 
+// Contact's initial HTML should describe the actual inquiry journey, even
+// when a reader cannot run the interactive form. No nonfunctional fake form.
+function contactStaticBody(pathname) {
+  if (pathname !== '/contact') return '';
+  return `<main id="main-content" data-prerendered="true" class="seo-shell">
+    <article>
+      <p class="seo-kicker">Contact NTA</p>
+      <h1>Talk to My Office™</h1>
+      <p class="speakable">Tell Rick what you are trying to improve. Choose the easiest way to continue the conversation.</p>
+      <h2>Call or text Rick</h2>
+      <p><a href="tel:6414208816">641-420-8816</a> · <a href="sms:16414208816">Open a text to this number</a></p>
+      <h2>Location &amp; Service Areas</h2>
+      <p>Based in Mason City, Iowa. Working with businesses across the country, with roots in North Iowa and Southern Minnesota.</p>
+      <h2>Ask Rick to follow up</h2>
+      <p>Share the question you want help with. Rick will use the information you provide to reply to this request.</p>
+      <p>The interactive follow-up form and Your Digital Growth Guide™ require JavaScript. You can also use the call or text links above.</p>
+      <nav aria-label="Public site links"><a href="/">Home</a><a href="/knowledge">Knowledge Library</a></nav>
+    </article>
+  </main>`;
+}
+
 function shellMarkup(metadata, pathname) {
   const title = escapeHtml(metadata.title);
   const description = escapeHtml(metadata.description);
@@ -1600,6 +1621,7 @@ function shellMarkup(metadata, pathname) {
     || connectedLearningStaticBody(pathname)
     || videoGalleryStaticBody(pathname)
     || homeStaticBody(pathname)
+    || contactStaticBody(pathname)
     || knowledgeQuestionHubStaticBody(pathname)
     || knowledgeQuestionStaticBody(pathname)
     || journalStaticBody(pathname)

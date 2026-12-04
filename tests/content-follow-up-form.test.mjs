@@ -14,6 +14,7 @@ const code = ts.transpileModule(readFileSync('src/pages/Contact.jsx', 'utf8'), {
 
 function harness(invoke, draftQuestion = '', options = {}) {
   const events = [];
+  const dispatched = [];
   const effects = [];
   const storageCalls = [];
   const storage = {
@@ -43,7 +44,8 @@ function harness(invoke, draftQuestion = '', options = {}) {
     URLSearchParams, Date,
     crypto: Object.hasOwn(options, 'crypto') ? options.crypto : webcrypto,
     localStorage: storage, sessionStorage: storage,
-    window: { location: { pathname: '/contact', search, href: 'https://newtechadvertising.com/contact' + search } },
+    CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init.detail; } },
+    window: { location: { pathname: '/contact', search, href: 'https://newtechadvertising.com/contact' + search }, dispatchEvent(event) { dispatched.push(event); } },
     document: { referrer: '' },
     console: { error() {} },
     require(name) {
@@ -58,7 +60,7 @@ function harness(invoke, draftQuestion = '', options = {}) {
   };
   vm.runInNewContext(code, context);
   const render = () => { cursor = 0; return context.exports.default(); };
-  return { render, events, effects, storageCalls };
+  return { render, events, effects, storageCalls, dispatched };
 }
 
 function nodes(node) {
@@ -73,6 +75,27 @@ const text = node => {
   return node?.props ? text(node.props.children) : '';
 };
 const submit = tree => find(tree, node => node.type === 'form').props.onSubmit({ preventDefault() {} });
+
+test('Contact provides an in-flow, non-submitting Guide button that preserves the inquiry draft', () => {
+  const h = harness(() => { throw new Error('No submission expected'); });
+  let tree = h.render();
+  const form = find(tree, n => n.type === 'form');
+  const launcher = find(tree, n => n.props?.id === 'contact-growth-guide-launcher');
+  assert.ok(launcher);
+  assert.equal(launcher.type, 'button');
+  assert.equal(launcher.props.type, 'button');
+  assert.equal(launcher.props['aria-haspopup'], 'dialog');
+  assert.match(launcher.props.className, /min-h-11/);
+  assert.equal(find(form, n => n.props?.id === 'contact-growth-guide-launcher'), undefined);
+  assert.ok(!launcher.props.className.includes('fixed'));
+  find(tree, n => n.props?.id === 'contact-message').props.onChange({ target: { value: 'Keep my inquiry' } });
+  tree = h.render();
+  find(tree, n => n.props?.id === 'contact-growth-guide-launcher').props.onClick();
+  assert.equal(h.dispatched.length, 1);
+  assert.equal(h.dispatched[0].type, 'nta:open-growth-guide');
+  assert.equal(h.dispatched[0].detail.source, 'contact_page');
+  assert.equal(find(h.render(), n => n.props?.id === 'contact-message').props.value, 'Keep my inquiry');
+});
 
 test('visitor can choose a text reply without being forced to supply email', () => {
   const h = harness(() => { throw new Error('No submission expected'); });
