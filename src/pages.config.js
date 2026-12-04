@@ -21,6 +21,8 @@ import AskedAiToSeoLesson from './pages/knowledge/ai-foundations/i-asked-ai-to-s
 import AiBubbleLesson from './pages/knowledge/ai-foundations/the-ai-bubble-isnt-what-you-think';
 import PersonBehindAiLesson from './pages/knowledge/ai-foundations/the-person-behind-the-ai-matters';
 import AskFirstLesson from './pages/knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first';
+import FeedbackLesson from './pages/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning';
+import JournalIssue20 from './pages/journal/issue-20-a-good-conversation-is-only-the-beginning';
 import JournalIssue13 from './pages/journal/issue-13-from-ideas-to-finished-work';
 import NativeGrowthEpisode11 from './pages/growth-show/show-me-before-you-sell-me';
 import NativeGrowthEpisode12 from './pages/growth-show/representation-or-deception';
@@ -296,6 +298,8 @@ const PAGES = {
   'knowledge/ai-foundations/the-ai-bubble-isnt-what-you-think': AiBubbleLesson,
   'knowledge/ai-foundations/the-person-behind-the-ai-matters': PersonBehindAiLesson,
   'knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first': AskFirstLesson,
+  'knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning': FeedbackLesson,
+  'journal/issue-20-a-good-conversation-is-only-the-beginning': JournalIssue20,
   'journal/issue-13-from-ideas-to-finished-work': JournalIssue13,
   'growth-show/show-me-before-you-sell-me': NativeGrowthEpisode11,
   'growth-show/representation-or-deception': NativeGrowthEpisode12,
