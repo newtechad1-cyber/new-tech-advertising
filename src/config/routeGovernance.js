@@ -231,6 +231,8 @@ export const ROUTE_OVERRIDES = {
   '/our-story':                  'public',
   '/knowledge':                  'public',
   '/knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first': 'public',
+  '/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning': 'public',
+  '/journal/issue-20-a-good-conversation-is-only-the-beginning': 'public',
   '/knowledge/questions':        'public',
   ...KNOWLEDGE_QUESTION_ROUTE_OVERRIDES,
   '/brand-book':                 'public',
