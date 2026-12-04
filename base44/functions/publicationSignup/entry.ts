@@ -120,6 +120,11 @@ const PUBLICATIONS = Object.freeze({
     tags: [],
     delivery_url: '',
   },
+  'i-build-with-ai': {
+    title: "AI Doesn't Build for Me; I Build With AI.",
+    tags: ['free-book-download'],
+    delivery_url: 'https://media.base44.com/files/public/691f41a18de4a7f498c8f884/2cacd9f8ac8960419007fb098d4f71c9_AI_Doesnt_Build_for_Me_I_Build_With_AI_Web_Edition.pdf',
+  },
   'ai-curious': {
     title: 'AI Curious?',
     tags: ['free-book-download'],

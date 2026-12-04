@@ -1130,7 +1130,7 @@ function bookStaticBody(pathname) {
     ).join('');
     return '<main data-prerendered="true" class="seo-shell"><article><p class="seo-kicker">NTA books</p>' +
       '<h1>Free Practical Business Books for Small-Business Owners</h1>' +
-      '<p>Two free guides by Rick Hesse connect business foundations with practical AI.</p><ul>' + links + '</ul>' +
+      '<p>Free books by Rick Hesse connect business foundations, practical AI, and real business experience.</p><ul>' + links + '</ul>' +
       '<p><a href="/knowledge">Explore the NTA Knowledge Library</a></p></article></main>';
   }
   const book = getBookByPath(pathname);
@@ -1140,7 +1140,7 @@ function bookStaticBody(pathname) {
     '<img src="' + escapeHtml(book.image) + '" alt="' + escapeHtml(book.title) + ' cover by Rick Hesse" width="320" />' +
     '<p>Request this free book on this page to access the PDF.</p>' +
     '<p><a href="' + escapeHtml(book.companionPath) + '">Explore the companion book: ' + escapeHtml(book.companionTitle) + '</a></p>' +
-    '<p><a href="/books">See both NTA books</a> · <a href="/knowledge">Explore related lessons</a></p></article></main>';
+    '<p><a href="/books">See all NTA books</a> · <a href="/knowledge">Explore related lessons</a></p></article></main>';
 }
 
 function bookSchemaMarkup(pathname) {

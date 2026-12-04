@@ -117,6 +117,7 @@ import POVArticleView from '@/pages/POVArticleView';
 import POVCollection from '@/pages/POVCollection';
 import PracticalAI from '@/pages/PracticalAI';
 import AICurious from '@/pages/AICurious';
+import IBuildWithAI from '@/pages/IBuildWithAI';
 import Pricing from '@/pages/Pricing';
 import FindYourPlan from '@/pages/find-your-plan';
 import PrivacyPolicy from '@/pages/PrivacyPolicy';
@@ -227,6 +228,7 @@ export const PUBLIC_ROUTE_ALIASES = [
   alias('/practical-ai-for-small-business', PracticalAI),
   alias('/practical-ai-for-small-businesses', PracticalAI),
   alias('/ai-curious', AICurious),
+  alias('/i-build-with-ai', IBuildWithAI),
   alias('/podcasts', Podcasts),
   alias('/growth-show', GrowthShow),
   alias('/growth-show/show-me-before-you-sell-me', NativeGrowthEpisode11),

@@ -18,6 +18,14 @@ export const BOOK_PAGES = [
     companionTitle: 'The Better Business Building Book',
   },
   {
+    path: '/i-build-with-ai',
+    title: "AI Doesn't Build for Me; I Build With AI.",
+    description: "Rick Hesse shares what decades of business experience and real work with AI taught him about thinking, communicating, solving problems, and building with technology.",
+    image: 'https://media.base44.com/images/public/691f41a18de4a7f498c8f884/1b6c3960afa09783481645947da63c30_AI_Doesnt_Build_for_Me_Cover_Approved.png',
+    companionPath: '/practical-ai-for-small-business',
+    companionTitle: 'Practical AI for Small Business',
+  },
+  {
     path: '/ai-curious',
     title: 'AI Curious?',
     description: 'A welcoming first look at artificial intelligence for everyday people, no technical background required, no hype, just plain answers to the questions curious people actually ask.',

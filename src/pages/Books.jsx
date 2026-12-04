@@ -47,13 +47,28 @@ export default function Books() {
             <p className="mx-auto mt-4 max-w-3xl text-lg leading-8 text-slate-300 font-semibold text-white">
               These books belong together because AI works best when it supports a business that understands what it is trying to improve.
             </p>
+            <p className="mx-auto mt-4 max-w-3xl text-lg leading-8 text-slate-300">
+              AI Doesn&rsquo;t Build for Me; I Build With AI. is a personal companion showing how years of business experience and real conversations with AI become practical work.
+            </p>
           </div>
         </section>
 
         {/* Book Cards Section */}
         <section className="px-6 py-10">
-          <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
             
+            {/* New book */}
+            <article className="flex flex-col rounded-3xl border border-blue-400/30 bg-slate-900/70 p-8 shadow-xl">
+              <img src="https://media.base44.com/images/public/691f41a18de4a7f498c8f884/1b6c3960afa09783481645947da63c30_AI_Doesnt_Build_for_Me_Cover_Approved.png" alt="AI Doesn't Build for Me; I Build With AI. cover by Rick Hesse" width="1024" height="1536" className="mx-auto mb-5 h-auto w-full max-w-[160px] rounded-lg shadow-lg" loading="lazy" />
+              <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-blue-300">New book</p>
+              <h3 className="text-2xl font-bold text-white">AI Doesn&rsquo;t Build for Me; I Build With AI.</h3>
+              <p className="mt-3 text-lg font-medium text-blue-300">What Real Business Work Taught Me About Using AI</p>
+              <p className="mt-5 flex-1 leading-7 text-slate-400">A personal and practical account of turning a lifetime of experience into useful work with AI. Ten chapters on human judgment, conversation, learning, and connecting business systems.</p>
+              <Link to="/i-build-with-ai" className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-bold text-white transition-all hover:bg-blue-500">
+                Get the free book <ArrowRight className="h-4 w-4" />
+              </Link>
+            </article>
+
             {/* Card 1 */}
             <article className="flex flex-col rounded-3xl border border-slate-800 bg-slate-900/70 p-8 shadow-xl">
               <h3 className="text-2xl font-bold text-white">The Better Business Building Book</h3>

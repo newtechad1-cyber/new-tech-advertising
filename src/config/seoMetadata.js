@@ -131,6 +131,11 @@ const STATIC_SEO = {
     title: "Practical AI for Small Business | New Tech Advertising",
     description: "NTA's practical AI authority hub for small-business owners: clear answers, human judgment, connected lessons, working examples, AI search visibility, and the free Practical AI guide.",
   },
+  "/i-build-with-ai": {
+    title: "AI Doesn't Build for Me; I Build With AI. | New Tech Advertising",
+    description: "Rick Hesse shares what decades of business experience and real work with AI taught him about thinking, communicating, solving problems, and building with technology.",
+    noIndex: false,
+  },
   "/ai-curious": {
     title: "AI Curious? - A First Look at AI for Everyday People | New Tech Advertising",
     description: "AI Curious? is a welcoming first look at artificial intelligence for everyday people. Read online or download the free guide from New Tech Advertising.",

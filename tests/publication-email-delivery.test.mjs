@@ -12,6 +12,7 @@ const books = [
   ['ai-curious', 'AI Curious?', 'https://media.base44.com/files/public/691f41a18de4a7f498c8f884/15cf65799ba4e51e72e96bca7e607761_AI_Curious_Rick_Hesse_Reader_Edition.pdf'],
   ['better-business-book', 'The Better Business Building Book', 'https://drive.usercontent.google.com/download?id=1SSpBnObRHrt0SGtVmHhOAdzazmLql-M9&export=download'],
   ['practical-ai-for-small-business', 'Practical AI for Small Business', 'https://drive.usercontent.google.com/download?id=11nq430-bcstci_fuOP8Fm9g2xTk2n0yl&export=download'],
+  ["i-build-with-ai", "AI Doesn't Build for Me; I Build With AI.", "https://media.base44.com/files/public/691f41a18de4a7f498c8f884/2cacd9f8ac8960419007fb098d4f71c9_AI_Doesnt_Build_for_Me_I_Build_With_AI_Web_Edition.pdf"],
 ];
 const settings = {
   NTA_CORE_BRIDGE_SECRET: 'isolated-book-email-test-bridge-secret-only',

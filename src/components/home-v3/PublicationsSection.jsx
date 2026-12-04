@@ -61,6 +61,16 @@ export default function PublicationsSection() {
             <Link to="/ai-curious" className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-lg border border-slate-800 transition-colors text-sm">Explore the Book <ArrowRight className="w-4 h-4" /></Link>
           </div>
 
+          {/* I Build With AI */}
+          <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 flex flex-col group hover:border-slate-700 transition-colors shadow-sm">
+            <div className="mb-6 overflow-hidden rounded-xl bg-slate-900 aspect-[3/4] flex items-center justify-center shadow-lg">
+              <img src="https://media.base44.com/images/public/691f41a18de4a7f498c8f884/1b6c3960afa09783481645947da63c30_AI_Doesnt_Build_for_Me_Cover_Approved.png" alt="AI Doesn't Build for Me; I Build With AI. cover by Rick Hesse" className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+            </div>
+            <h3 className="text-xl font-bold text-white mb-2">AI Doesn&rsquo;t Build for Me; I Build With AI.</h3>
+            <p className="text-sm text-slate-400 leading-relaxed mb-6 flex-1">Real business experiences that show how a lifetime of knowledge can be put to work with AI.</p>
+            <Link to="/i-build-with-ai" className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-lg border border-slate-800 transition-colors text-sm">Explore the Book <ArrowRight className="w-4 h-4" /></Link>
+          </div>
+
           {/* NTA Journal */}
           <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 flex flex-col group hover:border-slate-700 transition-colors shadow-sm">
             <div className="mb-6 overflow-hidden rounded-xl bg-slate-900 aspect-[3/4] flex items-center justify-center relative shadow-lg">
