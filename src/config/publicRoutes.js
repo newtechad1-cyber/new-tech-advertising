@@ -1,6 +1,8 @@
 import AIConfusionLesson from '@/pages/knowledge/ai-foundations/is-using-ai-cheating';
 import IdeasToFinishedWorkLesson from '@/pages/knowledge/ai-foundations/from-ideas-to-finished-work';
 import AskFirstLesson from '@/pages/knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first';
+import FeedbackLesson from '@/pages/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning';
+import JournalIssue20 from '@/pages/journal/issue-20-a-good-conversation-is-only-the-beginning';
 import BookQuestionLesson from '@/pages/knowledge/a-book-for-the-question-you-are-working-through';
 import NativeGrowthEpisode17 from '@/pages/growth-show/the-person-behind-the-ai-matters';
 import NativeGrowthEpisode19 from '@/pages/growth-show/i-still-have-to-remind-myself-to-ask-first';
@@ -209,6 +211,8 @@ export const PUBLIC_ROUTE_ALIASES = [
   alias('/knowledge/ai-foundations/is-using-ai-cheating', AIConfusionLesson),
   alias('/knowledge/ai-foundations/from-ideas-to-finished-work', IdeasToFinishedWorkLesson),
   alias('/knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first', AskFirstLesson),
+  alias('/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning', FeedbackLesson),
+  alias('/journal/issue-20-a-good-conversation-is-only-the-beginning', JournalIssue20),
   alias('/knowledge/a-book-for-the-question-you-are-working-through', BookQuestionLesson),
   alias('/growth-show/the-person-behind-the-ai-matters', NativeGrowthEpisode17),
   alias('/growth-show/i-still-have-to-remind-myself-to-ask-first', NativeGrowthEpisode19),
