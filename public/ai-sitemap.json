@@ -1047,7 +1047,7 @@
       "description": "NTA Point of View lessons drawn from decades of working, selling, trying businesses, watching people, learning from successes and failures, and now using AI to bring those experiences together.",
       "author": "Rick Hesse",
       "publisher": "New Tech Advertising",
-      "lastModified": "2026-11-28",
+      "lastModified": "2026-12-04",
       "lessons": [
         {
           "title": "I Learned Business by Watching People",
@@ -1118,6 +1118,16 @@
           "publisher": "New Tech Advertising",
           "publicStatus": "published",
           "lastModified": "2026-11-28"
+        },
+        {
+          "title": "A Good Conversation Is Only the Beginning",
+          "canonicalUrl": "https://newtechadvertising.com/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning",
+          "contentType": "LearningResource",
+          "description": "Rick Hesse explains how useful client feedback, clear requests, and continued listening help a good conversation become completed work.",
+          "author": "Rick Hesse",
+          "publisher": "New Tech Advertising",
+          "publicStatus": "published",
+          "lastModified": "2026-12-04"
         }
       ]
     },
