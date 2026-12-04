@@ -9,6 +9,47 @@ const PERSON_BEHIND_AI_LESSON_PATH = '/knowledge/ai-foundations/' + lesson22.slu
  */
 export const SEED_GROWTH_SHOW_EPISODES = [
 {
+  "episode_number": 20,
+  "title": "A Good Conversation Is Only the Beginning | NTA Growth Show 20",
+  "slug": "a-good-conversation-is-only-the-beginning",
+  "summary": "Rick Hesse and the Free AI Guy discuss how useful feedback, clear requests, and continued listening help a good conversation become completed work.",
+  "status": "Draft",
+  "published_date": null,
+  "featured": false,
+  "thumbnail_url": null,
+  "youtube_knowledge_id": null,
+  "youtube_video_id": null,
+  "source_canon_id": null,
+  "source_article_slug": "a-good-conversation-is-only-the-beginning",
+  "playlist_slug": "nta-growth-show",
+  "publishing_article_id": "6b12e9b79f7faa1de4ae393f",
+  "related_lesson_canon_ids": [],
+  "related_journal_issue_ids": [
+    "6b12e9d0121e82aba0acb89e"
+  ],
+  "related_book_slugs": [],
+  "social_assets": [],
+  "downloadable_resources": [],
+  "podcast_url": null,
+  "cta_text": "Read the full lesson",
+  "cta_url": "https://newtechadvertising.com/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning",
+  "audio_url": null,
+  "audio_source_url": null,
+  "audio_verified_at": null,
+  "audio_content_type": null,
+  "audio_sha256": null,
+  "audio_verification_method": null,
+  "audio_status": null,
+  "audio_byte_length": null,
+  "audio_duration_seconds": null,
+  "audio_complete": null,
+  "audio_sound_checked": null,
+  "audio_seek_checked": null,
+  "id": "6b12e9d460c1d6e0d9c25c62",
+  "created_date": "2026-12-04T16:27:00.917962Z",
+  "updated_date": "2026-12-04T16:27:00.917964Z"
+},
+{
   "id": "6b0adf795be9b9b1ad540aec",
   "episode_number": 19,
   "title": "I Still Have to Remind Myself to Ask First | NTA Growth Show 19",
@@ -242,6 +283,15 @@ export const SEED_GROWTH_SHOW_EPISODES = [
  * adapter makes that source available to the relationship graph.
  */
 export const GROWTH_SHOW_SOURCE_ARTICLES = [
+{
+  "id": "6b12e9b79f7faa1de4ae393f",
+  "slug": "a-good-conversation-is-only-the-beginning",
+  "title": "A Good Conversation Is Only the Beginning",
+  "summary": "Rick Hesse reflects on useful client feedback, clear requests, and listening throughout a project. Each response helps determine the next step and carry a conversation into completed work.",
+  "canonical_url": "https://newtechadvertising.com/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning",
+  "status": "Draft",
+  "related_lesson_ids": []
+},
 {
   "id": "6b0adf634c938a8262a38008",
   "slug": "i-still-have-to-remind-myself-to-ask-first",
