@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import test from 'node:test';
-import { getPublicJournalArchive, getJournalLessonPath, mergePublicJournalIssues } from '../src/lib/journalIssueIdentity.js';
+import { getPublicJournalArchive, getJournalLessonPath, mergePublicJournalIssues, resolvePublishedJournalIssue } from '../src/lib/journalIssueIdentity.js';
 
 // Use the production seed editions, with exactly the fields public RLS permits.
 const source = readFileSync(new URL('../src/data/canonSeed.js', import.meta.url), 'utf8');
@@ -107,4 +107,17 @@ test('archive UI uses public content and a recoverable load message', () => {
   assert.match(landing, /kg\.refresh\(\)/);
   assert.match(view, /getPublicJournalArchive\(published\)/);
   assert.match(view, /getJournalLessonPath\(issue\)/);
+});
+
+
+test('an exact draft slug cannot display an unrelated published issue with the same number', () => {
+  const draft = publicIssues.find(issue => issue.slug === 'issue-20-a-good-conversation-is-only-the-beginning');
+  assert.equal(draft.status, 'Draft');
+  const legacy = { slug: 'old-example', issue_number: 20, status: 'Published', title: 'Legacy example' };
+  assert.equal(resolvePublishedJournalIssue([legacy], draft.slug, [draft]), null);
+  assert.equal(resolvePublishedJournalIssue([legacy], 'issue-20', [draft]), legacy);
+  assert.equal(resolvePublishedJournalIssue([legacy], 'issue-20-follow-up', [draft]), null);
+  const released = { ...draft, status: 'Published' };
+  assert.equal(resolvePublishedJournalIssue([legacy, released], draft.slug, [draft]), released);
+  assert.equal(getPublicJournalArchive(publicIssues).some(issue => issue.slug === draft.slug), false);
 });
