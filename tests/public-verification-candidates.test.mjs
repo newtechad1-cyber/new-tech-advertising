@@ -250,6 +250,30 @@ test('AI Curious page: form metadata is accepted by the signup handler', async (
   const delivery = fixture.stats.entityCreates.find(item => item.entity === 'PublicationDeliveryRequest').value;
   assert.equal(delivery.delivery_url, payload.delivery_url);
 });
+test('I Build With AI page: form metadata is accepted by the signup handler', async () => {
+  const pageSource = readFileSync(path.join(root, 'src/pages/IBuildWithAI.jsx'), 'utf8');
+  const formProp = (name) => {
+    const value = pageSource.match(new RegExp('\\b' + name + '="([^"]+)"'))?.[1];
+    assert.ok(value, 'Missing ' + name + ' on the I Build With AI page');
+    return value;
+  };
+  const payload = {
+    ...bookSignupPayload(),
+    publication_tag: formProp('publicationTag'),
+    publication_title: formProp('publicationTitle'),
+    delivery_url: formProp('downloadUrl'),
+  };
+  assert.equal(payload.publication_tag, 'i-build-with-ai');
+  assert.equal(payload.publication_title, "AI Doesn't Build for Me; I Build With AI.");
+  assert.equal(payload.delivery_url, configuredBooks.find(book => book[0] === 'i-build-with-ai')[2]);
+  assert.equal(formProp('viewerUrl'), payload.delivery_url);
+  const fixture = setup('publicationSignup');
+  const response = await fixture.request(payload);
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).success, true);
+  const delivery = fixture.stats.entityCreates.find(item => item.entity === 'PublicationDeliveryRequest').value;
+  assert.equal(delivery.delivery_url, payload.delivery_url);
+});
 
 for (const book of configuredBooks) {
   test('publicationSignup: ' + book[0] + ' uses configured delivery and publication-only consent', async () => {
@@ -317,6 +341,29 @@ test('AI Curious: signup token permits only its authorized public click events',
     { book_key: 'ai-curious', event_type: 'download_click' },
     { book_key: 'better-business-book', event_type: 'download_click', tracking_token: token },
     { book_key: 'ai-curious', event_type: 'access_request', tracking_token: token },
+  ]) {
+    const tracker = setup('trackBookEvent');
+    assert.equal((await tracker.request(payload)).status, 403);
+    assert.equal(tracker.stats.effects, 0);
+  }
+});
+test('I Build With AI: signup token permits only its authorized public click events', async () => {
+  const signup = setup('publicationSignup');
+  const response = await signup.request(bookSignupPayload(configuredBooks.find(book => book[0] === 'i-build-with-ai')));
+  assert.equal(response.status, 200);
+  const { book_tracking_token: token } = await response.json();
+  for (const event_type of ['download_click', 'read_online_click']) {
+    const tracker = setup('trackBookEvent');
+    const tracked = await tracker.request({ book_key: 'i-build-with-ai', event_type, tracking_token: token });
+    assert.equal(tracked.status, 200);
+    assert.equal(tracker.stats.crossAppCalls.length, 1);
+    assert.equal(tracker.stats.crossAppCalls[0].payload.book_key, 'i-build-with-ai');
+    assert.equal(tracker.stats.crossAppCalls[0].payload.event_type, event_type);
+  }
+  for (const payload of [
+    { book_key: 'i-build-with-ai', event_type: 'download_click' },
+    { book_key: 'better-business-book', event_type: 'download_click', tracking_token: token },
+    { book_key: 'i-build-with-ai', event_type: 'access_request', tracking_token: token },
   ]) {
     const tracker = setup('trackBookEvent');
     assert.equal((await tracker.request(payload)).status, 403);
