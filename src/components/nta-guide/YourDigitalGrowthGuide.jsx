@@ -249,6 +249,8 @@ export default function YourDigitalGrowthGuide() {
   const scrollContainerRef = useRef(null);
   const [autoScroll, setAutoScroll] = useState(true);
   const location = useLocation();
+  // Contact has an in-flow launcher, so neither avatar size can cover the inquiry form.
+  const isContactPage = /^\/contact\/?$/i.test(location.pathname);
   const navigate = useNavigate();
   const dragControls = useDragControls();
 
@@ -377,7 +379,9 @@ export default function YourDigitalGrowthGuide() {
   const restoreGuideFocus = (event) => {
     event.preventDefault();
     const previous = guidePreviousFocusRef.current;
-    const target = previous?.isConnected && previous !== document.body ? previous : guideLauncherRef.current;
+    const target = previous?.isConnected && previous !== document.body
+      ? previous
+      : isContactPage ? document.getElementById('contact-growth-guide-launcher') : guideLauncherRef.current;
     target?.focus({ preventScroll: true });
   };
 
@@ -960,7 +964,7 @@ export default function YourDigitalGrowthGuide() {
   return (
     <DialogPrimitive.Root open={isOpen} modal={false} onOpenChange={open => { if (!open) closeGuide(); }}>
     <div id="nta-guide-container">
-      <AnimatePresence>
+      {!isContactPage && <AnimatePresence>
         {!isOpen && (
           <motion.div
             drag={!showHomeWelcome}
@@ -1097,7 +1101,7 @@ export default function YourDigitalGrowthGuide() {
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>}
 
       <AnimatePresence>
         {isOpen && (

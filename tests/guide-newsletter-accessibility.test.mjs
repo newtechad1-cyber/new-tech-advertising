@@ -12,7 +12,7 @@ let nextInstance = 0;
 // Exercise the actual component handlers and dialog configuration without a
 // browser, network, recording or paid provider. Radix owns Tab/Escape handling;
 // real keyboard/focus checks must also be recorded from the rendered preview.
-function harness(path, { width = 1024, storageThrows = false, reducedMotion = false, componentName = 'default', invoke = async () => { throw new Error('Unexpected provider call'); } } = {}) {
+function harness(path, { width = 1024, pathname = path.endsWith('/YourDigitalGrowthGuide.jsx') ? '/services' : '/contact', storageThrows = false, reducedMotion = false, componentName = 'default', invoke = async () => { throw new Error('Unexpected provider call'); } } = {}) {
   const slots = [];
   const pendingEffects = [];
   const listeners = new Map();
@@ -29,8 +29,10 @@ function harness(path, { width = 1024, storageThrows = false, reducedMotion = fa
     isConnected: true,
     focus() { focusHistory.push(label); document.activeElement = this; },
   });
+  const elements = new Map();
   const document = {
     body: {}, activeElement: null,
+    getElementById(id) { return elements.get(id) ?? null; },
     addEventListener(name, callback) { listeners.set(name, callback); },
     removeEventListener(name, callback) { if (listeners.get(name) === callback) listeners.delete(name); },
   };
@@ -71,7 +73,7 @@ function harness(path, { width = 1024, storageThrows = false, reducedMotion = fa
   const clearTimer = id => timers.delete(id);
   const window = {
     innerWidth: width,
-    location: { pathname: '/contact', href: 'https://example.test/contact', search: '', origin: 'https://example.test' },
+    location: { pathname, href: 'https://example.test' + pathname, search: '', origin: 'https://example.test' },
     sessionStorage: store,
     setTimeout: setTimer,
     addEventListener: document.addEventListener,
@@ -89,7 +91,7 @@ function harness(path, { width = 1024, storageThrows = false, reducedMotion = fa
         motion: new Proxy({}, { get: (_, key) => String(key) }),
         AnimatePresence: 'AnimatePresence', useReducedMotion: () => reducedMotion, useDragControls: () => ({ start: event => dragStarts.push(event) }),
       };
-      if (name === 'react-router-dom') return { Link: 'a', useLocation: () => ({ pathname: '/contact' }), useNavigate: () => target => navigations.push(target) };
+      if (name === 'react-router-dom') return { Link: 'a', useLocation: () => ({ pathname: window.location.pathname }), useNavigate: () => target => navigations.push(target) };
       if (name === '@/config/brandAssets') return loadModule('src/config/brandAssets.js');
       if (name === '@/lib/browserStorage' || name === './browserStorage') return loadModule('src/lib/browserStorage.js');
       if (name === '@/lib/journeyMemory') return loadModule('src/lib/journeyMemory.js');
@@ -123,7 +125,7 @@ function harness(path, { width = 1024, storageThrows = false, reducedMotion = fa
       while (pendingEffects.length) pendingEffects.shift()();
       return tree;
     },
-    document, window, listeners, timers, storage, focusHistory, focusable, dragStarts, navigations, loadModule,
+    document, window, listeners, timers, storage, focusHistory, focusable, dragStarts, navigations, loadModule, elements,
   };
 }
 function nodes(node) {
@@ -209,6 +211,38 @@ test('Guide minimizes to its launcher when the original opener has unmounted, re
   assert.deepEqual(h.focusHistory, ['launcher']);
   launcher.props.onClick({});
   assert.equal(find(h.render(), n => n.type === 'input' && n.props['aria-label']).props.value, 'Keep this question');
+});
+
+test('Contact never renders a floating avatar, even when a larger launcher was selected on another page', () => {
+  for (const width of [320, 375, 1440]) {
+    const h = harness(guidePath, { width });
+    let tree = h.render();
+    const restore = find(tree, n => n.props?.['aria-label'] === 'Restore the larger Digital Growth Guide');
+    if (restore) restore.props.onClick();
+    h.window.location.pathname = '/contact';
+    tree = h.render();
+    assert.equal(find(tree, n => n.props?.['aria-label'] === 'Open Your Digital Growth Guide'), undefined);
+    assert.equal(find(tree, n => n.props?.drag === true), undefined);
+    assert.equal(find(tree, n => n.type === Dialog.Content), undefined);
+    h.listeners.get('nta:open-growth-guide')({ detail: { source: 'contact_page' } });
+    tree = h.render();
+    const content = find(tree, n => n.type === Dialog.Content);
+    assert.ok(content, 'Contact still opens the existing Guide on request');
+    find(tree, n => n.type === 'input' && n.props['aria-label']).props.onChange({ target: { value: 'Keep this question' } });
+    tree = h.render();
+    find(tree, n => n.props?.['aria-label'] === 'Minimize Your Digital Growth Guide').props.onClick();
+    tree = h.render();
+    assert.equal(find(tree, n => n.props?.['aria-label'] === 'Open Your Digital Growth Guide'), undefined);
+    h.document.activeElement.isConnected = false;
+    h.elements.set('contact-growth-guide-launcher', h.focusable('contact-launcher'));
+    content.props.onCloseAutoFocus(preventedEvent());
+    assert.deepEqual(h.focusHistory, ['contact-launcher']);
+    h.listeners.get('nta:open-growth-guide')({ detail: { source: 'contact_page' } });
+    assert.equal(find(h.render(), n => n.type === 'input' && n.props['aria-label']).props.value, 'Keep this question');
+    find(h.render(), n => n.type === Dialog.Root).props.onOpenChange(false);
+    h.window.location.pathname = '/services';
+    assert.ok(find(h.render(), n => n.props?.['aria-label'] === 'Open Your Digital Growth Guide'));
+  }
 });
 
 test('Guide header controls do not start a pointer drag', () => {

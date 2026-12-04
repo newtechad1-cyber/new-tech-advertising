@@ -234,6 +234,20 @@ export default function Contact() {
             </div>
           </Card>
 
+          <div className="mb-6 flex flex-col items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-slate-700">Not sure where to begin? Your Digital Growth Guide™ can help you talk through your question.</p>
+            <button
+              id="contact-growth-guide-launcher"
+              type="button"
+              aria-haspopup="dialog"
+              aria-label="Ask the Guide: open Your Digital Growth Guide"
+              onClick={() => window.dispatchEvent(new CustomEvent('nta:open-growth-guide', { detail: { source: 'contact_page' } }))}
+              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+            >
+              Ask the Guide
+            </button>
+          </div>
+
           <Card className="p-8 bg-white shadow-xl">
             {submitted ? (
               <div className="text-center py-12">
