@@ -12,15 +12,17 @@ export function installNotFoundMetadata(doc) {
     node.setAttribute('name', name);
     node.setAttribute('content', value);
     if (!existing) doc.head.appendChild(node);
-    return { node, existing, previous, value };
+    return { name, node, existing, previous, value };
   });
   doc.title = title;
 
   return () => {
-    for (const { node, existing, previous, value } of records) {
+    for (const { name, node, existing, previous, value } of records) {
       // A newly mounted public page may already have replaced this metadata.
       if (node.getAttribute('content') !== value) continue;
-      if (existing) {
+      if (name === 'prerender-status-code' && previous === '404') {
+        node.remove();
+      } else if (existing) {
         if (previous == null) node.removeAttribute('content');
         else node.setAttribute('content', previous);
       } else node.remove();
