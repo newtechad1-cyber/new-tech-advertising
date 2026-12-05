@@ -4,6 +4,29 @@ import test from 'node:test';
 import { isVideoPublicationTimestamp, requireVideoPublicationTimestamp } from '../src/lib/videoPublication.js';
 import { getVideoPublicationTimestamp, VIDEO_WATCH_PAGES, videoSchemaFor } from '../src/data/videoSeo.js';
 import { SEED_GROWTH_SHOW_EPISODES } from '../src/data/growthShowEpisodes.js';
+import { resolveYouTubeThumbnail } from '../src/lib/videoThumbnail.js';
+
+test('video thumbnails are absolute and missing thumbnails fall back to the actual video', () => {
+  for (const id of ['bRuUdNZZzwQ', 'rbqIiynd1zo', 'Wz9Gqshyk3o']) {
+    for (const value of [null, '', '  ', '/relative.jpg', 'javascript:bad', 'https://user:pass@example.com/image.jpg']) {
+      assert.equal(resolveYouTubeThumbnail(id, value), 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg');
+    }
+  }
+  assert.equal(resolveYouTubeThumbnail('bRuUdNZZzwQ', 'https://example.com/real.jpg'), 'https://example.com/real.jpg');
+  assert.throws(() => resolveYouTubeThumbnail('unknown', ''), /valid YouTube ID/);
+  const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
+  let videoCount = 0;
+  for (const match of sitemap.matchAll(/<video:video>[\s\S]*?<\/video:video>/g)) {
+    videoCount += 1;
+    const thumbnail = match[0].match(/<video:thumbnail_loc>([^<]+)<\/video:thumbnail_loc>/)?.[1];
+    assert.ok(thumbnail?.trim(), match[0]);
+    const url = new URL(thumbnail.replaceAll('&amp;', '&'));
+    assert.ok(['http:', 'https:'].includes(url.protocol));
+    const id = match[0].match(/\/embed\/([A-Za-z0-9_-]+)/)?.[1];
+    if (url.hostname === 'i.ytimg.com') assert.ok(url.pathname.includes('/' + id + '/'), id);
+  }
+  assert.ok(videoCount > 0);
+});
 
 const evidence = JSON.parse(fs.readFileSync('docs/releases/search-delivery-2026-10-28/video-publication-evidence.json'));
 test('publication times retain verified YouTube originals', () => {
