@@ -4,6 +4,10 @@ import { masterCurriculumMap } from '../data/masterCurriculum.js';
 const lesson = (collection, slug) => '/knowledge/' + collection + '/' + slug;
 const question = slug => '/knowledge/questions/' + slug;
 
+export const ANSWER_FINDER_CONTENT_DATE = '2026-12-05';
+export const ANSWER_FINDER_ENTRY_PAGES = ['/', '/knowledge', '/knowledge/all'];
+export const ANSWER_FINDER_CHANGED_PAGES = [...ANSWER_FINDER_ENTRY_PAGES, '/knowledge/questions'];
+
 export const ANSWER_TOPICS = [
   {
     id: 'website', label: "My website isn't bringing inquiries",
