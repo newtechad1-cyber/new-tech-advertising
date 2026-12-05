@@ -76,3 +76,16 @@ export function mergePublicJournalIssues(entities, seeds) {
   }
   return Array.from(byIssue.values());
 }
+
+// An exact unpublished slug must not borrow a legacy issue with the same number.
+// Legacy numeric aliases still resolve when no exact editorial identity is known.
+export function resolvePublishedJournalIssue(published, slug, knownIssues = []) {
+  const exact = published.find(item => item.slug === slug && item.status === 'Published');
+  if (exact) return exact;
+  if (knownIssues.some(item => item.slug === slug && item.status !== 'Published')) return null;
+  if (slug?.endsWith('-follow-up')) return null;
+  const match = slug?.match(/^issue-(\d+)/);
+  if (!match) return null;
+  const issueNumber = Number.parseInt(match[1], 10);
+  return published.find(item => item.status === 'Published' && item.issue_number === issueNumber && !isJournalFollowUp(item)) || null;
+}
