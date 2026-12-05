@@ -6,7 +6,8 @@ const question = slug => '/knowledge/questions/' + slug;
 
 export const ANSWER_FINDER_CONTENT_DATE = '2026-12-05';
 export const ANSWER_FINDER_ENTRY_PAGES = ['/', '/knowledge', '/knowledge/all'];
-export const ANSWER_FINDER_CHANGED_PAGES = [...ANSWER_FINDER_ENTRY_PAGES, '/knowledge/questions'];
+// The full lesson catalog keeps its existing non-canonical/indexing policy.
+export const ANSWER_FINDER_CHANGED_PAGES = ['/', '/knowledge', '/knowledge/questions'];
 
 export const ANSWER_TOPICS = [
   {
