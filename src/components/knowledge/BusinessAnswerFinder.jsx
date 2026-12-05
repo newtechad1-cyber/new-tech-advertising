@@ -8,6 +8,7 @@ export default function BusinessAnswerFinder({ query, setQuery, topic, setTopic 
   const results = useMemo(() => findBusinessAnswers(query, topic), [query, topic]);
   const [showAll, setShowAll] = useState(false);
   const headingRef = useRef(null);
+  const inputRef = useRef(null);
   const active = Boolean(query.trim()) || topic !== 'all';
   const visible = showAll ? results : results.slice(0, 8);
   const selectedTopic = ANSWER_TOPICS.find(item => item.id === topic);
@@ -19,7 +20,7 @@ export default function BusinessAnswerFinder({ query, setQuery, topic, setTopic 
     trackJourneyEvent('answer_topic_chosen', { route: '/knowledge/questions', step: id, source: 'question_finder' });
     if (id !== 'all') requestAnimationFrame(() => headingRef.current?.focus());
   };
-  const reset = () => { setQuery(''); setTopic('all'); setShowAll(false); };
+  const reset = () => { setQuery(''); setTopic('all'); setShowAll(false); inputRef.current?.focus(); };
   const submit = event => {
     event.preventDefault();
     trackJourneyEvent('answer_search_submitted', {
@@ -50,7 +51,7 @@ export default function BusinessAnswerFinder({ query, setQuery, topic, setTopic 
           <div className="relative min-w-0 flex-grow">
             <Search className="pointer-events-none absolute left-4 top-4 h-5 w-5 text-slate-400" aria-hidden="true" />
             <input
-              id="business-answer-query" type="search" value={query} maxLength={240}
+              ref={inputRef} id="business-answer-query" type="search" value={query} maxLength={240}
               onChange={event => changeQuery(event.target.value)}
               placeholder="Try: people visit my website but nobody calls"
               className="min-h-14 w-full rounded-xl border border-slate-600 bg-slate-900 py-3 pl-12 pr-4 text-base text-white placeholder:text-slate-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
@@ -63,7 +64,7 @@ export default function BusinessAnswerFinder({ query, setQuery, topic, setTopic 
           <legend className="font-bold text-slate-200">Or start with a familiar problem</legend>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {ANSWER_TOPICS.map(item => (
-              <button key={item.id} type="button" aria-pressed={topic === item.id} onClick={() => chooseTopic(item.id)}
+              <button key={item.id} type="button" aria-pressed={topic === item.id} onClick={() => chooseTopic(topic === item.id ? 'all' : item.id)}
                 className={'min-h-14 rounded-xl border px-4 py-4 text-left font-semibold leading-6 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 ' + (topic === item.id ? 'border-cyan-300 bg-cyan-950/40 text-white' : 'border-slate-700 bg-slate-900/55 text-slate-200 hover:border-cyan-400/60')}>
                 {item.label}
               </button>
@@ -75,6 +76,7 @@ export default function BusinessAnswerFinder({ query, setQuery, topic, setTopic 
           <div className="mt-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 ref={headingRef} tabIndex={-1} className="scroll-mt-24 text-2xl font-black text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">Matching answers and lessons</h2>
+              {selectedTopic && <button type="button" onClick={() => { chooseTopic('all'); inputRef.current?.focus(); }} className="min-h-11 rounded-lg px-3 py-2 font-semibold text-cyan-300 hover:text-white">Search all topics</button>}
               <button type="button" onClick={reset} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 font-semibold text-cyan-300 hover:text-white"><X className="h-4 w-4" aria-hidden="true" /> Clear search and topic</button>
             </div>
             <p role="status" aria-live="polite" aria-atomic="true" className="mt-3 text-sm leading-6 text-slate-300">
@@ -91,7 +93,7 @@ export default function BusinessAnswerFinder({ query, setQuery, topic, setTopic 
                         <Link to={item.path} onClick={() => trackJourneyEvent('answer_resource_opened', { route: '/knowledge/questions', step: item.slug, source: 'question_finder' })} className="rounded hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">{item.title}</Link>
                       </h3>
                       <p className="mt-4 flex-grow leading-7 text-slate-300">{item.summary}</p>
-                      <Link to={item.path} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded font-bold text-cyan-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
+                      <Link to={item.path} onClick={() => trackJourneyEvent('answer_resource_opened', { route: '/knowledge/questions', step: item.slug, source: 'question_finder' })} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded font-bold text-cyan-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
                         {item.kind === 'answer' ? 'Read the answer' : 'Read the lesson'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </Link>
                     </article>
