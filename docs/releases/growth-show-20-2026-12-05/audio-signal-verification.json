@@ -1,0 +1,32 @@
+{
+  "full_decode_passed": true,
+  "container_duration_seconds": 245.55102,
+  "segments": [
+    {
+      "segment": "beginning",
+      "start_seconds": 0,
+      "duration_seconds": 10,
+      "mean_db": -19.1,
+      "peak_db": -4.5,
+      "non_silent": true
+    },
+    {
+      "segment": "middle",
+      "start_seconds": 120,
+      "duration_seconds": 10,
+      "mean_db": -20.8,
+      "peak_db": -6.6,
+      "non_silent": true
+    },
+    {
+      "segment": "ending",
+      "start_seconds": 235.55102,
+      "duration_seconds": 10,
+      "mean_db": -18.9,
+      "peak_db": -5.8,
+      "non_silent": true
+    }
+  ],
+  "human_listening_check": false,
+  "limitation": "Technical full decode and measured non-silent segments only. Human whole-program listening is not claimed."
+}
