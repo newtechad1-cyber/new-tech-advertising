@@ -92,6 +92,8 @@ export default function BrowseAllLessons() {
           </div>
         </section>
 
+        <div className="border-b border-slate-800 bg-blue-950/20 px-6 py-5"><div className="mx-auto max-w-6xl"><Link to="/knowledge/questions" className="inline-flex min-h-11 items-center gap-2 rounded-lg font-semibold text-cyan-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">Looking for an answer to your business question? Search answers and lessons <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link></div></div>
+
         <section className="border-b border-slate-800 bg-slate-900/45 px-6 py-8">
           <div className="mx-auto max-w-6xl">
             <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
@@ -150,6 +152,7 @@ export default function BrowseAllLessons() {
               <div className="rounded-2xl border border-slate-800 bg-slate-900 p-10 text-center">
                 <h2 className="text-2xl font-bold text-white">No lessons matched that search.</h2>
                 <p className="mt-3 text-slate-400">Try a broader word or clear one of the filters.</p>
+                <Link to="/knowledge/questions" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-300 hover:text-white">Ask it in your own words with the answer search <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               </div>
             ) : (
               <div className="grid gap-5 md:grid-cols-2">
