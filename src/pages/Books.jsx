@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
+import { getBookByPath } from '@/data/bookSeo';
 
 export default function Books() {
   return (
@@ -59,7 +60,7 @@ export default function Books() {
             
             {/* New book */}
             <article className="flex flex-col rounded-3xl border border-blue-400/30 bg-slate-900/70 p-8 shadow-xl">
-              <img src="https://media.base44.com/images/public/691f41a18de4a7f498c8f884/1b6c3960afa09783481645947da63c30_AI_Doesnt_Build_for_Me_Cover_Approved.png" alt="AI Doesn't Build for Me; I Build With AI. cover by Rick Hesse" width="1024" height="1536" className="mx-auto mb-5 h-auto w-full max-w-[160px] rounded-lg shadow-lg" loading="lazy" />
+              <img src={getBookByPath('/i-build-with-ai').image} alt="AI Doesn't Build for Me; I Build With AI. cover by Rick Hesse" width="1024" height="1536" className="mx-auto mb-6 h-60 w-full object-contain" loading="lazy" />
               <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-blue-300">New book</p>
               <h3 className="text-2xl font-bold text-white">AI Doesn&rsquo;t Build for Me; I Build With AI.</h3>
               <p className="mt-3 text-lg font-medium text-blue-300">What Real Business Work Taught Me About Using AI</p>
@@ -71,6 +72,7 @@ export default function Books() {
 
             {/* Card 1 */}
             <article className="flex flex-col rounded-3xl border border-slate-800 bg-slate-900/70 p-8 shadow-xl">
+              <img src={getBookByPath('/better-business-book').image} alt="The Better Business Building Book cover by Rick Hesse" width="1102" height="1427" className="mx-auto mb-6 h-60 w-full object-contain" loading="lazy" />
               <h3 className="text-2xl font-bold text-white">The Better Business Building Book</h3>
               <p className="mt-3 text-lg font-medium text-blue-300">
                 Practical Lessons from a Lifetime in Retail, Wholesale, B2B, and Online Business
@@ -85,6 +87,7 @@ export default function Books() {
 
             {/* Card 2 */}
             <article className="flex flex-col rounded-3xl border border-slate-800 bg-slate-900/70 p-8 shadow-xl">
+              <img src={getBookByPath('/practical-ai-for-small-business').image} alt="Practical AI for Small Business cover by Rick Hesse" width="683" height="1024" className="mx-auto mb-6 h-60 w-full object-contain" loading="lazy" />
               <h3 className="text-2xl font-bold text-white">Practical AI for Small Business</h3>
               <p className="mt-3 text-lg font-medium text-indigo-300">
                 How to Use Artificial Intelligence as a Tool Without Losing the Human Side of Business
@@ -99,6 +102,7 @@ export default function Books() {
 
             {/* Card 3 */}
             <article className="flex flex-col rounded-3xl border border-slate-800 bg-slate-900/70 p-8 shadow-xl">
+              <img src={getBookByPath('/ai-curious').image} alt="AI Curious? cover by Rick Hesse" width="1055" height="1491" className="mx-auto mb-6 h-60 w-full object-contain" loading="lazy" />
               <h3 className="text-2xl font-bold text-white">AI Curious?</h3>
               <p className="mt-3 text-lg font-medium text-blue-300">
                 A First Look at AI for Everyday People
