@@ -184,7 +184,7 @@ export function findBusinessAnswers(query = '', topicId = 'all') {
   const queryTokens = tokens(query);
   const topic = ANSWER_TOPICS.find(item => item.id === topicId);
   if (topicId !== 'all' && !topic) return [];
-  if (normalized && !queryTokens.length) return [];
+  if (String(query || '').trim() && !queryTokens.length) return [];
   const candidates = ANSWER_SEARCH_RESOURCES.filter(item => !topic || item.topics.includes(topic.id));
   if (!normalized) {
     if (!topic) return [];
