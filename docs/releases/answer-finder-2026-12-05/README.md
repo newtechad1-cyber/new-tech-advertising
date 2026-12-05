@@ -23,6 +23,7 @@ No lesson body was rewritten. Original answer publication dates, video timestamp
 Reviewed implementation against Main baseline `fd16238c3ae217f56b797f54ccda341c3214fcba`.
 
 - `npm run check:release`: **600 passed, 0 failed**.
+- Separate release-check and IndexNow offline guards: **50 passed, 0 failed**. GitHub initially caught an outdated exact gate expectation after the new suite was added. The expectation now includes the nine answer-finder regressions while retaining every prior gate entry and its order.
 - `npm run test:public-seo`: production build plus **73 passed, 0 failed**. This overlaps the release suite; it is not 73 additional unique tests.
 - Targeted ESLint on the new search module, finder component and Questions page: passed.
 - `git diff --check`: passed.
