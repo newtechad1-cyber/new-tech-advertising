@@ -13,12 +13,14 @@ This release makes useful existing question pages easier to reach, strengthens t
 
 ## Validation
 
-- Full offline release gate: 588 passed, zero failed.
-- Production build: passed; generated initial HTML for 252 public and 1,187 cleanup/alias URLs.
+- Full offline release gate on the combined source: 591 passed, zero failed.
+- Production build: passed; generated initial HTML for 254 public and 1,190 cleanup/alias URLs.
 - Production-output checks: 64 passed, zero failed (a subset rerun against the production build, not 64 additional distinct tests).
 - Diff whitespace check: passed.
 - Browser: desktop answer-card navigation and proof destination verified; mobile at 390 and 375 CSS pixels had no page-width overflow. The comparison table scrolls inside its container.
 - Browser: an unknown question displays the 404 screen with noindex and the renderer status marker. Returning home restores public metadata and removes the marker.
+
+The concurrent approved Growth Show 20 / Lesson 8 update is preserved, including its verified full audio and draft-Journal boundary. The sole merge conflict was the Knowledge Library sitemap modification date; the December 5 revision is retained.
 
 ## Publication and follow-through
 
