@@ -89,7 +89,7 @@ test('topic filters never broaden into another topic and exact lessons remain re
 
 test('initial question HTML retains every direct answer and the six useful entry links', () => {
   const html = fs.readFileSync('dist/knowledge/questions.html', 'utf8');
-  assert.match(html, /<h1>Find an answer to your business question<\/h1>/);
+  assert.match(html, /<h1>Find an answer for your business<\/h1>/);
   for (const question of knowledgeQuestions) assert.ok(html.includes('href="' + getKnowledgeQuestionPath(question) + '"'), question.slug);
   for (const topic of ANSWER_TOPICS) assert.ok(html.includes('href="' + topic.primaryPaths[0] + '"'), topic.id);
   assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/);
