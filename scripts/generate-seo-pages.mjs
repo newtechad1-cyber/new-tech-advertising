@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getSeoMetadata } from "../src/config/seoMetadata.js";
 import { NTA_SOCIAL_IMAGE_URL } from "../src/config/brandAssets.js";
-import { collectionsOrder } from "../src/data/masterCurriculum.js";
+import { collectionsOrder, masterCurriculumMap } from "../src/data/masterCurriculum.js";
 import {
   KNOWLEDGE_QUESTION_LAST_UPDATED,
   knowledgeQuestions,
@@ -802,6 +802,18 @@ function homeStaticBody(pathname) {
       <nav aria-label="Homepage next steps"><a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/growth-conversation">Talk with Rick</a> · <a href="/knowledge">Knowledge Library</a></nav>
     </article>
   </main>`;
+}
+
+function lessonCatalogStaticBody(pathname) {
+  if (pathname !== '/knowledge/all') return '';
+  return '<main data-prerendered="true" class="seo-shell"><article>'
+    + '<nav aria-label="NTA Knowledge Library"><a href="/knowledge">Knowledge Library</a></nav>'
+    + '<h1>Browse all ' + masterCurriculumMap.length + ' lessons</h1>'
+    + '<p>Explore the existing NTA lessons by Rick Hesse. Search by topic or title on the page, or follow a lesson below.</p>'
+    + '<h2>Every lesson in the Knowledge Library</h2><ul>'
+    + masterCurriculumMap.map(item => '<li><a href="' + escapeHtml(item.canonicalUrl) + '">'
+      + escapeHtml(item.lessonTitle) + '</a><p>' + escapeHtml(item.takeaway || item.lessonTitle) + '</p></li>').join('')
+    + '</ul></article></main>';
 }
 
 function knowledgeQuestionHubStaticBody(pathname) {
@@ -1668,6 +1680,7 @@ function shellMarkup(metadata, pathname) {
     || videoGalleryStaticBody(pathname)
     || homeStaticBody(pathname)
     || contactStaticBody(pathname)
+    || lessonCatalogStaticBody(pathname)
     || knowledgeQuestionHubStaticBody(pathname)
     || knowledgeQuestionStaticBody(pathname)
     || journalStaticBody(pathname)
