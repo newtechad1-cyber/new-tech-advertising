@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildGrowthShowEpisodes, findGrowthShowEpisode } from '../src/lib/growthShow.js';
+import { SEED_GROWTH_SHOW_EPISODES, GROWTH_SHOW_SOURCE_ARTICLES } from '../src/data/growthShowEpisodes.js';
+import { GROWTH_SHOW_AUDIO } from '../src/data/growthShowAudio.js';
+import { readingForVideo } from '../src/data/videoLearningConnections.js';
+import { getVideoWatchById } from '../src/data/videoSeo.js';
+import { createPodcastRss } from '../src/lib/growthShowPodcast.js';
 
 const video = {
   id: 'yt-record-1',
@@ -145,4 +150,27 @@ test('only published journals appear through editorial and video relationships',
 
   assert.deepEqual(episode.journals.map(issue => issue.id), ['published-direct', 'published-video']);
   assert.deepEqual(episodeRecords[0].related_journal_issue_ids, ['draft-direct', 'published-direct']);
+});
+
+
+test('released Show 20 connects one verified podcast and video to its lesson without exposing the draft Journal', () => {
+  const record=SEED_GROWTH_SHOW_EPISODES.find(episode=>episode.episode_number===20);
+  assert.equal(record.youtube_video_id,'whO2mGd4pss');
+  assert.equal(record.status,'Published');
+  const audio=GROWTH_SHOW_AUDIO[record.youtube_video_id];
+  const complete={...record,...audio};
+  const [episode]=buildGrowthShowEpisodes({episodeRecords:[complete],articles:GROWTH_SHOW_SOURCE_ARTICLES,
+    journals:[{id:record.related_journal_issue_ids[0],status:'Draft',slug:'issue-20-a-good-conversation-is-only-the-beginning'}]});
+  assert.equal(episode.audioReady,true);
+  assert.equal(episode.audioUrl,audio.audio_url);
+  assert.equal(episode.article.canonical_url,record.cta_url);
+  assert.deepEqual(episode.journals,[]);
+  const reading=readingForVideo(record.youtube_video_id);
+  assert.equal('https://newtechadvertising.com'+reading.href,record.cta_url);
+  assert.equal(reading.journalHref,undefined);
+  assert.equal(reading.audioReady,undefined);
+  assert.equal(getVideoWatchById(record.youtube_video_id).path,'/growth-show/'+record.slug);
+  const rss=createPodcastRss([complete,{...complete,id:'duplicate'}]);
+  assert.equal((rss.match(/<item>/g)||[]).length,1);
+  assert.ok(rss.includes('enclosure url="'+audio.audio_url+'"'));
 });
