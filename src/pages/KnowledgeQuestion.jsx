@@ -1,4 +1,5 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import PageNotFound from '@/lib/PageNotFound';
 import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, CircleCheck, User } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
@@ -40,7 +41,7 @@ export default function KnowledgeQuestion({ questionSlugOverride }) {
   const question = getKnowledgeQuestionBySlug(questionSlugOverride || questionSlug);
 
   if (!question) {
-    return <Navigate to="/knowledge/questions" replace />;
+    return <PageNotFound />;
   }
 
   const relatedQuestions = getRelatedKnowledgeQuestions(question);

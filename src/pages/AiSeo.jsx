@@ -3,6 +3,7 @@ import { ArrowRight, Brain, CheckCircle2, Compass, FileQuestion, Search, Users }
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
+import QuestionDiscovery from '@/components/knowledge/QuestionDiscovery';
 
 const AI_SEARCH_FAQS = [
   {
@@ -159,6 +160,7 @@ export default function AiSeo() {
         <section className="bg-emerald-950/30 py-20 text-center">
           <div className="mx-auto max-w-4xl px-6"><h2 className="text-3xl font-black text-white md:text-4xl">You do not need to diagnose the search problem before we talk.</h2><p className="mx-auto mt-5 max-w-2xl text-lg text-slate-300">Bring the question: “Why aren’t people finding us?” We can start there, understand the larger business, and decide what belongs on the Roadmap.</p><Link to="/start" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-8 py-4 font-bold text-white transition hover:bg-emerald-500">Start a Free Growth Conversation <ArrowRight className="h-5 w-5" /></Link></div>
         </section>
+        <QuestionDiscovery page="/ai-seo" />
       </main>
       <SiteFooter />
     </div>

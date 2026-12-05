@@ -625,7 +625,8 @@ test('the six question follow-ons deliver worked examples without changing origi
     assert.ok(question, 'Keep the existing question ' + slug);
     const html = readOutputForRoute(getKnowledgeQuestionPath(question));
     assert.match(html, /Illustrative|fictional/i, 'Identify the example honestly: ' + slug);
-    assert.ok(html.includes('"dateModified":"2026-11-12"'), 'Actual revision date: ' + slug);
+    const revisionDate = slug === 'how-can-ai-help-with-social-media-for-my-business' ? '2026-12-05' : '2026-11-12';
+    assert.ok(html.includes('"dateModified":"' + revisionDate + '"'), 'Actual revision date: ' + slug);
     const originalDate = slug === 'how-do-i-compare-ai-cost-with-business-value' ? '2026-09-29' : '2026-09-11';
     assert.ok(html.includes('"datePublished":"' + originalDate + '"'), 'Original publication date: ' + slug);
   }

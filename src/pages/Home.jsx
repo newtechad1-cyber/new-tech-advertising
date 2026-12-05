@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import MarketingNav from '../components/nav/MarketingNav';
 import SiteFooter from '../components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
+import QuestionDiscovery from '@/components/knowledge/QuestionDiscovery';
 import HeroSection from '../components/home-conversion/HeroSection';
 import RickMissionStatement from '../components/home-conversion/RickMissionStatement';
 import FAQSection, { HOMEPAGE_FAQS } from '../components/home-conversion/FAQSection';
@@ -79,6 +80,7 @@ export default function Home() {
         </section>
 
         <FAQSection />
+        <QuestionDiscovery page="/" />
       </main>
 
       <SiteFooter />

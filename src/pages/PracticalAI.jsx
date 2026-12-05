@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, Users, Compass } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
+import QuestionDiscovery from '@/components/knowledge/QuestionDiscovery';
 import BookStructuredData from '@/components/books/BookStructuredData';
 import { getBookByPath } from '@/data/bookSeo.js';
 import PublicationSignupForm from '@/components/publishing/PublicationSignupForm';
@@ -240,6 +241,7 @@ export default function PracticalAI() {
             </div>
           </div>
         </section>
+        <QuestionDiscovery page="/practical-ai-for-small-business" />
       </main>
 
       <SiteFooter />

@@ -5,6 +5,7 @@ import { ArrowRight, BookOpen, CheckCircle, PlayCircle, BookMarked, BrainCircuit
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
+import QuestionDiscovery from '@/components/knowledge/QuestionDiscovery';
 import { masterCurriculumMap, collectionsOrder } from '@/data/masterCurriculum';
 import { flagshipArticleToolsVsSystem, flagshipArticleDIYToDFY } from '@/data/flagshipArticles';
 import { getJourneyMemory, resetJourneyMemory } from '@/lib/journeyMemory';
@@ -619,6 +620,7 @@ export default function KnowledgeLibrary() {
             </button>
           </section>
         )}
+        <QuestionDiscovery page="/knowledge" />
       </main>
 
       <SiteFooter />
