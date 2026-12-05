@@ -44,21 +44,18 @@ export default function KnowledgeQuestions() {
       <MarketingNav />
 
       <main className="flex-grow">
-        <header className="relative border-b border-slate-800 bg-slate-900/40 px-6 pt-24 pb-16">
+        <header className="relative border-b border-slate-800 bg-slate-900/40 px-6 pt-24 pb-6">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(37,99,235,0.18),_transparent_52%)] pointer-events-none" />
           <div className="relative max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-4 py-1.5 text-sm font-bold uppercase tracking-wide text-blue-300 mb-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-4 py-1.5 text-sm font-bold uppercase tracking-wide text-blue-300 mb-4">
               <MessageCircleQuestion className="w-4 h-4" />
               Start with your question
             </div>
-            <h1 className="text-4xl md:text-6xl font-black leading-tight text-white mb-6">
-              Find an answer to your business question
+            <h1 className="text-3xl md:text-5xl font-black leading-tight text-white mb-4">
+              Find an answer for your business
             </h1>
-            <p className="text-lg leading-relaxed text-slate-300 max-w-3xl mx-auto mb-5">
-              You do not need to learn everything at once. Begin with the question that is in front of you, get a clear answer, then follow the connected teaching only as far as it is useful.
-            </p>
-            <p className="text-sm leading-relaxed text-slate-500 max-w-2xl mx-auto">
-              These answers draw on Rick Hesse’s business experience, customer conversations and practical work with AI. Start with one useful answer and follow the deeper teaching when you are ready.
+            <p className="text-lg leading-relaxed text-slate-300 max-w-3xl mx-auto">
+              Practical answers from Rick Hesse’s business experience, customer conversations and work with AI. Search your question or choose a familiar problem below.
             </p>
           </div>
         </header>
