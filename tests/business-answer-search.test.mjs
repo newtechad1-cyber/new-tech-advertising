@@ -5,6 +5,7 @@ import { ANSWER_TOPICS, ANSWER_SEARCH_ALIASES, ANSWER_SEARCH_RESOURCES, findBusi
 import { knowledgeQuestions, getKnowledgeQuestionPath } from '../src/data/knowledgeQuestions.js';
 import { masterCurriculumMap } from '../src/data/masterCurriculum.js';
 import { getSeoMetadata } from '../src/config/seoMetadata.js';
+import { classifyRoute } from '../src/config/routeGovernance.js';
 
 const answer = slug => '/knowledge/questions/' + slug;
 const lesson = (collection, slug) => '/knowledge/' + collection + '/' + slug;
@@ -101,4 +102,15 @@ test('home and library entry pages make the answer finder reachable in initial H
     assert.ok(html.includes('href="/knowledge/questions">Find an answer to your business question</a>'), file);
     assert.ok(html.indexOf('Find an answer to your business question</a>') < html.indexOf('<h2>'), file);
   }
+});
+
+test('the existing full catalog has a real public route, valid metadata and complete initial content', () => {
+  assert.equal(classifyRoute('/knowledge/all'), 'public');
+  assert.equal(classifyRoute('/knowledge/all/pretend'), 'noindex');
+  assert.equal(getSeoMetadata('/knowledge/all').noIndex, false);
+  assert.equal(getSeoMetadata('/knowledge/all/pretend').noIndex, true);
+  const html = fs.readFileSync('dist/knowledge/all.html', 'utf8');
+  assert.ok(html.includes('<h1>Browse all ' + masterCurriculumMap.length + ' lessons</h1>'));
+  assert.ok(html.includes('href="https://newtechadvertising.com/knowledge/all"'));
+  for (const item of masterCurriculumMap) assert.ok(html.includes('href="' + item.canonicalUrl + '"'), item.canonicalUrl);
 });
