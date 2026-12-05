@@ -126,19 +126,20 @@ export const questionExperienceBySlug = {
     examples: [
       {
         title: 'Start with one recurring task',
-        text: 'Choose a task that takes too long or creates unnecessary back-and-forth. Define the result you want before you ask a tool to help.'
+        text: "For an illustrative first trial, choose one repeated customer update. Define what the finished message must explain, which approved facts it may use, who reviews it, and what a useful response looks like. Keep an example from your usual process for comparison."
       },
       {
         title: 'Give the tool the business context it needs',
-        text: 'Share the approved facts, audience, tone, and limits that a person would need to do the work well. Better context makes a better starting point.'
+        text: "Use non-sensitive sample notes first. Try: “Using only these approved notes, draft a short customer update in our usual tone. List any missing facts separately. Do not invent a price, appointment, availability or promise.” Keep the draft internal until the responsible person checks it."
       },
       {
         title: 'Review the result together',
-        text: 'Let the owner or the person closest to the work decide whether the result is useful enough to repeat or improve.'
+        text: "Record the complete time spent gathering information, drafting, checking and correcting. Compare the result with your usual example. Keep the process only if the finished work meets the same standard and the full effort is worthwhile; one good draft does not establish a dependable routine."
       }
     ],
     aiCanHelp: 'AI can make an existing piece of work easier to start, easier to organize, and easier to improve.',
-    aiCannotHelp: 'It cannot choose the right work for you or fix a confused process by itself. A bad process simply moves faster when it is automated too soon.'
+    aiCannotHelp: 'It cannot choose the right work for you or fix a confused process by itself. A bad process simply moves faster when it is automated too soon.',
+    caseStudy: {"title":"How NTA Became a Digital Growth Office","description":"Read Rick’s own account of connecting experience, approved knowledge, guided conversations and practical client work.","path":"/case-studies/how-nta-became-a-digital-growth-office"}
   },
   'what-can-chatgpt-do-for-a-small-business': {
     examples: [
@@ -174,7 +175,8 @@ export const questionExperienceBySlug = {
       }
     ],
     aiCanHelp: 'AI tools can support clearly defined work and reduce repetitive setup when the business chooses them for a specific purpose.',
-    aiCannotHelp: 'No stack of tools can replace a clear process, responsible people, or a decision about what the business is trying to improve.'
+    aiCannotHelp: 'No stack of tools can replace a clear process, responsible people, or a decision about what the business is trying to improve.',
+    worksheet: {"title":"A practical test for comparing AI tools","introduction":"Give each candidate the same approved sample, the same instruction and the same quality standard. These are suggested checks, not measured product rankings.","columns":["Your job","A small comparison task","What a person should verify"],"rows":[["Customer communication","Draft the same reply from a short set of approved facts.","The facts, tone and next step are correct; no price or appointment is invented."],["Working with documents","Summarize one non-sensitive document and identify where each important point came from.","The summary matches the source and missing information is acknowledged."],["Organizing work","Turn the same meeting notes into decisions, open questions and proposed next actions.","An idea has not silently become an approved task or customer promise."],["Choosing the tool","Record preparation, checking, corrections, subscription/usage cost and required connections.","The whole job is worthwhile under the business’s approved information and access rules."]],"note":"Choose for the work you can verify. A longer feature list, a fluent answer or a single good demonstration does not establish reliability. Recheck provider features and information-handling terms for the account you will actually use."}
   },
   'how-can-employees-use-ai-at-work': {
     examples: [
@@ -286,15 +288,15 @@ export const questionExperienceBySlug = {
     examples: [
       {
         title: 'Prepare a timely first response',
-        text: 'AI can help prepare a reply using the approved facts about a service, a customer’s question, and the next step a person should confirm.'
+        text: "Illustrative approved facts: a customer asked about a service; the office will call to discuss it; no appointment or price is confirmed. AI can draft: “We received your question. Our office will contact you to discuss the service and next step.” A person checks the facts and chooses whether to send it."
       },
       {
         title: 'Keep the next step visible',
-        text: 'A simple follow-up system can remind the right person to check back, record what happened, and avoid relying on memory alone.'
+        text: "Keep the original request, source, responsible person, current status and next agreed action together. Record a follow-up date only when one is actually agreed. Give missing information or an unusual request to a named person instead of allowing an automated draft to invent an answer."
       },
       {
         title: 'Learn from repeated questions',
-        text: 'When the same question keeps appearing, turn it into clearer website content, a saved response, or a better process for the team.'
+        text: "Check that the inquiry was saved, reached the responsible person and received a response. A send status, a button click and a completed conversation are different records. Repeated questions can then improve the website answer or approved response the next customer sees."
       }
     ],
     aiCanHelp: 'AI can help prepare, organize, summarize, and remind people about follow-up work when the business has clear rules and someone remains accountable.',
@@ -399,7 +401,8 @@ export const questionExperienceBySlug = {
       }
     ],
     aiCanHelp: 'AI can help prepare and organize social content from real questions and approved information.',
-    aiCannotHelp: 'It cannot make generic content trustworthy, replace the business voice, or make social media carry the entire customer path.'
+    aiCannotHelp: 'It cannot make generic content trustworthy, replace the business voice, or make social media carry the entire customer path.',
+    caseStudy: {"title":"Appliance Outlet Super Center — a project in progress","description":"Explore the public account of a video-first retail project, the connected work and what is still being developed.","path":"/case-studies/appliance-outlet"}
   },
   'how-can-ai-help-my-small-business-website': {
     examples: [
@@ -434,19 +437,20 @@ export const questionExperienceBySlug = {
     examples: [
       {
         title: 'Be specific about the work',
-        text: 'Explain each important service in the words customers use, including the useful details that help someone understand whether the business is a fit.'
+        text: "Choose one question a real customer asks before contacting you. Put a direct answer on the relevant service or question page, then explain who it helps, the service area where relevant, the limits, and the next step. Link to the evidence and fuller explanation the visitor would need."
       },
       {
         title: 'Keep public information consistent',
-        text: 'Check that website details, business listings, hours, service area, and customer-facing facts agree where people and search systems may find them.'
+        text: "Check the page itself and the search engine’s record separately. Confirm its visible answer, preferred address and permission to be indexed. Then use the engine’s inspection/reporting tools to see whether it has actually fetched and indexed that address. A working browser page does not establish a fresh indexed copy."
       },
       {
         title: 'Publish answers that deserve to be reused',
-        text: 'Turn honest answers to customer questions into accessible website content that people can understand and systems can discover.'
+        text: "Connect the answer to a real example, relevant lesson or video and a clear way to ask for help. Track appearances, clicks, received inquiries and actual conversations separately. A mention or an assistant referral is useful evidence to examine; it is not a guaranteed new customer."
       }
     ],
     aiCanHelp: 'AI can help organize questions, find inconsistencies, and prepare clear first drafts from approved business information.',
-    aiCannotHelp: 'It cannot guarantee a recommendation, control what any AI system says, or substitute thin claims for accurate, useful evidence.'
+    aiCannotHelp: 'It cannot guarantee a recommendation, control what any AI system says, or substitute thin claims for accurate, useful evidence.',
+    caseStudy: {"title":"How NTA Became a Digital Growth Office","description":"Read Rick’s own account of connecting experience, approved knowledge, guided conversations and practical client work.","path":"/case-studies/how-nta-became-a-digital-growth-office"}
   },
   'what-should-i-automate-in-my-small-business': {
     examples: [
