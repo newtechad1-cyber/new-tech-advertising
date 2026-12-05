@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { Link, useParams, Navigate, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
+import PageNotFound from '@/lib/PageNotFound';
 import { ChevronRight, Clock, CheckCircle, Circle, PlayCircle, BookOpen, FileText, Layers3 } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
@@ -21,7 +22,7 @@ export default function KnowledgeCollection({ collectionSlug: collectionSlugOver
   const collection = getCollectionBySlug(collectionSlug);
   
   if (!collection) {
-    return <Navigate to="/knowledge" replace />;
+    return <PageNotFound />;
   }
 
   const collectionSeo = getCollectionSearchMetadata(collectionSlug, collection);
