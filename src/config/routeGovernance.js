@@ -230,6 +230,7 @@ export const ROUTE_OVERRIDES = {
   '/our-work':                   'public',
   '/our-story':                  'public',
   '/knowledge':                  'public',
+  '/knowledge/all':              'public',
   '/knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first': 'public',
   '/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning': 'public',
   '/journal/issue-20-a-good-conversation-is-only-the-beginning': 'public',
