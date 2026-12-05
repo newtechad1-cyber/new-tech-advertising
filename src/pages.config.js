@@ -5,6 +5,7 @@ import NativeBusinessQuestion4 from './pages/business-planning-guide/questions/s
 import NativeBusinessQuestion5 from './pages/business-planning-guide/questions/start-business-without-running-one-before';
 import NativeGrowthEpisode17 from './pages/growth-show/the-person-behind-the-ai-matters';
 import NativeGrowthEpisode19 from './pages/growth-show/i-still-have-to-remind-myself-to-ask-first';
+import NativeGrowthEpisode20 from './pages/growth-show/a-good-conversation-is-only-the-beginning';
 import NativeGrowthEpisode15 from './pages/growth-show/what-is-geo-getting-your-business-ready-for-ai-search';
 import NativeGrowthEpisode14 from './pages/growth-show/i-asked-ai-to-seo-my-website-why-wasnt-that-enough';
 import JournalIssue17 from './pages/journal/issue-17-the-person-behind-the-ai-matters';
@@ -283,6 +284,7 @@ const PAGES = {
   'business-planning-guide/questions/start-business-without-running-one-before': NativeBusinessQuestion5,
   'growth-show/the-person-behind-the-ai-matters': NativeGrowthEpisode17,
   'growth-show/i-still-have-to-remind-myself-to-ask-first': NativeGrowthEpisode19,
+  'growth-show/a-good-conversation-is-only-the-beginning': NativeGrowthEpisode20,
   'growth-show/what-is-geo-getting-your-business-ready-for-ai-search': NativeGrowthEpisode15,
   'growth-show/i-asked-ai-to-seo-my-website-why-wasnt-that-enough': NativeGrowthEpisode14,
   'journal/issue-17-the-person-behind-the-ai-matters': JournalIssue17,
