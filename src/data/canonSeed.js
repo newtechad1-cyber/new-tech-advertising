@@ -176,9 +176,11 @@ export const SEED_JOURNAL_ENTRIES = [
   "related_article_ids": [
     "6b12e9b79f7faa1de4ae393f"
   ],
-  "related_video_ids": [],
-  "related_video_url": null,
-  "related_video_title": null,
+  "related_video_ids": [
+    "6b1413128cb29442f9d1ad53"
+  ],
+  "related_video_url": "https://www.youtube.com/watch?v=whO2mGd4pss",
+  "related_video_title": "A Good Conversation Is Only the Beginning | NTA Growth Show 20",
   "related_learning_lesson_ids": [
     "908"
   ],
