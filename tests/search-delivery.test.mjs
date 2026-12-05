@@ -192,4 +192,3 @@ test('error cleanup neither resurrects a server 404 marker nor overwrites newer 
   assert.equal(doc.querySelector('meta[name="robots"]').getAttribute('content'), 'index, follow');
   assert.equal(doc.title, 'A valid public answer');
 });
-
