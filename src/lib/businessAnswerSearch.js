@@ -82,10 +82,11 @@ export const ANSWER_SEARCH_ALIASES = {
   [lesson('turning-what-a-business-knows-into-an-asset', 'customer-questions-reveal-what-the-business-should-teach')]: [
     'What should I post?', "What can I post when I don't have anything new to say?",
     'Nothing new to post', 'Social media content ideas', 'What to post when nothing new is happening',
+    'What should I post on Facebook?', 'What can I post on Instagram?', 'Facebook post ideas',
   ],
   [question('how-do-i-know-whether-my-marketing-is-working')]: [
     'Is my marketing doing anything?', 'Is my marketing working?', 'How do I know if advertising works?',
-    'Marketing results', 'Measuring marketing ROI', 'Are my ads worth it?',
+    'Marketing results', 'Marketing performance', 'Measuring marketing ROI', 'Are my ads worth it?',
   ],
   [lesson('how-businesses-turn-trust-into-lasting-relationships', 'staying-connected-without-always-selling')]: [
     'How do I stay in touch without always selling?', 'Stay connected without bothering people',
@@ -116,7 +117,9 @@ export const ANSWER_SEARCH_ALIASES = {
 const STOP_WORDS = new Set('i my me we our the a an and or to of for with in on is are was do does did how why what can should it this that you your business small not no dont isnt doesnt when have from using use help need'.split(' '));
 const WORD_FORMS = {
   sites: 'website', site: 'website', websites: 'website', webpage: 'website', webpages: 'website',
-  calls: 'call', calling: 'call', phone: 'call', ringing: 'call',
+  calls: 'call', calling: 'call', phone: 'call', ringing: 'call', ring: 'call',
+  visits: 'visit', visitors: 'visit', visitor: 'visit', traffic: 'visit',
+  works: 'work', working: 'work', results: 'result',
   leads: 'inquiry', lead: 'inquiry', inquiries: 'inquiry', enquiries: 'inquiry', enquiry: 'inquiry',
   clients: 'customer', client: 'customer', customers: 'customer',
   posts: 'post', posting: 'post', posted: 'post',
@@ -193,7 +196,9 @@ export function findBusinessAnswers(query = '', topicId = 'all') {
       return position(a) - position(b) || a.title.localeCompare(b.title);
     });
   }
-  return candidates.map(item => ({ ...item, score: scoreResource(item, normalized, queryTokens) }))
+  const ranked = candidates.map(item => ({ ...item, score: scoreResource(item, normalized, queryTokens) }))
     .filter(item => item.score > 0)
     .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
+  // An exact title/curated match should not be padded with weak single-word hits.
+  return ranked[0]?.score >= 900 ? ranked.filter(item => item.score >= 25) : ranked;
 }
