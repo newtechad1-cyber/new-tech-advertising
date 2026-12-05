@@ -818,7 +818,7 @@ function knowledgeQuestionHubStaticBody(pathname) {
         <a href="/knowledge">Knowledge Library</a>
       </nav>
       <p class="seo-kicker">Start with your question</p>
-      <h1>Find an answer to your business question</h1>
+      <h1>Find an answer for your business</h1>
       <p>You do not need to learn everything at once. Begin with the question in front of you, get a clear answer, then follow the connected teaching only as far as it is useful.</p>
       <p>These answers draw on Rick Hesse’s business experience, customer conversations and practical work with AI. Search answers and lessons in your own words, or follow a familiar problem below.</p>
       <h2>Or start with a familiar problem</h2>
