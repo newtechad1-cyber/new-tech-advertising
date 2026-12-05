@@ -3,7 +3,7 @@ export function resolveYouTubeThumbnail(youtubeId, thumbnail) {
     try {
       const url = new URL(thumbnail);
       if (['https:', 'http:'].includes(url.protocol) && url.hostname && !url.username && !url.password) {
-        return url.href;
+        return thumbnail.trim();
       }
     } catch { /* Fall back only to a real, explicitly supplied YouTube identity. */ }
   }
