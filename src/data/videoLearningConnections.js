@@ -7,6 +7,11 @@ export const VIDEO_GALLERY_PATH = '/learning-center/videos';
 // recording of the lesson. Add only verified public videos and existing pages.
 export const VIDEO_READING_CONNECTIONS = [
 {
+  "videoId": "whO2mGd4pss",
+  "title": "A Good Conversation Is Only the Beginning | NTA Growth Show 20",
+  "href": "/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning"
+},
+{
   "videoId": "-0QjRQ0ZeAc",
   "title": "I Still Have to Remind Myself to Ask First | NTA Growth Show 19",
   "href": "/knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first",
