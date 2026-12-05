@@ -154,7 +154,7 @@ test('question-first knowledge resources are in every intentional discovery surf
     );
     assert.ok(aiSitemapPage, 'Expected AI sitemap entry for ' + route);
     const question = knowledgeQuestions.find(item => getKnowledgeQuestionPath(item) === route);
-    const editorialDate = question?.updatedDate || KNOWLEDGE_QUESTION_LAST_UPDATED;
+    const editorialDate = route === '/knowledge/questions' ? '2026-12-05' : (question?.updatedDate || KNOWLEDGE_QUESTION_LAST_UPDATED);
     assert.equal(aiSitemapPage.lastModified, editorialDate, 'Expected the answer’s editorial update date for ' + route);
     if (question?.publishedDate) {
       const output = readOutputForRoute(route);

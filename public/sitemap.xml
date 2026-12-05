@@ -776,7 +776,7 @@
   </url>
   <url>
     <loc>https://newtechadvertising.com/knowledge/questions</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1668,5 +1668,11 @@
       <video:player_loc>https://www.youtube-nocookie.com/embed/whO2mGd4pss</video:player_loc>
       <video:publication_date>2026-12-05T13:32:38Z</video:publication_date>
     </video:video>
+  </url>
+  <url>
+    <loc>https://newtechadvertising.com/knowledge/all</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

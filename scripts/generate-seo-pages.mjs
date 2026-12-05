@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getSeoMetadata } from "../src/config/seoMetadata.js";
 import { NTA_SOCIAL_IMAGE_URL } from "../src/config/brandAssets.js";
-import { collectionsOrder } from "../src/data/masterCurriculum.js";
+import { collectionsOrder, masterCurriculumMap } from "../src/data/masterCurriculum.js";
 import {
   KNOWLEDGE_QUESTION_LAST_UPDATED,
   knowledgeQuestions,
@@ -20,6 +20,7 @@ import {
 import { getQuestionExperience } from "../src/data/questionExperience.js";
 import { QUESTION_DISCOVERY_PAGES, SEARCH_RECOVERY_CONTENT_DATE, SEARCH_RECOVERY_CHANGED_PAGES } from "../src/data/questionDiscovery.js";
 import { STREAMING_CAMPAIGN_GUIDE } from "../src/data/streamingCampaignGuide.js";
+import { ANSWER_TOPICS, ANSWER_FINDER_CONTENT_DATE, ANSWER_FINDER_ENTRY_PAGES, ANSWER_FINDER_CHANGED_PAGES } from "../src/lib/businessAnswerSearch.js";
 import { resolveYouTubeThumbnail } from "../src/lib/videoThumbnail.js";
 import { getPublicJournalArchive } from "../src/lib/journalIssueIdentity.js";
 
@@ -803,6 +804,18 @@ function homeStaticBody(pathname) {
   </main>`;
 }
 
+function lessonCatalogStaticBody(pathname) {
+  if (pathname !== '/knowledge/all') return '';
+  return '<main data-prerendered="true" class="seo-shell"><article>'
+    + '<nav aria-label="NTA Knowledge Library"><a href="/knowledge">Knowledge Library</a></nav>'
+    + '<h1>Browse all ' + masterCurriculumMap.length + ' lessons</h1>'
+    + '<p>Explore the existing NTA lessons by Rick Hesse. Search by topic or title on the page, or follow a lesson below.</p>'
+    + '<h2>Every lesson in the Knowledge Library</h2><ul>'
+    + masterCurriculumMap.map(item => '<li><a href="' + escapeHtml(item.canonicalUrl) + '">'
+      + escapeHtml(item.lessonTitle) + '</a><p>' + escapeHtml(item.takeaway || item.lessonTitle) + '</p></li>').join('')
+    + '</ul></article></main>';
+}
+
 function knowledgeQuestionHubStaticBody(pathname) {
   if (pathname !== "/knowledge/questions") return "";
 
@@ -817,8 +830,11 @@ function knowledgeQuestionHubStaticBody(pathname) {
         <a href="/knowledge">Knowledge Library</a>
       </nav>
       <p class="seo-kicker">Start with your question</p>
-      <h1>Small-business questions about AI and growth</h1>
+      <h1>Find an answer for your business</h1>
       <p>You do not need to learn everything at once. Begin with the question in front of you, get a clear answer, then follow the connected teaching only as far as it is useful.</p>
+      <p>These answers draw on Rick Hesse’s business experience, customer conversations and practical work with AI. Search answers and lessons in your own words, or follow a familiar problem below.</p>
+      <h2>Or start with a familiar problem</h2>
+      <ul>${ANSWER_TOPICS.map(topic => '<li><a href="' + escapeHtml(topic.primaryPaths[0]) + '">' + escapeHtml(topic.label) + '</a></li>').join('')}</ul>
       <h2>Browse the answers</h2>
       <ul>${questionLinks}</ul>
       <h2>Keep the conversation useful</h2>
@@ -1631,6 +1647,10 @@ function streamingCampaignStaticMarkup(pathname) {
 }
 
 function appendDiscoveryContent(body, pathname) {
+  if (ANSWER_FINDER_ENTRY_PAGES.includes(pathname)) {
+    const entry = '<p><a href="/knowledge/questions">Find an answer to your business question</a> — search practical answers and lessons in your own words.</p>';
+    body = body.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/, '$1' + entry);
+  }
   const addition = streamingCampaignStaticMarkup(pathname) + questionDiscoveryStaticMarkup(pathname);
   if (!addition) return body;
   const closingTag = body.includes('</article>') ? '</article>' : '</main>';
@@ -1660,6 +1680,7 @@ function shellMarkup(metadata, pathname) {
     || videoGalleryStaticBody(pathname)
     || homeStaticBody(pathname)
     || contactStaticBody(pathname)
+    || lessonCatalogStaticBody(pathname)
     || knowledgeQuestionHubStaticBody(pathname)
     || knowledgeQuestionStaticBody(pathname)
     || journalStaticBody(pathname)
@@ -1984,7 +2005,10 @@ function syncVideoPublicationDates() {
 // These entries changed in this release. Keep other editorial dates and the
 // original video publication timestamps intact.
 function syncSearchRecoveryDates() {
-  const changed = new Set(SEARCH_RECOVERY_CHANGED_PAGES);
+  const changed = new Map([
+    ...SEARCH_RECOVERY_CHANGED_PAGES.map(pathname => [pathname, SEARCH_RECOVERY_CONTENT_DATE]),
+    ...ANSWER_FINDER_CHANGED_PAGES.map(pathname => [pathname, ANSWER_FINDER_CONTENT_DATE]),
+  ]);
   const seen = new Set();
   const xml = fs.readFileSync(sourceSitemap, 'utf8').replace(/<url>[\s\S]*?<\/url>/g, block => {
     const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
@@ -1992,18 +2016,18 @@ function syncSearchRecoveryDates() {
     const pathname = cleanPath(loc);
     if (!changed.has(pathname)) return block;
     seen.add(pathname);
-    const tag = '<lastmod>' + SEARCH_RECOVERY_CONTENT_DATE + '</lastmod>';
+    const tag = '<lastmod>' + changed.get(pathname) + '</lastmod>';
     return /<lastmod>/.test(block)
       ? block.replace(/<lastmod>[^<]*<\/lastmod>/, tag)
       : block.replace('</loc>', '</loc>\n    ' + tag);
   });
-  for (const pathname of changed) {
+  for (const pathname of changed.keys()) {
     if (!seen.has(pathname)) throw new Error('Changed page missing from public sitemap: ' + pathname);
   }
   fs.writeFileSync(sourceSitemap, xml);
   const manifest = JSON.parse(fs.readFileSync(sourceAiSitemap, 'utf8'));
   for (const page of manifest.publicPages || []) {
-    if (page.canonicalUrl && changed.has(cleanPath(page.canonicalUrl))) page.lastModified = SEARCH_RECOVERY_CONTENT_DATE;
+    if (page.canonicalUrl && changed.has(cleanPath(page.canonicalUrl))) page.lastModified = changed.get(cleanPath(page.canonicalUrl));
   }
   fs.writeFileSync(sourceAiSitemap, JSON.stringify(manifest, null, 2) + '\n');
 }

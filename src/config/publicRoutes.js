@@ -91,6 +91,7 @@ import JournalLanding from '@/pages/JournalLanding';
 import KnowledgeCollection from '@/pages/KnowledgeCollection';
 import KnowledgeLesson from '@/pages/KnowledgeLesson';
 import KnowledgeLibrary from '@/pages/KnowledgeLibrary';
+import BrowseAllLessons from '@/pages/BrowseAllLessons';
 import BusinessOwnersAreTiredOfBeingSold from '@/pages/BusinessOwnersAreTiredOfBeingSold';
 import ShowMeBeforeYouSellMe from '@/pages/ShowMeBeforeYouSellMe';
 import RepresentationOrDeception from '@/pages/RepresentationOrDeception';
@@ -188,6 +189,7 @@ export const PUBLIC_ROUTE_ALIASES = [
   alias('/point-of-view', POVCollection),
   alias('/point-of-view/:slug', POVArticleView),
   alias('/knowledge', KnowledgeLibrary),
+  alias('/knowledge/all', BrowseAllLessons),
   alias('/knowledge/truth-about-business-growth/show-me-before-you-sell-me', ShowMeBeforeYouSellMe),
   alias('/knowledge/truth-about-business-growth/representation-or-deception-using-ai-without-misleading-people', RepresentationOrDeception),
   alias('/knowledge/truth-about-business-growth/business-owners-are-tired-of-being-sold', BusinessOwnersAreTiredOfBeingSold),

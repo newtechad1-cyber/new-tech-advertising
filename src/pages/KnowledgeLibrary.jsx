@@ -63,11 +63,13 @@ export default function KnowledgeLibrary() {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Really Grow</span>
             </h1>
 
+            <Link to="/knowledge/questions" className="mb-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"><Search className="h-5 w-5" aria-hidden="true" /> Find an answer to your business question</Link>
+
             <p className="speakable text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed mb-5">
-              The NTA Knowledge Library is the approved public knowledge source behind the NTA Authority System. It turns Rick Hesse's experience, lessons, questions, videos, and working observations into connected knowledge that can be learned from, reused, verified, and carried into real business work.
+              Explore practical answers about customers, websites, marketing, AI and everyday work. The teaching draws on Rick Hesse’s business experience, customer conversations and the work he builds with AI.
             </p>
             <p className="text-base text-slate-400 max-w-3xl mx-auto leading-relaxed mb-8">
-              These are not ordinary blog posts. Each lesson helps explain one important principle about growth, trust, relationships, advertising, artificial intelligence, and building a business that can keep learning. Related questions, videos, Journal issues, case studies, and business systems point back to the same source ideas instead of becoming separate content piles.
+              Start with the situation you recognize. Short answers connect to fuller lessons, videos, Journal issues and real examples when you want to understand an idea more deeply.
             </p>
 
             <p className="text-sm text-slate-500 mb-10 max-w-xl mx-auto">
@@ -134,7 +136,7 @@ export default function KnowledgeLibrary() {
                 <p className="text-sm font-bold uppercase tracking-wider text-cyan-300">Start with a question</p>
                 <h3 className="mt-3 text-xl font-bold text-white">I need an answer now.</h3>
                 <p className="mt-3 leading-7 text-slate-400">Begin with the business question in front of you, then follow the related NTA teaching when you want to go deeper.</p>
-                <span className="mt-5 inline-flex items-center gap-2 font-bold text-cyan-300 group-hover:text-white">Browse questions <ArrowRight className="h-4 w-4" /></span>
+                <span className="mt-5 inline-flex items-center gap-2 font-bold text-cyan-300 group-hover:text-white">Find an answer <ArrowRight className="h-4 w-4" /></span>
               </Link>
 
               <a href="#collections" className="group rounded-2xl border border-slate-700 bg-slate-950/70 p-6 transition hover:border-blue-400/60">

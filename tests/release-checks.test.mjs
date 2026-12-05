@@ -16,8 +16,10 @@ const generator = fs.readFileSync(path.join(root, 'scripts/generate-podcast-feed
 // F3 may append a reviewed batch, but must not shrink or reorder this baseline.
 const baseline = 'npm run audit:security -- --strict && npm run test:backend-auth && npm run test:growth-guide && npm run test:route-governance && npm run build:ci && node --experimental-loader=./scripts/resolve-extensionless-modules.mjs --test tests/public-boundary.test.mjs tests/production-seo-output.test.mjs tests/search-delivery.test.mjs tests/video-publication.test.mjs tests/visitor-journey.test.mjs tests/public-tracking.test.mjs tests/analytics-reporting.test.mjs && npm run test:core-bridge && npm run check:core-bridge';
 
-// Add the reviewed visitor suite while retaining every earlier gate entry and its order.
-const reviewedPublicGate = baseline.replace('tests/visitor-journey.test.mjs', 'tests/visitor-journey.test.mjs tests/visitor-resilience.test.mjs');
+// Add the reviewed visitor and answer-finder suites while retaining every earlier gate entry and its order.
+const reviewedPublicGate = baseline
+  .replace('tests/visitor-journey.test.mjs', 'tests/visitor-journey.test.mjs tests/visitor-resilience.test.mjs')
+  .replace('tests/search-delivery.test.mjs', 'tests/search-delivery.test.mjs tests/business-answer-search.test.mjs');
 
 function expanded(name, active = new Set()) {
   assert.ok(scripts[name], 'Missing script: ' + name);
