@@ -60,6 +60,11 @@ const STATIC_SEO = {
     title: "NTA Knowledge Library | Source of the NTA Authority System",
     description: "The approved public knowledge source behind the NTA Authority System: practical AI, business growth, customer trust, Q&A, videos, evidence, and connected lessons from Rick Hesse.",
   },
+  "/knowledge/all": {
+    title: "Browse All Lessons | NTA Knowledge Library",
+    description: "Search and browse every lesson in the NTA Knowledge Library by topic, collection, level, or title.",
+    noIndex: false,
+  },
   "/knowledge/questions": {
     title: "Small Business Questions About AI, Marketing, and Growth | NTA",
     description: "Plainspoken answers to practical small-business questions about AI, customers, websites, follow-up, marketing, trust, and growth—plus the NTA teaching behind each answer.",
