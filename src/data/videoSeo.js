@@ -5,6 +5,7 @@ import { readingForVideo } from './videoLearningConnections.js';
 // Only videos with a useful, distinct on-site watch experience belong here.
 // Other verified uploads remain discoverable through the gallery and YouTube.
 export const VIDEO_WATCH_IDS = [
+  'whO2mGd4pss',
   '-0QjRQ0ZeAc',
   '0WvTalkYedk',
   '8PQyPhqT_LE',
@@ -31,7 +32,7 @@ export const VIDEO_WATCH_PAGES = VIDEO_WATCH_IDS.map(id => {
     category: isGrowthShow ? 'Growth Show' : (source.galleryCategory || 'NTA video'),
     youtubeUrl: 'https://www.youtube.com/watch?v=' + id,
     embedUrl: 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0',
-    thumbnailUrl: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg',
+    thumbnailUrl: source.thumbnailUrl || ('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'),
     publishedAt: source.publishedAt || null,
     relatedUrl: !isGrowthShow ? source.relatedUrl || null : null,
     reading: reading ? { title: reading.title, href: reading.href } : null,

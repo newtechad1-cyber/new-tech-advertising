@@ -13,7 +13,7 @@ import LessonMediaOptions from '@/components/knowledge/LessonMediaOptions';
 import { VIDEO_READING_CONNECTIONS } from '@/data/videoLearningConnections';
 import { useKnowledgeGraph } from '@/lib/knowledgeGraph';
 import { SEED_JOURNAL_ENTRIES } from '@/data/canonSeed';
-import { isJournalFollowUp, getPublicJournalArchive, getJournalLessonPath } from '@/lib/journalIssueIdentity';
+import { resolvePublishedJournalIssue, getPublicJournalArchive, getJournalLessonPath } from '@/lib/journalIssueIdentity';
 import {
   Newspaper, ArrowLeft, ArrowRight, BookOpen, Clock, Calendar,
   ChevronRight, Mail, Pen, Hammer, Lightbulb, Target,
@@ -61,14 +61,16 @@ function JournalSection({ sectionKey, content }) {
   );
 }
 
-export default function JournalIssueView({ issueSlug }) {
+export default function JournalIssueView({ issueSlug, previewIssue }) {
   const { slug: routeSlug } = useParams();
   const slug = issueSlug || routeSlug;
   const kg = useKnowledgeGraph();
   const hasLoadedJournals = Boolean(kg.journals?.length);
   const sourceJournals = hasLoadedJournals ? kg.journals : SEED_JOURNAL_ENTRIES;
   // Do not redirect a new dynamic issue while the public Journal records are still loading.
-  const loading = kg.loading && !hasLoadedJournals;
+  const draftPreview = import.meta.env.DEV && previewIssue?.slug === slug && previewIssue.status !== 'Published'
+    ? previewIssue : null;
+  const loading = kg.loading && !hasLoadedJournals && !draftPreview;
   const published = useMemo(() =>
     sourceJournals
       .filter(item => item.status === 'Published')
@@ -83,13 +85,9 @@ export default function JournalIssueView({ issueSlug }) {
   const issue = useMemo(() => {
     const exact = published.find(item => item.slug === slug);
     if (exact) return exact;
-
-    if (slug?.endsWith('-follow-up')) return null;
-    const match = slug?.match(/^issue-(\d+)/);
-    if (!match) return null;
-    const issueNumber = Number.parseInt(match[1], 10);
-    return published.find(item => item.issue_number === issueNumber && !isJournalFollowUp(item)) || null;
-  }, [published, slug]);
+    if (draftPreview) return draftPreview;
+    return resolvePublishedJournalIssue(published, slug, [...sourceJournals, ...SEED_JOURNAL_ENTRIES]);
+  }, [published, slug, draftPreview, sourceJournals]);
 
   const weeklyIssues = getPublicJournalArchive(published);
   const lessonPath = getJournalLessonPath(issue);
@@ -112,6 +110,7 @@ export default function JournalIssueView({ issueSlug }) {
       {issue && (
         <SEOHead
           publishedJournal={issue.status === 'Published'}
+          noIndex={issue.status !== 'Published'}
           title={`${issue.title} — NTA Journal #${issue.issue_number}`}
           description={issue.summary || `Issue #${issue.issue_number} of The NTA Journal by Rick Hesse.`}
         />
@@ -138,6 +137,12 @@ export default function JournalIssueView({ issueSlug }) {
                   <ChevronRight className="w-3.5 h-3.5" />
                   <span className="text-indigo-400">Issue #{issue.issue_number}</span>
                 </nav>
+
+                {issue.status !== 'Published' && (
+                  <p role="status" className="mb-6 rounded-xl border border-amber-400/40 bg-amber-950/30 p-4 text-sm leading-6 text-amber-100">
+                    Draft preview · This issue has not been published or sent. The date below is an editorial planning date.
+                  </p>
+                )}
 
                 {/* Meta */}
                 <div className="flex flex-wrap items-center gap-3 mb-4">

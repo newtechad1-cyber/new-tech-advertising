@@ -962,7 +962,7 @@
   </url>
   <url>
     <loc>https://newtechadvertising.com/knowledge/what-a-lifetime-in-business-taught-me</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1649,5 +1649,24 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://newtechadvertising.com/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://newtechadvertising.com/growth-show/a-good-conversation-is-only-the-beginning</loc>
+    <lastmod>2026-12-05T13:32:38Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  <video:video>
+      <video:thumbnail_loc>https://media.base44.com/images/public/691f41a18de4a7f498c8f884/54c46a57f4986bc57409914b9f9949c7_NTA_Growth_Show_20_Thumbnail_2026-12-04.png</video:thumbnail_loc>
+      <video:title>A Good Conversation Is Only the Beginning | NTA Growth Show 20</video:title>
+      <video:description>Rick Hesse and the Free AI Guy discuss how useful feedback, clear requests, and continued listening help a good conversation become completed work.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/whO2mGd4pss</video:player_loc>
+      <video:publication_date>2026-12-05T13:32:38Z</video:publication_date>
+    </video:video>
   </url>
 </urlset>

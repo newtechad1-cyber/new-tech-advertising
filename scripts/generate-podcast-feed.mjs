@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { createHash } from 'node:crypto';
+import { preparedLocalAudioMatches } from './lib/podcast-local-audio.mjs';
 import { SEED_GROWTH_SHOW_EPISODES } from '../src/data/growthShowEpisodes.js';
 import { GROWTH_SHOW_AUDIO } from '../src/data/growthShowAudio.js';
 import { createPodcastRss, isPodcastAudioReady } from '../src/lib/growthShowPodcast.js';
@@ -28,12 +28,7 @@ const episodes = [...byId.values()].map(r => {
   // Feed and public/audio bytes ship together. Accept prepared local audio only
   // when it is complete, verified, and exactly matches its file size and hash.
   if (r.audio_status === 'Failed' || !isPodcastAudioReady(audio)) return merged;
-  const file = 'public' + new URL(audio.audio_url).pathname;
-  if (!fs.existsSync(file)) return merged;
-  const bytes = fs.readFileSync(file);
-  return bytes.length === audio.audio_byte_length &&
-    createHash('sha256').update(bytes).digest('hex') === audio.audio_sha256
-    ? { ...r, ...audio } : merged;
+  return preparedLocalAudioMatches(audio) ? { ...r, ...audio } : merged;
 });
 const rss = createPodcastRss(episodes);
 fs.writeFileSync('public/growth-show.xml', rss);

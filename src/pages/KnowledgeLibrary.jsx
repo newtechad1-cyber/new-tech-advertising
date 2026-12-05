@@ -10,9 +10,9 @@ import { masterCurriculumMap, collectionsOrder } from '@/data/masterCurriculum';
 import { flagshipArticleToolsVsSystem, flagshipArticleDIYToDFY } from '@/data/flagshipArticles';
 import { getJourneyMemory, resetJourneyMemory } from '@/lib/journeyMemory';
 import ReadWatchLearning from '@/components/knowledge/ReadWatchLearning';
-import { lesson22 as personBehindAiLesson } from '@/data/aiFoundationsLesson22';
+import { lifetimeBusinessLesson8 as latestLesson } from '@/data/lifetimeBusinessLesson8';
 
-const personBehindAiPath = '/knowledge/ai-foundations/' + personBehindAiLesson.slug;
+const latestLessonPath = '/knowledge/what-a-lifetime-in-business-taught-me/' + latestLesson.slug;
 
 export default function KnowledgeLibrary() {
   const memory = getJourneyMemory();
@@ -77,7 +77,7 @@ export default function KnowledgeLibrary() {
             <LearningFormatNav />
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link 
-                to={personBehindAiPath}
+                to={latestLessonPath}
                 className="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-xl transition-all shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2"
               >
                 <BookMarked className="w-5 h-5" /> Read the Latest Lesson
@@ -110,12 +110,12 @@ export default function KnowledgeLibrary() {
           </div>
         </section>
 
-        <section className="border-b border-slate-800 px-6 py-10" aria-labelledby="person-behind-ai-heading">
+        <section className="border-b border-slate-800 px-6 py-10" aria-labelledby="latest-lesson-heading">
           <div className="mx-auto max-w-5xl rounded-3xl border border-cyan-500/30 bg-cyan-950/15 p-7 md:p-9">
             <p className="text-xs font-bold uppercase tracking-widest text-cyan-300">Latest lesson — NTA Point of View</p>
-            <h2 id="person-behind-ai-heading" className="mt-3 text-3xl font-black leading-tight text-white">{personBehindAiLesson.title}</h2>
-            <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">{personBehindAiLesson.description}</p>
-            <Link to={personBehindAiPath} className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-500">
+            <h2 id="latest-lesson-heading" className="mt-3 text-3xl font-black leading-tight text-white">{latestLesson.title}</h2>
+            <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">{latestLesson.description}</p>
+            <Link to={latestLessonPath} className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-500">
               Read the lesson <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -305,14 +305,14 @@ export default function KnowledgeLibrary() {
               <div>
                 <p className="mb-3 text-xs font-bold uppercase tracking-widest text-blue-300">Featured Series · NTA Point of View</p>
                 <h2 id="featured-series-heading" className="mb-5 text-3xl font-black leading-tight text-white md:text-4xl">What a Lifetime in Business Taught Me</h2>
-                <p className="mb-5 leading-7 text-slate-300">Six lessons from Rick Hesse about watching people, trying businesses, connecting the pieces, building with limited resources, and finding a useful way to work with AI.</p>
-                <p className="mb-7 text-sm font-semibold leading-6 text-blue-200">People → Experience → Connections → Economics → AI → Voice</p>
+                <p className="mb-5 leading-7 text-slate-300">Lessons from Rick Hesse about watching people, trying businesses, connecting the pieces, working with AI, and continuing the conversation as useful work takes shape.</p>
+                <p className="mb-7 text-sm font-semibold leading-6 text-blue-200">People · Experience · Connections · AI · Listening · Feedback</p>
                 <Link to="/knowledge/what-a-lifetime-in-business-taught-me" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 font-bold text-white transition-colors hover:bg-blue-500 sm:w-auto">
                   Explore the full series <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
               <div>
-                <p className="mb-4 text-sm font-bold text-slate-200">Read the six lessons in order</p>
+                <p className="mb-4 text-sm font-bold text-slate-200">Read the lessons in order</p>
                 <ol className="grid gap-2 sm:grid-cols-2">
                   {collectionsOrder.find(item => item.slug === 'what-a-lifetime-in-business-taught-me')?.lessons.map((lesson, index) => (
                     <li key={lesson.slug}>

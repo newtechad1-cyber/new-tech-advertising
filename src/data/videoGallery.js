@@ -8,6 +8,15 @@ export const NTA_YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@RickHesse';
 // Two additional Growth Show uploads verified from the official feed on 2026-09-29.
 export const VERIFIED_VIDEO_SELECTION = [
 {
+  "youtubeId": "whO2mGd4pss",
+  "title": "A Good Conversation Is Only the Beginning | NTA Growth Show 20",
+  "publishedAt": "2026-12-05T13:32:38Z",
+  "galleryCategory": "Growth Show",
+  "relatedUrl": "/growth-show/a-good-conversation-is-only-the-beginning",
+  "summary": "Rick Hesse and the Free AI Guy discuss how useful feedback, clear requests, and continued listening help a good conversation become completed work.",
+  "thumbnailUrl": "https://media.base44.com/images/public/691f41a18de4a7f498c8f884/54c46a57f4986bc57409914b9f9949c7_NTA_Growth_Show_20_Thumbnail_2026-12-04.png"
+},
+{
   "youtubeId": "-0QjRQ0ZeAc",
   "title": "I Still Have to Remind Myself to Ask First | NTA Growth Show 19",
   "publishedAt": "2026-11-30T16:29:47Z",

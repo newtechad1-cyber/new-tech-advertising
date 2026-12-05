@@ -1,5 +1,20 @@
 // Verified audio metadata keyed by existing episode identity.
 export const GROWTH_SHOW_AUDIO = {
+  "whO2mGd4pss": {
+  "audio_status": "Ready",
+  "audio_url": "https://media.base44.com/files/public/691f41a18de4a7f498c8f884/e8575fa9ad3648eaebaf9e468d90e5a5_NTA_Growth_Show_20_A_Good_Conversation_Is_Only_the_Beginning.mp3",
+  "audio_local_path": "/audio/growth-show/a-good-conversation-is-only-the-beginning.mp3",
+  "audio_content_type": "audio/mpeg",
+  "audio_byte_length": 5893999,
+  "audio_duration_seconds": 245.55102,
+  "audio_complete": true,
+  "audio_sound_checked": true,
+  "audio_seek_checked": true,
+  "audio_sha256": "577bd1c95fd12cfab3144e6d91fb18a2cebd1f511654b62f49cc02f3e070c8f6",
+  "audio_source_url": "https://www.youtube.com/watch?v=whO2mGd4pss",
+  "audio_verified_at": "2026-12-05T12:44:00.629428+00:00",
+  "audio_verification_method": "Exact approved full-program MP3 downloaded from its public Base44 URL; MIME, byte length and SHA-256 match the approved master. HTTP 206 beginning, middle and ending byte ranges match the full file. Production handoff verifies complete original program audio, decode and non-silent beginning/end. Human whole-program listening is not claimed."
+},
   "-0QjRQ0ZeAc": {
   "audio_status": "Ready",
   "audio_url": "https://newtechadvertising.com/audio/growth-show/-0QjRQ0ZeAc.mp3",

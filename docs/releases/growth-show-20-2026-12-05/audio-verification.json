@@ -1,0 +1,39 @@
+{
+  "verified_at": "2026-12-05T12:44:00.629428+00:00",
+  "audio_url": "https://media.base44.com/files/public/691f41a18de4a7f498c8f884/e8575fa9ad3648eaebaf9e468d90e5a5_NTA_Growth_Show_20_A_Good_Conversation_Is_Only_the_Beginning.mp3",
+  "audio_local_path": "/audio/growth-show/a-good-conversation-is-only-the-beginning.mp3",
+  "audio_content_type": "audio/mpeg",
+  "audio_byte_length": 5893999,
+  "audio_sha256": "577bd1c95fd12cfab3144e6d91fb18a2cebd1f511654b62f49cc02f3e070c8f6",
+  "audio_duration_seconds": 245.55102,
+  "decoded_program_duration_seconds": 245.52,
+  "audio_status": "Ready",
+  "audio_complete": true,
+  "audio_sound_checked": true,
+  "audio_seek_checked": true,
+  "range_checks": [
+    {
+      "start": 0,
+      "end": 1023,
+      "status": 206,
+      "content_range": "bytes 0-1023/5893999"
+    },
+    {
+      "start": 2946999,
+      "end": 2948022,
+      "status": 206,
+      "content_range": "bytes 2946999-2948022/5893999"
+    },
+    {
+      "start": 5892975,
+      "end": 5893998,
+      "status": 206,
+      "content_range": "bytes 5892975-5893998/5893999"
+    }
+  ],
+  "thumbnail_url": "https://media.base44.com/images/public/691f41a18de4a7f498c8f884/54c46a57f4986bc57409914b9f9949c7_NTA_Growth_Show_20_Thumbnail_2026-12-04.png",
+  "thumbnail_content_type": "image/png",
+  "thumbnail_byte_length": 1460494,
+  "thumbnail_sha256": "1481261171967f255fef34972b94651e2fd6a456ffddbe6091dcc3ea3e19b53b",
+  "verification_method": "Exact approved full-program MP3 downloaded from its public Base44 URL; MIME, byte length and SHA-256 match the approved master. HTTP 206 beginning, middle and ending byte ranges match the full file. Production handoff verifies complete original program audio, decode and non-silent beginning/end. Human whole-program listening is not claimed."
+}

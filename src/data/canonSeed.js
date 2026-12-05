@@ -132,6 +132,75 @@ export const DUPLICATE_GROUPS = [
 // available even before Base44 contains its first JournalIssue record.
 export const SEED_JOURNAL_ENTRIES = [
 {
+  "subtitle": null,
+  "estimated_reading_time": "3 min",
+  "introduction_headline": null,
+  "introductory_message": null,
+  "closing_message": "Continue with the full lesson, [A Good Conversation Is Only the Beginning](https://newtechadvertising.com/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning), in the NTA Knowledge Library.",
+  "editor_signature": "Rick Hesse",
+  "selected_articles": [
+    {
+      "source_type": "PublishingArticle",
+      "source_id": "6b12e9b79f7faa1de4ae393f",
+      "title": "A Good Conversation Is Only the Beginning",
+      "url": "https://newtechadvertising.com/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning",
+      "excerpt": "What client feedback is teaching me about carrying a useful conversation into completed work.",
+      "reading_time": "8 min",
+      "featured_image_url": null,
+      "is_lead": true,
+      "display_order": 0
+    }
+  ],
+  "issue_number": 20,
+  "volume": 1,
+  "title": "A Good Conversation Is Only the Beginning",
+  "slug": "issue-20-a-good-conversation-is-only-the-beginning",
+  "date": "2026-12-08",
+  "status": "Draft",
+  "scheduled_date": null,
+  "scheduled_time": "07:00",
+  "from_ricks_desk": "Last week, I wrote about reminding myself to ask first. Before explaining what I think might help a business, I need to understand what the owner is working through.\n\nThis week, I have been thinking about what happens after that conversation. We find something worth doing. I prepare the work. Then the owner has something to consider.\n\nOne recent client relationship has been the kind I have hoped for for a long time. When I thought about what made the difference, the answer was simple: the feedback. After I do my work, the owner responds quickly with his thoughts or direction. We can keep moving forward.",
+  "what_we_built": "That owner is using what I have built for the business. Our conversations continue as the work develops, and we have carried those conversations through to completed work.\n\nI bring my experience and what I have prepared. He brings his knowledge of the business and his response to what he sees. Together, those contributions help us understand the next step.\n\nThis experience is also helping me think about the working spaces I build for clients. I want the purpose, the work, the decisions, and the feedback to stay connected. When we return to a project, we should be able to understand where we left it.",
+  "what_we_learned": "Feedback is part of the work.\n\nI have also left productive meetings, asked for information needed to explore an agreed direction, and found myself waiting for an answer. That can be frustrating. I want to continue, and a piece of information still needs to come from the business.\n\nSilence alone does not explain what is happening. It gives me a reason to examine my own part: Have I made the request clear? Have I explained what the answer will help us do? Do we have a practical way to continue?\n\nA response can be an approval, a correction, a question, or a different direction to consider. I need to remain willing to listen after I have put my own thought into the work.",
+  "what_it_means_for_your_business": "When someone prepares work for your business, your response helps them understand how well it fits. You know things they may need to hear before they continue.\n\nYou can describe your reaction in ordinary language. What seems accurate? What needs more explanation? What is missing? If you need time to consider it, saying that helps both people plan.\n\nThe person presenting the work has a responsibility too. I should explain what stage the work is in and what I need you to consider. A rough idea and a finished piece ready for approval need different kinds of attention.\n\nAfter receiving your response, I should make clear what I understood and what comes next. That gives us another opportunity to catch a misunderstanding before carrying it further.",
+  "this_weeks_challenge": "Choose one piece of work that involves another person. Ask yourself:\n\n- What does that person need from me to take the next step?\n- Is my question, concern, or direction clear enough to act on?\n- Do we know who is doing what next and when we will reconnect?\n\nGive the answer the attention you would give any other part of the work.\n\nA good first conversation gives us a beginning. The conversations that follow help us finish what we started.",
+  "summary": "What client feedback is teaching me about carrying a useful conversation into completed work.",
+  "featured_image_url": null,
+  "category": "Founder Reflections",
+  "series": null,
+  "tags": [
+    "client feedback",
+    "business relationships",
+    "collaboration"
+  ],
+  "related_article_ids": [
+    "6b12e9b79f7faa1de4ae393f"
+  ],
+  "related_video_ids": [
+    "6b1413128cb29442f9d1ad53"
+  ],
+  "related_video_url": "https://www.youtube.com/watch?v=whO2mGd4pss",
+  "related_video_title": "A Good Conversation Is Only the Beginning | NTA Growth Show 20",
+  "related_learning_lesson_ids": [
+    "908"
+  ],
+  "related_service_slugs": [],
+  "publishing_article_id": "6b12e9b79f7faa1de4ae393f",
+  "canon_entry_id": null,
+  "newsletter_sent": false,
+  "newsletter_subject": "A Good Conversation Is Only the Beginning",
+  "subscriber_count": 0,
+  "views": 0,
+  "shares": 0,
+  "author": "Rick Hesse",
+  "featured": false,
+  "cta_text": "Read the full lesson",
+  "cta_url": "https://newtechadvertising.com/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning",
+  "created_date": "2026-12-04T16:26:56.539565Z",
+  "id": "6b12e9d0121e82aba0acb89e",
+  "updated_date": "2026-12-04T16:26:56.539568Z"
+},
+{
   "subtitle": "Begin with one real question. Choose a useful guide, apply one idea, and consider what you learn.",
   "estimated_reading_time": "3 min read",
   "introduction_headline": "Start with the question in front of you",
