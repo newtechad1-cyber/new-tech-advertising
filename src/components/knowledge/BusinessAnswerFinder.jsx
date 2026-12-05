@@ -42,10 +42,10 @@ export default function BusinessAnswerFinder({ query, setQuery, topic, setTopic 
   };
 
   return (
-    <section id="find-an-answer" className="scroll-mt-24 border-b border-slate-800 bg-slate-950 px-6 py-10" aria-labelledby="answer-finder-heading">
+    <section id="find-an-answer" className="scroll-mt-24 border-b border-slate-800 bg-slate-950 px-6 py-8" aria-labelledby="answer-finder-heading">
       <div className="mx-auto max-w-6xl">
-        <h2 id="answer-finder-heading" className="text-2xl font-black text-white md:text-3xl">Describe it in your own words.</h2>
-        <p className="mt-3 max-w-3xl leading-7 text-slate-300">Search practical answers and lessons from Rick Hesse. Try the situation you are facing, even if you do not know what to call it.</p>
+        <h2 id="answer-finder-heading" className="text-2xl font-black text-white md:text-3xl">Ask it in your own words.</h2>
+        <p className="mt-3 max-w-3xl leading-7 text-slate-300">Search the questions and lessons below.</p>
         <form role="search" onSubmit={submit} className="mt-6 flex flex-col gap-3 sm:flex-row">
           <label htmlFor="business-answer-query" className="sr-only">Search answers and lessons</label>
           <div className="relative min-w-0 flex-grow">
