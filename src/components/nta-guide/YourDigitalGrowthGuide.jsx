@@ -282,7 +282,10 @@ export default function YourDigitalGrowthGuide() {
     });
     if (context && !discoveryMode) {
       setReadingContext(context);
-      setInput(current => current.trim() ? current : guideQuestion(context));
+      // The answer finder hands over a visitor's explicit draft; article links keep an existing draft.
+      const finderQuestion = detail?.source === 'question_finder' && context.path === '/knowledge/questions' && typeof detail?.question === 'string'
+        ? detail.question.trim().slice(0, 240) : '';
+      setInput(current => finderQuestion || (current.trim() ? current : guideQuestion(context)));
     }
     dismissHomeWelcome();
     setIsOpen(true);
