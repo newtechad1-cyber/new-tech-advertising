@@ -18,6 +18,8 @@ import {
   getKnowledgeQuestionPath,
 } from "../src/data/knowledgeQuestions.js";
 import { getQuestionExperience } from "../src/data/questionExperience.js";
+import { QUESTION_DISCOVERY_PAGES, SEARCH_RECOVERY_CONTENT_DATE, SEARCH_RECOVERY_CHANGED_PAGES } from "../src/data/questionDiscovery.js";
+import { STREAMING_CAMPAIGN_GUIDE } from "../src/data/streamingCampaignGuide.js";
 import { resolveYouTubeThumbnail } from "../src/lib/videoThumbnail.js";
 import { getPublicJournalArchive } from "../src/lib/journalIssueIdentity.js";
 
@@ -1604,12 +1606,47 @@ function contactStaticBody(pathname) {
   </main>`;
 }
 
+function questionDiscoveryStaticMarkup(pathname) {
+  const group = QUESTION_DISCOVERY_PAGES.find(item => item.page === pathname);
+  if (!group) return '';
+  const questions = group.slugs.map(slug => {
+    const question = getKnowledgeQuestionBySlug(slug);
+    if (!question) throw new Error('Unknown discovery question: ' + slug);
+    return question;
+  });
+  return '<section aria-labelledby="discovery-questions-heading"><h2 id="discovery-questions-heading">'
+    + escapeHtml(group.heading) + '</h2><p>' + escapeHtml(group.introduction) + '</p><ul>'
+    + questions.map(question => '<li><a href="' + escapeHtml(getKnowledgeQuestionPath(question)) + '">'
+      + escapeHtml(question.question) + '</a><p>' + escapeHtml(question.description) + '</p></li>').join('')
+    + '</ul></section>';
+}
+
+function streamingCampaignStaticMarkup(pathname) {
+  if (pathname !== '/streaming-tv-advertising') return '';
+  const guide = STREAMING_CAMPAIGN_GUIDE;
+  return '<section aria-labelledby="streaming-campaign-guide"><h2 id="streaming-campaign-guide">'
+    + escapeHtml(guide.heading) + '</h2><p>' + escapeHtml(guide.introduction) + '</p><ol>'
+    + guide.steps.map(step => '<li><h3>' + escapeHtml(step.title) + '</h3><p>' + escapeHtml(step.text) + '</p></li>').join('')
+    + '</ol><p>' + escapeHtml(guide.note) + '</p></section>';
+}
+
+function appendDiscoveryContent(body, pathname) {
+  const addition = streamingCampaignStaticMarkup(pathname) + questionDiscoveryStaticMarkup(pathname);
+  if (!addition) return body;
+  const closingTag = body.includes('</article>') ? '</article>' : '</main>';
+  const at = body.lastIndexOf(closingTag);
+  if (at < 0) throw new Error('No content container for discovery content: ' + pathname);
+  return body.slice(0, at) + addition + body.slice(at);
+}
+
 function shellMarkup(metadata, pathname) {
   const title = escapeHtml(metadata.title);
   const description = escapeHtml(metadata.description);
   const canonical = escapeHtml(metadata.canonical);
   const heading = escapeHtml(metadata.title.replace(/\s+\|\s+.*$/, ""));
-  const body = journalArchiveStaticBody(pathname)
+  const body = pathname === '/404'
+    ? '<main data-prerendered="true" class="seo-shell"><article><h1>Page not found</h1><p>This address is not part of the public NTA website.</p><nav aria-label="Find an NTA page"><a href="/">Return home</a><a href="/knowledge">Browse the Knowledge Library</a><a href="/contact">Contact NTA</a></nav></article></main>'
+    : journalArchiveStaticBody(pathname)
     || growthShowStaticBody(pathname)
     || podcastStaticBody(pathname)
     || authorityPageStaticBody(pathname)
@@ -1647,7 +1684,7 @@ function shellMarkup(metadata, pathname) {
     description,
     canonical,
     robots: metadata.noIndex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-    body,
+    body: appendDiscoveryContent(body, pathname),
     pathname,
   };
 }
@@ -1944,6 +1981,33 @@ function syncVideoPublicationDates() {
   fs.writeFileSync(sourceSitemap, xml);
 }
 
+// These entries changed in this release. Keep other editorial dates and the
+// original video publication timestamps intact.
+function syncSearchRecoveryDates() {
+  const changed = new Set(SEARCH_RECOVERY_CHANGED_PAGES);
+  const seen = new Set();
+  const xml = fs.readFileSync(sourceSitemap, 'utf8').replace(/<url>[\s\S]*?<\/url>/g, block => {
+    const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
+    if (!loc) return block;
+    const pathname = cleanPath(loc);
+    if (!changed.has(pathname)) return block;
+    seen.add(pathname);
+    const tag = '<lastmod>' + SEARCH_RECOVERY_CONTENT_DATE + '</lastmod>';
+    return /<lastmod>/.test(block)
+      ? block.replace(/<lastmod>[^<]*<\/lastmod>/, tag)
+      : block.replace('</loc>', '</loc>\n    ' + tag);
+  });
+  for (const pathname of changed) {
+    if (!seen.has(pathname)) throw new Error('Changed page missing from public sitemap: ' + pathname);
+  }
+  fs.writeFileSync(sourceSitemap, xml);
+  const manifest = JSON.parse(fs.readFileSync(sourceAiSitemap, 'utf8'));
+  for (const page of manifest.publicPages || []) {
+    if (page.canonicalUrl && changed.has(cleanPath(page.canonicalUrl))) page.lastModified = SEARCH_RECOVERY_CONTENT_DATE;
+  }
+  fs.writeFileSync(sourceAiSitemap, JSON.stringify(manifest, null, 2) + '\n');
+}
+
 syncKnowledgeIndexes();
 syncJournalIssueRoutes();
 syncVideoPublicationDates();
@@ -1975,6 +2039,7 @@ syncVideoPublicationDates();
   });
   fs.writeFileSync(sourceSitemap, xml);
 }
+syncSearchRecoveryDates();
 contentByCanonical = getContentByCanonical();
 
 fs.copyFileSync(sourceSitemap, path.join(distDir, "sitemap.xml"));
