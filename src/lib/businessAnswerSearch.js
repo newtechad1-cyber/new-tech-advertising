@@ -12,7 +12,7 @@ export const ANSWER_TOPICS = [
       lesson('how-customers-decide-who-to-trust', 'people-trust-what-they-can-understand'),
       lesson('what-is-digital-trust', 'your-website-is-no-longer-just-a-website'),
     ],
-    questionSlugs: ['why-isnt-my-website-generating-leads', 'how-can-ai-help-my-small-business-website', 'how-do-i-build-customer-trust', 'how-can-ai-find-gaps-in-my-website-and-social-media'],
+    questionSlugs: ['why-isnt-my-website-generating-leads', 'how-can-ai-help-my-small-business-website', 'how-do-i-build-customer-trust', 'can-ai-find-gaps-in-my-website-and-social-media'],
     collections: ['what-is-digital-trust'],
   },
   {
@@ -119,7 +119,7 @@ const WORD_FORMS = {
   ads: 'advertising', ad: 'advertising', advertisements: 'advertising',
   costs: 'cost', spending: 'cost', spend: 'cost', budget: 'cost',
   remembering: 'remember', memory: 'remember',
-  organising: 'organize', organising: 'organize', organizing: 'organize', organized: 'organize',
+  organising: 'organize', organised: 'organize', organizing: 'organize', organized: 'organize',
 };
 
 export function normalizeAnswerSearch(value) {
