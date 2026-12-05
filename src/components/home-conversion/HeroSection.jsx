@@ -67,6 +67,7 @@ export default function HeroSection() {
             <Link to="/growth-conversation" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-900/60 px-7 py-4 font-bold text-white transition-colors hover:border-slate-400 hover:bg-slate-800">Talk with Rick <ArrowRight className="h-5 w-5" /></Link>
           </div>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">We’ll confirm what we heard before recommending a next step. You stay in control of important decisions.</p>
+          <Link to="/knowledge/questions" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 font-semibold text-cyan-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"><Search className="h-4 w-4" aria-hidden="true" /> Prefer to read? Find an answer</Link>
         </div>
 
         <div className="mx-auto mt-10 max-w-2xl text-center md:mt-12">
