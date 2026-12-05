@@ -1,0 +1,27 @@
+{
+  "youtube_id": "whO2mGd4pss",
+  "video_url": "https://www.youtube.com/watch?v=whO2mGd4pss",
+  "visibility": "Public",
+  "verified_public": true,
+  "published_at": "2026-12-05T13:32:38Z",
+  "observed_youtube_timestamp": "2026-12-05T05:32:38-08:00",
+  "public_youtube_knowledge_id": "6b1413128cb29442f9d1ad53",
+  "core_youtube_knowledge_id": "6b1413130ae3ad84b28ffb30",
+  "public_article_status": "Published",
+  "core_article_status": "Approved",
+  "playlist_id": "PLX5kVEXUqakQ",
+  "playlist_url": "https://www.youtube.com/playlist?list=PLX5kVEXUqakQ",
+  "verified_playlist_membership": true,
+  "verified_playback_duration_seconds": 245.541,
+  "verification_notes": "Coordinating agent verified the correct title, Public visibility, completed checks without issues, public playback progressing without a player error, exact DOM datePublished/uploadDate, and the Public Published Dec 5 row in the existing NTA Growth Show playlist. Rick selected the approved PNG; Studio then showed All changes saved, Uploaded thumbnail, Save disabled, and a visible match to the approved two-host studio/title cover. Website uses the approved hosted cover.",
+  "verified_custom_thumbnail_saved": true,
+  "core_journal_featured_video": {
+    "source_id": "6b1413130ae3ad84b28ffb30",
+    "source_type": "YouTubeKnowledge",
+    "title": "A Good Conversation Is Only the Beginning | NTA Growth Show 20",
+    "url": "https://www.youtube.com/watch?v=whO2mGd4pss",
+    "duration": "4:06",
+    "description": "Rick Hesse and the Free AI Guy discuss how useful feedback, clear requests, and continued listening help a good conversation become completed work.",
+    "cta_text": "Watch the Growth Show"
+  }
+}
