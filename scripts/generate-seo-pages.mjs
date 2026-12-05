@@ -18,6 +18,7 @@ import {
   getKnowledgeQuestionPath,
 } from "../src/data/knowledgeQuestions.js";
 import { getQuestionExperience } from "../src/data/questionExperience.js";
+import { resolveYouTubeThumbnail } from "../src/lib/videoThumbnail.js";
 import { getPublicJournalArchive } from "../src/lib/journalIssueIdentity.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -1092,7 +1093,7 @@ function videoSchemaMarkup(pathname) {
   const videoSchema = episode ? {
     '@context': 'https://schema.org', '@type': 'VideoObject',
     name: episode.title, description: episode.summary,
-    thumbnailUrl: episode.thumbnail_url,
+    thumbnailUrl: resolveYouTubeThumbnail(episode.youtube_video_id, episode.thumbnail_url),
     uploadDate: getVideoPublicationTimestamp(episode.youtube_video_id),
     embedUrl: 'https://www.youtube-nocookie.com/embed/' + episode.youtube_video_id + '?rel=0',
     url: SITE_ORIGIN + pathname,
@@ -1693,6 +1694,9 @@ function renderHtml(template, metadata, pathname) {
     metadata.canonical
   );
   html = html.replace("</head>", criticalStyles + pageSchemas + '<meta property="og:image" content="' + NTA_SOCIAL_IMAGE_URL + '" />\n    <meta name="twitter:image" content="' + NTA_SOCIAL_IMAGE_URL + '" />\n    <meta name="twitter:card" content="summary_large_image" />\n    <meta name="robots" content="' + shell.robots + '" />\n    <meta property="og:title" content="' + shell.title + '" />\n    <meta property="og:description" content="' + shell.description + '" />\n    <meta property="og:url" content="' + shell.canonical + '" />\n  </head>');
+  if (pathname === '/404') {
+    html = html.replace('</head>', '<meta name="prerender-status-code" content="404" />\n</head>');
+  }
   html = html.replace('<div id="root"></div>', '<div id="root">' + shell.body + '</div>');
   return html;
 }
@@ -1922,9 +1926,20 @@ function syncVideoPublicationDates() {
     const id = block.match(/<video:player_loc>[^<]*\/embed\/([A-Za-z0-9_-]+)/)?.[1];
     if (!id) throw new Error('Video sitemap entry has no YouTube ID');
     const tag = '<video:publication_date>' + getVideoPublicationTimestamp(id) + '</video:publication_date>';
-    return /<video:publication_date>/.test(block)
+    let updated = /<video:publication_date>/.test(block)
       ? block.replace(/<video:publication_date>[^<]*<\/video:publication_date>/, tag)
       : block.replace('</video:video>', '  ' + tag + '\n    </video:video>');
+    const thumbnailTag = updated.match(/<video:thumbnail_loc>([^<]*)<\/video:thumbnail_loc>/);
+    const previousThumbnail = thumbnailTag?.[1]?.trim() || '';
+    const thumbnail = resolveYouTubeThumbnail(id, previousThumbnail);
+    // Preserve already escaped valid XML. Repair absent/invalid thumbnails.
+    if (!thumbnailTag || thumbnail !== previousThumbnail) {
+      const replacement = '<video:thumbnail_loc>' + escapeHtml(thumbnail) + '</video:thumbnail_loc>';
+      updated = thumbnailTag
+        ? updated.replace(thumbnailTag[0], replacement)
+        : updated.replace('</video:video>', '  ' + replacement + '\n    </video:video>');
+    }
+    return updated;
   });
   fs.writeFileSync(sourceSitemap, xml);
 }
@@ -1950,7 +1965,7 @@ syncVideoPublicationDates();
       && block.includes('<loc>' + SITE_ORIGIN + '/growth-show/' + item.slug + '</loc>'));
     if (!episode) return block;
     const video = '<video:video>\n'
-      + '      <video:thumbnail_loc>' + escapeHtml(episode.thumbnail_url) + '</video:thumbnail_loc>\n'
+      + '      <video:thumbnail_loc>' + escapeHtml(resolveYouTubeThumbnail(episode.youtube_video_id, episode.thumbnail_url)) + '</video:thumbnail_loc>\n'
       + '      <video:title>' + escapeHtml(episode.title) + '</video:title>\n'
       + '      <video:description>' + escapeHtml(episode.summary) + '</video:description>\n'
       + '      <video:player_loc>https://www.youtube-nocookie.com/embed/' + episode.youtube_video_id + '</video:player_loc>\n'
