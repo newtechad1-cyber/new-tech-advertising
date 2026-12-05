@@ -1,6 +1,7 @@
 import LessonMediaOptions from '@/components/knowledge/LessonMediaOptions';
 import { useEffect } from 'react';
-import { Link, useParams, Navigate, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
+import PageNotFound from '@/lib/PageNotFound';
 import LessonArticle from '@/components/knowledge/LessonArticle';
 import { ChevronRight, Clock, CheckCircle, ArrowLeft, ArrowRight, User, BookOpen, List, Quote } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
@@ -26,7 +27,7 @@ export default function KnowledgeLesson() {
   }, [lesson]);
 
   if (!collection || !lesson) {
-    return <Navigate to="/knowledge" replace />;
+    return <PageNotFound />;
   }
 
   const memory = getJourneyMemory();
