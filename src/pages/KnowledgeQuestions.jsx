@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import BusinessAnswerFinder from '@/components/knowledge/BusinessAnswerFinder';
 import { ArrowRight, BookOpen, MessageCircleQuestion, Sparkles } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
@@ -12,6 +14,9 @@ import {
 import { lessonDoorways } from '@/data/lessonDoorways';
 
 export default function KnowledgeQuestions() {
+  const [query, setQuery] = useState('');
+  const [topic, setTopic] = useState('all');
+  const filtering = Boolean(query.trim()) || topic !== 'all';
   const doorwayPriority = new Map(firstQuestionDoorwaySlugs.map((slug, index) => [slug, index]));
   const questionsByGroup = knowledgeQuestionGroups.map((group) => ({
     ...group,
@@ -47,17 +52,20 @@ export default function KnowledgeQuestions() {
               Start with your question
             </div>
             <h1 className="text-4xl md:text-6xl font-black leading-tight text-white mb-6">
-              Small-business questions about AI, marketing, and growth
+              Find an answer to your business question
             </h1>
             <p className="text-lg leading-relaxed text-slate-300 max-w-3xl mx-auto mb-5">
               You do not need to learn everything at once. Begin with the question that is in front of you, get a clear answer, then follow the connected teaching only as far as it is useful.
             </p>
             <p className="text-sm leading-relaxed text-slate-500 max-w-2xl mx-auto">
-              The first answers below address the most common AI-and-growth questions we hear from owners. Every page is a doorway into existing NTA teaching, not a substitute for the judgment of the people closest to the business.
+              These answers draw on Rick Hesse’s business experience, customer conversations and practical work with AI. Start with one useful answer and follow the deeper teaching when you are ready.
             </p>
           </div>
         </header>
 
+        <BusinessAnswerFinder query={query} setQuery={setQuery} topic={topic} setTopic={setTopic} />
+
+        {!filtering && <>
         <section className="px-6 py-12 border-b border-slate-800 bg-slate-950">
           <div className="max-w-5xl mx-auto grid gap-5 md:grid-cols-3">
             <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
@@ -67,8 +75,8 @@ export default function KnowledgeQuestions() {
             </div>
             <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
               <BookOpen className="w-5 h-5 text-blue-400 mb-3" />
-              <h2 className="font-bold text-white mb-2">Keep the approved teaching intact</h2>
-              <p className="text-sm leading-6 text-slate-400">Every answer points to the existing NTA lessons, articles, and practical resources behind it.</p>
+              <h2 className="font-bold text-white mb-2">See the experience behind the answer</h2>
+              <p className="text-sm leading-6 text-slate-400">Explore the lessons, examples and experience behind an answer when you want to understand the idea more fully.</p>
             </div>
             <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
               <ArrowRight className="w-5 h-5 text-blue-400 mb-3" />
@@ -130,6 +138,8 @@ export default function KnowledgeQuestions() {
             </div>
           </section>
         ))}
+
+        </>}
 
         <section className="px-6 py-16 bg-slate-900/45">
           <div className="max-w-3xl mx-auto rounded-3xl border border-blue-500/20 bg-gradient-to-br from-blue-950/35 to-slate-900 p-8 text-center">
