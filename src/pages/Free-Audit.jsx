@@ -111,7 +111,7 @@ export default function FreeAudit() {
             Start Your Free Business Gap Audit
           </h1>
           <p className="text-slate-300 text-lg md:text-xl leading-relaxed mb-5 max-w-2xl mx-auto">
-            Tell us what is happening in your business. We will review the starting information, identify visible gaps and priorities, and give you a useful first-pass direction. The most useful starting point often includes what your team and customers already know—everyday conversations contain business intelligence worth capturing.
+            Share your business website to begin. We will review the starting information, identify visible gaps and priorities, and give you a useful first-pass direction. Your team’s and customers’ everyday experience can help us understand the context when we talk through the next step.
           </p>
           <p className="text-slate-400 max-w-2xl mx-auto mb-10">
             This free audit is designed to help you decide what deserves attention first. A deeper paid diagnostic is available only when more evidence, analysis, or a detailed Growth Roadmap would be useful.
@@ -151,6 +151,16 @@ export default function FreeAudit() {
                 </li>
               ))}
             </ul>
+            <details className="mb-6 rounded-2xl border border-slate-200 bg-white p-6 text-slate-700">
+              <summary className="cursor-pointer font-bold text-slate-900">See an example of a first-pass finding</summary>
+              <p className="mt-4 text-sm font-semibold text-blue-800">Illustrative example: a local service website</p>
+              <dl className="mt-4 space-y-4 leading-relaxed">
+                <div><dt className="font-bold text-slate-900">Visible gap</dt><dd>A visitor can read about the service, but cannot easily find a way to ask a question.</dd></div>
+                <div><dt className="font-bold text-slate-900">First useful step</dt><dd>Give the visitor one clear contact link near the service explanation.</dd></div>
+                <div><dt className="font-bold text-slate-900">How to check it</dt><dd>Follow that link on a phone and confirm that the call, email or request option is usable.</dd></div>
+              </dl>
+            </details>
+
             <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6 text-slate-700 text-base leading-relaxed">
               <strong className="text-blue-900 block mb-1">Two levels, clearly separated.</strong>
               The free audit gives you a useful first-pass assessment. It does not promise a full technical investigation, implementation plan, or complete Growth Roadmap. When deeper work would help, we will explain the optional paid deep-dive before anything begins.
@@ -268,7 +278,8 @@ export default function FreeAudit() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
-                <h2 className="text-2xl font-black text-slate-900 mb-6">Request Your Free Business Gap Audit</h2>
+                <h2 className="text-2xl font-black text-slate-900 mb-3">Request Your Free Business Gap Audit</h2>
+                <p className="mb-6 text-sm leading-relaxed text-slate-600">Email is required so we can respond. Add a phone number if you would prefer a call.</p>
                 <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', top: '-9999px', opacity: 0, height: 0, overflow: 'hidden' }}>
                   <label htmlFor="company_url">Company URL</label>
                   <input id="company_url" name="company_url" type="text" tabIndex={-1} autoComplete="off" value={_hp} onChange={e => setHp(e.target.value)} />
@@ -290,8 +301,9 @@ export default function FreeAudit() {
                     <Input required type="email" id="audit-email" name="email" autoComplete="email" value={form.email} onChange={e => set('email', e.target.value)} placeholder="jane@business.com" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="audit-phone" className="text-slate-700 text-sm font-semibold">Phone <span className="text-red-500">*</span></Label>
-                    <Input required type="tel" id="audit-phone" name="tel" autoComplete="tel" value={form.phone} onChange={e => set('phone', e.target.value)} placeholder="(555) 123-4567" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
+                    <Label htmlFor="audit-phone" className="text-slate-700 text-sm font-semibold">Phone (optional)</Label>
+                    <Input type="tel" id="audit-phone" name="tel" autoComplete="tel" aria-describedby="audit-phone-help" value={form.phone} onChange={e => set('phone', e.target.value)} placeholder="(555) 123-4567" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
+                    <p id="audit-phone-help" className="text-xs leading-relaxed text-slate-500">Add a number if you prefer to talk by phone.</p>
                   </div>
                 </div>
 
