@@ -798,6 +798,7 @@ function homeStaticBody(pathname) {
       <h2>Why NTA works this way</h2>
       <p>Start with the business. Teach before selling. Keep people in control. AI, websites, search, content, automation, and marketing are useful only when they help solve the right problem.</p>
       <h2>See the work, not just the claims</h2>
+      <p>These examples show what is finished, what is still being built, and what has actually been learned.</p>
       ${publishedClientWorkHtml(true)}
       <p><a href="/case-studies">Explore case studies</a> · <a href="/work-with-nta">See how NTA works</a></p>
       <h2>My mission</h2>
