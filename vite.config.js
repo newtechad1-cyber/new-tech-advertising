@@ -16,7 +16,10 @@ function publicSearchOutput() {
     name: 'nta-public-search-output',
     apply: 'build',
     buildStart() { run('scripts/generate-podcast-feed.mjs') },
-    closeBundle() { run('scripts/generate-seo-pages.mjs') },
+    closeBundle() {
+      run('scripts/generate-seo-pages.mjs')
+      run('scripts/generate-guide-knowledge.mjs')
+    },
   }
 }
 
