@@ -3,14 +3,15 @@ import { ArrowRight, BookOpen, Building2, MapPin, Wrench } from 'lucide-react';
 import MarketingNav from '../components/nav/MarketingNav';
 import SiteFooter from '../components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
+import { APPLIANCE_OUTLET_CASE } from '@/data/applianceOutletCase';
 
 const caseStudies = [
   {
-    title: 'Appliance Outlet Super Center — Building a Digital Growth Office Around the Business',
-    description: 'From an approved video-first marketing relationship to role-based dashboards, simple onboarding, and Speak or Type requests. A real implementation still in progress.',
-    href: '/case-studies/appliance-outlet',
-    label: 'Active Client · Implementation Underway',
-    location: 'North Iowa',
+    title: APPLIANCE_OUTLET_CASE.headline,
+    description: APPLIANCE_OUTLET_CASE.description,
+    href: APPLIANCE_OUTLET_CASE.path,
+    label: 'Published Client Work · December 2026',
+    location: APPLIANCE_OUTLET_CASE.location,
     icon: Building2,
     accent: 'cyan',
   },
