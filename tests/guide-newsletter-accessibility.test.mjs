@@ -97,7 +97,7 @@ function harness(path, { width = 1024, pathname = path.endsWith('/YourDigitalGro
       if (name === '@/lib/journeyMemory') return loadModule('src/lib/journeyMemory.js');
       if (name === '@/lib/growth-guide/handoff') return loadModule('src/lib/growth-guide/handoff.js');
       if (name === '@/lib/publicVerification') return { invokeVerifiedPublicFunction: invoke };
-      if (name === '@/lib/contentJourney') return { contentContext: () => null };
+      if (name === '@/lib/contentJourney') return loadModule('src/lib/contentJourney.js');
       if (name === '@/lib/utils') return { cn: (...parts) => parts.filter(part => typeof part === 'string').join(' ') };
       if (name === '@/components/ui/input') return { Input: 'input' };
       if (name === '@/components/ui/button') return { Button: 'button' };
@@ -213,13 +213,15 @@ test('Guide minimizes to its launcher when the original opener has unmounted, re
   assert.equal(find(h.render(), n => n.type === 'input' && n.props['aria-label']).props.value, 'Keep this question');
 });
 
-test('Contact never renders a floating avatar, even when a larger launcher was selected on another page', () => {
+test('Contact and Guide entry keep forms clear of floating avatars and retain their draft', () => {
+  for (const pathname of ['/contact', '/growth-guide']) {
+  const launcherId = pathname === '/contact' ? 'contact-growth-guide-launcher' : 'growth-guide-question-launcher';
   for (const width of [320, 375, 1440]) {
     const h = harness(guidePath, { width });
     let tree = h.render();
     const restore = find(tree, n => n.props?.['aria-label'] === 'Restore the larger Digital Growth Guide');
     if (restore) restore.props.onClick();
-    h.window.location.pathname = '/contact';
+    h.window.location.pathname = pathname;
     tree = h.render();
     assert.equal(find(tree, n => n.props?.['aria-label'] === 'Open Your Digital Growth Guide'), undefined);
     assert.equal(find(tree, n => n.props?.drag === true), undefined);
@@ -227,21 +229,22 @@ test('Contact never renders a floating avatar, even when a larger launcher was s
     h.listeners.get('nta:open-growth-guide')({ detail: { source: 'contact_page' } });
     tree = h.render();
     const content = find(tree, n => n.type === Dialog.Content);
-    assert.ok(content, 'Contact still opens the existing Guide on request');
+    assert.ok(content, pathname + ' still opens the existing Guide on request');
     find(tree, n => n.type === 'input' && n.props['aria-label']).props.onChange({ target: { value: 'Keep this question' } });
     tree = h.render();
     find(tree, n => n.props?.['aria-label'] === 'Minimize Your Digital Growth Guide').props.onClick();
     tree = h.render();
     assert.equal(find(tree, n => n.props?.['aria-label'] === 'Open Your Digital Growth Guide'), undefined);
     h.document.activeElement.isConnected = false;
-    h.elements.set('contact-growth-guide-launcher', h.focusable('contact-launcher'));
+    h.elements.set(launcherId, h.focusable('in-flow-launcher'));
     content.props.onCloseAutoFocus(preventedEvent());
-    assert.deepEqual(h.focusHistory, ['contact-launcher']);
+    assert.deepEqual(h.focusHistory, ['in-flow-launcher']);
     h.listeners.get('nta:open-growth-guide')({ detail: { source: 'contact_page' } });
     assert.equal(find(h.render(), n => n.type === 'input' && n.props['aria-label']).props.value, 'Keep this question');
     find(h.render(), n => n.type === Dialog.Root).props.onOpenChange(false);
     h.window.location.pathname = '/services';
     assert.ok(find(h.render(), n => n.props?.['aria-label'] === 'Open Your Digital Growth Guide'));
+  }
   }
 });
 
@@ -435,32 +438,38 @@ test('a saved discovery choice survives a failed display refresh and reports res
   assert.match(text(h.render(props)), /subscribed to the NTA Journal/);
 });
 
-test('Growth Guide exposes keyboard controls and honest current-tab progress when storage is blocked', () => {
+test('question page stays usable without storage and has a named keyboard form instead of identity gates', () => {
   const h = harness('src/pages/GrowthGuide.jsx', { storageThrows: true });
-  let tree = h.render();
-  find(tree, n => n.type === 'button' && /Start With My Question/.test(text(n))).props.onClick();
-  tree = h.render();
-  const name = find(tree, n => n.type === 'input');
-  assert.ok(find(tree, n => n.type === 'label' && n.props.htmlFor === name.props.id));
-  name.props.onChange({ target: { value: 'Test' } });
-  tree = h.render();
-  find(tree, n => n.type === 'button' && text(n).includes('Continue')).props.onClick();
-  tree = h.render();
-  find(tree, n => n.type === 'button' && /Local Business Owner/.test(text(n))).props.onClick();
-  tree = h.render();
-  find(tree, n => n.type === 'button' && /Just exploring/.test(text(n))).props.onClick();
-  tree = h.render();
+  const tree = h.render();
   assert.equal(nodes(tree).filter(n => n.type === 'main').length, 1);
   assert.equal(nodes(tree).filter(n => n.type === 'h1').length, 1);
-  assert.match(text(tree), /Your progress is available in this tab/);
-  const cards = nodes(tree).filter(n => typeof n.type === 'function' && n.props?.path);
-  assert.equal(cards.length, 4);
-  for (const card of cards) {
-    const rendered = card.type(card.props);
-    assert.equal(rendered.type, 'a');
-    assert.equal(rendered.props.to, card.props.path);
+  const field = find(tree, n => n.type === 'textarea');
+  assert.ok(field);
+  assert.ok(find(tree, n => n.type === 'label' && n.props.htmlFor === field.props.id));
+  assert.equal(field.props['aria-describedby'], 'guide-question-help');
+  assert.ok(find(tree, n => n.type === 'form' && typeof n.props.onSubmit === 'function'));
+  assert.ok(find(tree, n => n.type === 'button' && n.props.type === 'submit'));
+  assert.equal(nodes(tree).filter(n => n.type === 'input').length, 0);
+  assert.match(text(tree), /editable draft/);
+  assert.ok(find(tree, n => n.type === 'a' && n.props.to === '/contact'));
+});
+
+test('explicit question handoffs keep the visitor words as a bounded editable draft without provider use', () => {
+  for (const [source, path, limit] of [
+    ['growth_guide_page', '/growth-guide', 500],
+    ['question_finder', '/knowledge/questions', 240],
+    ['homepage_question_paths', '/', 240],
+  ]) {
+    let providerCalls = 0;
+    const h = harness(guidePath, { pathname: path, invoke: async () => { providerCalls++; throw new Error('Unexpected send'); } });
+    h.render();
+    const question = 'My customer follow-up question. '.repeat(30);
+    h.listeners.get('nta:open-growth-guide')({ detail: { source, path, title: 'Your business question', question } });
+    const tree = h.render();
+    const field = find(tree, n => n.props?.['aria-label'] === 'Your question for Your Digital Growth Guide');
+    assert.equal(field.props.value, question.trim().slice(0, limit), source);
+    assert.equal(providerCalls, 0, 'Opening must not send the draft');
   }
-  assert.ok(find(tree, n => n.type === 'button' && n.props['aria-label'] === 'Reset journey'));
 });
 
 test('closed Guide and header render the existing lightweight artwork without an autoplay movie', () => {

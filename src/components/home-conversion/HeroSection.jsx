@@ -27,14 +27,14 @@ const BUSINESS_PATHS = [
 ];
 
 export default function HeroSection() {
-  const openGrowthGuide = (source = 'homepage_hero') => {
+  const openGrowthGuide = (source = 'homepage_hero', question = '') => {
     trackJourneyEvent('question_growth_guide_opened', {
       route: '/',
-      step: 'dont_know_what_to_fix_first',
+      step: source === 'homepage_question_paths' ? 'dont_know_what_to_fix_first' : 'ask_a_question',
       source
     });
     window.dispatchEvent(new CustomEvent('nta:open-growth-guide', {
-      detail: { source, question: 'I do not know what to fix first.' }
+      detail: { source, ...(question ? { question } : {}) }
     }));
   };
 
@@ -63,8 +63,8 @@ export default function HeroSection() {
             <p>New Tech Advertising helps small-business owners understand practical AI, improve visibility, connect useful business knowledge, and turn the right ideas into working improvements.</p>
           </div>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link to="/growth-guide?start=fresh" className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-4 font-bold text-white transition-colors hover:bg-blue-500"><MessageCircle className="h-5 w-5" /> What would you like to talk through?</Link>
-            <Link to="/growth-conversation" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-900/60 px-7 py-4 font-bold text-white transition-colors hover:border-slate-400 hover:bg-slate-800">Talk with Rick <ArrowRight className="h-5 w-5" /></Link>
+            <Link to="/growth-guide" id="homepage-growth-guide-launcher" aria-haspopup="dialog" onClick={(event) => { event.preventDefault(); openGrowthGuide(); }} className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-4 font-bold text-white transition-colors hover:bg-blue-500"><MessageCircle className="h-5 w-5" /> What would you like to talk through?</Link>
+            <Link to="/contact" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-900/60 px-7 py-4 font-bold text-white transition-colors hover:border-slate-400 hover:bg-slate-800">Talk with Rick <ArrowRight className="h-5 w-5" /></Link>
           </div>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">We’ll confirm what we heard before recommending a next step. You stay in control of important decisions.</p>
           <Link to="/knowledge/questions" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 font-semibold text-cyan-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"><Search className="h-4 w-4" aria-hidden="true" /> Prefer to read? Find an answer</Link>
@@ -96,7 +96,7 @@ export default function HeroSection() {
 
           <button
             type="button"
-            onClick={() => openGrowthGuide('homepage_question_paths')}
+            onClick={() => openGrowthGuide('homepage_question_paths', 'I do not know what to fix first.')}
             className="group rounded-2xl border border-cyan-400/25 bg-gradient-to-br from-blue-950/65 to-slate-900 p-6 text-left transition-colors hover:border-cyan-300/60"
           >
             <div className="mb-5 flex items-center justify-between">

@@ -9,10 +9,10 @@ import {
   Video, TrendingUp, Sparkles, ChevronRight, Star
 } from 'lucide-react';
 import SEOHead from '@/components/shared/SEOHead';
+import { BOOKING_EXTERNAL_URL } from '@/components/config/bookingConfig';
 
 const LOGO_URL = 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/691f41a18de4a7f498c8f884/45ced7207_nta_logo_header_1600x320.png';
 const HEADSHOT_URL = 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/691f41a18de4a7f498c8f884/c099addb0_headshot.png';
-const TRIAL_URL = 'https://app.newtechadvertising.com/start-trial';
 
 export default function About() {
   const [storyExpanded, setStoryExpanded] = useState(false);
@@ -44,7 +44,7 @@ export default function About() {
           </h1>
 
           <div className="max-w-3xl mx-auto text-left space-y-5 text-slate-300 text-lg leading-relaxed mb-12">
-            <p>In 1980, I was sitting in front of a flashing green-screen monitor, typing manual command lines into DOS just to execute a primitive mail merge. It required physical floppy disks, endless patience, and a lot of trial and error.</p>
+            <p>I remember sitting in front of a green-screen monitor, working through manual commands to put a simple mail merge to use. It required physical floppy disks, endless patience, and a lot of trial and error.</p>
             <p>But even back then, I caught a glimpse of the future. I realized that if you could master the tools, you could give a business an unfair advantage.</p>
             <p>I’m grateful for that early start because it gave me a front-row seat to the entire digital revolution. Over the last four decades, I didn't just watch the software world explode—I rolled up my sleeves and worked inside it.</p>
             <p>I’ve written comprehensive business plans and marketing plans for almost every type of industry.</p>
@@ -52,25 +52,25 @@ export default function About() {
             <p>I’ve watched tools fragment into a chaotic mess of apps that leave modern business owners feeling overwhelmed, exhausted, and stuck playing tech-support for their own companies.</p>
             <p className="font-semibold text-white">Here is what I’ve learned: You shouldn't have to understand all this marketing stuff to benefit from it.</p>
             <p>You didn’t start your business to become a software engineer, an AI prompt manager, or a data analyst. You started it to serve your customers and build a legacy.</p>
-            <p>I didn't build New Tech Advertising to sell you another piece of software you don't have time to learn. I built it to take the burden off your shoulders entirely. I’ve put in the decades of learning, testing, and connecting the dots so that you don't have to. You allow me and my company to handle the complex tech engine, while you focus on doing what you love.</p>
+            <p>I didn't build New Tech Advertising to sell you another piece of software you don't have time to learn. I built it to help you understand what deserves attention and put useful improvements to work. I’ve put in the decades of learning, testing, and connecting the dots so that you don't have to. We agree on what NTA will handle, what your team contributes, and how we will review the work together.</p>
             <p className="text-blue-300 font-semibold text-xl pt-4">Let’s stop wasting your time on the noise. Let me put 46 years of experience to work for you.</p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to={createPageUrl('Contact')}
+            <Link to="/contact"
               className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-xl text-base transition shadow-lg shadow-blue-900/40">
               Work With Us <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link to={createPageUrl('SchoolTVDealRoom')}
+            <Link to="/case-studies"
               className="inline-flex items-center gap-2 border border-slate-600 hover:border-slate-400 text-slate-300 hover:text-white font-semibold px-8 py-4 rounded-xl text-base transition">
-              <Play className="w-4 h-4 fill-current" /> See Our Platforms
+              <Play className="w-4 h-4 fill-current" /> See real client work
             </Link>
           </div>
         </div>
 
         <div className="border-t border-slate-800 py-4 px-6">
           <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-6 text-slate-500 text-sm font-medium">
-            {['School Streaming TV', 'AI Website Rebuild', 'ADA Compliance', 'AI Marketing Platform', 'Video Production', 'Local SEO', 'Content Automation'].map(p => (
+            {['Useful Websites', 'Local Visibility', 'Customer Follow-Up', 'Practical AI', 'Video & Content', 'Business Knowledge'].map(p => (
               <span key={p} className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-500 inline-block" />{p}
               </span>
@@ -135,7 +135,7 @@ export default function About() {
 
             <div className="space-y-4">
               {[
-                { icon: BarChart3, label: 'Publish consistent content', desc: 'Automated publishing keeps your presence active without manual effort.' },
+                { icon: BarChart3, label: 'Publish consistent content', desc: 'Approved content can be scheduled, with publication and response checked afterward.' },
                 { icon: Video, label: 'Create professional video and media', desc: 'AI-powered video production without a production team.' },
                 { icon: Globe, label: 'Improve search visibility', desc: 'Programmatic SEO and local presence optimization built in.' },
                 { icon: Zap, label: 'Automate repetitive marketing work', desc: 'Systems that handle the routine so you can focus on what matters.' },
@@ -237,16 +237,16 @@ export default function About() {
                       I saw the future coming. A designer friend told me twenty-some years ago that ads would become interactive someday. He was right. But the technology wasn't there yet.
                     </p>
                     <p>
-                      In 2012, I started New Tech Advertising to do something about it. For the next decade, I built everything I could with free WordPress tools and plugins, trying to connect the dots between advertising and actual results. I had the vision for deep data integration, but businesses weren't ready to invest in the premium tools needed to make it work. I was fighting the "cheap client" battle every single day — because I knew that battle from the inside. I'd been that broke business owner myself at twenty years old.
+                      In 2012, I started New Tech Advertising to do something about it. For the next decade, I built everything I could with free WordPress tools and plugins, trying to connect the dots between advertising and actual results. I had the vision for deep data integration, but businesses weren't ready to invest in the premium tools needed to make it work. I kept meeting owners who needed useful help within a limited budget. I understood that pressure because I had lived it myself as a young business owner.
                     </p>
                     <p>
                       Then, a couple of years ago, I started researching artificial intelligence. I didn't see a scary trend or a gimmick. I saw the thing I'd been waiting for my entire career: a way to finally give the little guy a real chance. The tools that used to require entire marketing departments and massive budgets were suddenly accessible to a one-person shop on Main Street.
                     </p>
                     <p>
-                      And for the first time in thirty years, <span className="text-blue-400 font-semibold">advertising became provable.</span>
+                      I finally had <span className="text-blue-400 font-semibold">more useful ways to examine what advertising was doing.</span>
                     </p>
                     <p>
-                      Today, I can track a TV ad down to the household. I can show you who saw it, whether they engaged with it, and tie it back to real results. I build websites connected to AI and voice search — the way people actually find businesses now. I can break down your market demographically and show you exactly what I can do for your business.
+                      Modern reporting can help us examine ad delivery, available engagement and attributed responses. I explain what a platform measures, what it estimates and what remains unknown. We still need to connect that evidence with what the business actually experiences.
                     </p>
                     <p>
                       This year, it's all coming together. I've spent the past year working ten- to twelve-hour days mastering these tools — not because I'm running from poverty like I was in my twenties, but because I'm running toward something I've been preparing for my entire life.
@@ -255,13 +255,13 @@ export default function About() {
                       Everything I went through — the broken home, the failed business, the years of selling without proof, the solitude — brought me here. I know what it feels like to build something with nothing. I know what it costs to start over. And I know exactly how to package modern technology so a local business owner can actually use it, at a price they can actually afford.
                     </p>
                     <p className="text-white font-bold text-lg">
-                      I spent thirty years waiting for advertising to become provable. It is now.
+                      I spent years looking for better ways to connect advertising with useful evidence. That work continues.
                     </p>
                     <p className="text-blue-400 font-bold text-xl mt-2">
-                      Let me prove it.
+                      Let us start with your business and examine the work together.
                     </p>
                     <p className="text-white font-bold mt-6">
-                      I'm nearly 68 years old. My heart is full. And I'm just getting started.
+                      I am still learning. My heart is full. And I am just getting started.
                     </p>
                     <p className="text-blue-400 font-semibold text-sm mt-4">
                       — Rick Hesse, Founder
@@ -295,12 +295,12 @@ export default function About() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
             {[
-              { icon: Cpu, name: 'AI-Powered Content Creation', desc: 'Systems that generate articles, videos, social posts, and more — automatically.' },
-              { icon: Zap, name: 'Automated Publishing Workflows', desc: 'Set it up once. Content goes out consistently without manual intervention.' },
-              { icon: Video, name: 'Video & Media Generation', desc: 'Broadcast-quality video produced from raw media or simple inputs.' },
+              { icon: Cpu, name: 'AI-Powered Content Creation', desc: 'AI can help prepare articles, videos and social posts for people to review.' },
+              { icon: Zap, name: 'Automated Publishing Workflows', desc: 'Schedule approved work, check delivery and keep a person responsible for exceptions.' },
+              { icon: Video, name: 'Video & Media Generation', desc: 'Video developed from your material, with script, media and owner review.' },
               { icon: Globe, name: 'Search Visibility Optimization', desc: 'Local SEO, programmatic pages, and ongoing presence built into every platform.' },
               { icon: Users, name: 'Community Storytelling Platforms', desc: 'Channels that capture and share the stories happening in your organization.' },
-              { icon: TrendingUp, name: 'Continuous Content Stream', desc: 'These systems produce a constant stream of content without needing a marketing team.' },
+              { icon: TrendingUp, name: 'Continuous Content Stream', desc: 'Organize useful content around customer questions, with a clear review and publishing responsibility.' },
             ].map(({ icon: Icon, name, desc }) => (
               <div key={name} className="bg-slate-800 border border-slate-700 hover:border-blue-500/50 rounded-2xl p-6 transition group">
                 <div className="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/20 flex items-center justify-center mb-4 group-hover:bg-blue-600/30 transition">
@@ -330,13 +330,13 @@ export default function About() {
                 The Power of Video
               </h2>
               <p className="text-slate-300 text-lg leading-relaxed mb-4 font-medium">
-                Video has become the most powerful form of communication.
+                Video can help people see the work, understand a service and get to know the people behind a business.
               </p>
               <p className="text-slate-400 text-lg leading-relaxed mb-8">
-                People engage with video more than any other type of content online. That's why the platforms we build emphasize video-first communication — giving every organization the ability to tell their story through the most compelling medium available.
+                We choose video when showing something is useful. A clear written answer, a photograph or a conversation may be the better starting point for another question.
               </p>
               <p className="text-slate-400 leading-relaxed mb-8">
-                Video allows organizations to communicate with their audiences in ways that traditional marketing cannot.
+                The format should fit the question, the audience and the work you can sustain.
               </p>
               <div className="space-y-3">
                 {[
@@ -363,16 +363,15 @@ export default function About() {
                     <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
                     <div className="w-3 h-3 rounded-full bg-green-500/60" />
                   </div>
-                  <div className="text-slate-500 text-xs font-mono ml-2">AI Video Engine — Live</div>
+                  <div className="text-slate-500 text-xs font-mono ml-2">Example video workflow</div>
                 </div>
                 <div className="p-6 space-y-3">
                   {[
-                    { label: 'Source media uploaded', status: '✅ complete', color: 'text-green-400' },
-                    { label: 'AI script generation', status: '✅ complete', color: 'text-green-400' },
-                    { label: 'Voiceover synthesis', status: '✅ complete', color: 'text-green-400' },
-                    { label: 'Caption generation', status: '⚡ rendering', color: 'text-blue-400' },
-                    { label: 'Branding applied', status: '⏳ queued', color: 'text-slate-500' },
-                    { label: 'Multi-platform publish', status: '⏳ queued', color: 'text-slate-500' },
+                    { label: 'Business question and source material', status: 'Discuss', color: 'text-blue-300' },
+                    { label: 'Script and media draft', status: 'Prepare', color: 'text-blue-300' },
+                    { label: 'Owner review and approval', status: 'Review', color: 'text-blue-300' },
+                    { label: 'Publication to agreed channels', status: 'Publish', color: 'text-blue-300' },
+                    { label: 'Delivery and response review', status: 'Check', color: 'text-blue-300' },
                   ].map(row => (
                     <div key={row.label} className="flex items-center justify-between py-2 border-b border-slate-700/50 last:border-0">
                       <span className="text-slate-300 text-sm">{row.label}</span>
@@ -382,7 +381,7 @@ export default function About() {
                 </div>
                 <div className="bg-blue-600/10 border-t border-blue-500/20 px-6 py-4">
                   <div className="flex items-center gap-2 text-blue-300 text-sm font-semibold">
-                    <Video className="h-4 w-4" /> Video ready in ~4 minutes
+                    <Video className="h-4 w-4" /> Timing depends on the scope, source material and review.
                   </div>
                 </div>
               </div>
@@ -469,8 +468,7 @@ export default function About() {
 
           <div className="bg-slate-800/50 border border-slate-700 rounded-3xl p-10 text-center mb-12">
             <p className="text-white text-xl font-medium leading-relaxed max-w-3xl mx-auto">
-              Organizations that embrace these tools will have a major advantage in the years ahead.
-              New Tech Advertising exists to help businesses and organizations make that transition successfully.
+              Useful technology should earn its place by helping people do the work. New Tech Advertising helps owners decide what fits, put it into practice and review what happens.
             </p>
           </div>
         </div>
@@ -498,14 +496,14 @@ export default function About() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
-            <a href="https://calendly.com/bulldog-tv-sales" target="_blank" rel="noopener noreferrer"
+            <a href={BOOKING_EXTERNAL_URL} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-10 py-4 rounded-xl text-lg transition shadow-lg shadow-blue-900/50">
-              Book a Strategy Call <ArrowRight className="h-5 w-5" />
+              Choose a time with Rick <ArrowRight className="h-5 w-5" />
             </a>
-            <a href={TRIAL_URL}
+            <Link to="/contact"
               className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold px-10 py-4 rounded-xl text-lg transition">
-              Start Free Trial
-            </a>
+              Call, text, or send a question
+            </Link>
           </div>
 
           <div className="flex flex-wrap gap-4 justify-center text-sm mt-8">

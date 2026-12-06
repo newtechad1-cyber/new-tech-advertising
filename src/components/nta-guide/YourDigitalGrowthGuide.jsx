@@ -249,8 +249,10 @@ export default function YourDigitalGrowthGuide() {
   const scrollContainerRef = useRef(null);
   const [autoScroll, setAutoScroll] = useState(true);
   const location = useLocation();
-  // Contact has an in-flow launcher, so neither avatar size can cover the inquiry form.
+  // Dedicated question/contact pages have in-flow launchers; keep their forms clear.
   const isContactPage = /^\/contact\/?$/i.test(location.pathname);
+  const isGuideEntryPage = /^\/growth-guide\/?$/i.test(location.pathname);
+  const hasInFlowLauncher = isContactPage || isGuideEntryPage;
   const navigate = useNavigate();
   const dragControls = useDragControls();
 
@@ -280,12 +282,16 @@ export default function YourDigitalGrowthGuide() {
       title: detail?.title || detail?.question,
       path: detail?.path || window.location.pathname,
     });
-    if (context && !discoveryMode) {
-      setReadingContext(context);
-      // The answer finder hands over a visitor's explicit draft; article links keep an existing draft.
-      const finderQuestion = detail?.source === 'question_finder' && context.path === '/knowledge/questions' && typeof detail?.question === 'string'
-        ? detail.question.trim().slice(0, 240) : '';
-      setInput(current => finderQuestion || (current.trim() ? current : guideQuestion(context)));
+    if (!discoveryMode) {
+      // Explicit visitor drafts replace the input; article links retain an existing draft.
+      const explicitDraft = (detail?.source === 'question_finder' && context?.path === '/knowledge/questions')
+        || (detail?.source === 'growth_guide_page' && context?.path === '/growth-guide')
+        || detail?.source === 'homepage_question_paths';
+      const finderQuestion = explicitDraft && typeof detail?.question === 'string'
+        ? detail.question.trim().slice(0, detail.source === 'growth_guide_page' ? 500 : 240) : '';
+      if (context) setReadingContext(context);
+      if (finderQuestion) setInput(finderQuestion);
+      else if (context) setInput(current => current.trim() ? current : guideQuestion(context));
     }
     dismissHomeWelcome();
     setIsOpen(true);
@@ -384,7 +390,8 @@ export default function YourDigitalGrowthGuide() {
     const previous = guidePreviousFocusRef.current;
     const target = previous?.isConnected && previous !== document.body
       ? previous
-      : isContactPage ? document.getElementById('contact-growth-guide-launcher') : guideLauncherRef.current;
+      : isContactPage ? document.getElementById('contact-growth-guide-launcher')
+        : isGuideEntryPage ? document.getElementById('growth-guide-question-launcher') : guideLauncherRef.current;
     target?.focus({ preventScroll: true });
   };
 
@@ -967,7 +974,7 @@ export default function YourDigitalGrowthGuide() {
   return (
     <DialogPrimitive.Root open={isOpen} modal={false} onOpenChange={open => { if (!open) closeGuide(); }}>
     <div id="nta-guide-container">
-      {!isContactPage && <AnimatePresence>
+      {!hasInFlowLauncher && <AnimatePresence>
         {!isOpen && (
           <motion.div
             drag={!showHomeWelcome}

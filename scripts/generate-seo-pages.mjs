@@ -787,9 +787,13 @@ function homeStaticBody(pathname) {
       <h1>What are you trying to figure out in your business?</h1>
       <p class="speakable">Start with the question, frustration, or opportunity already on your mind. You do not need to know which tool, service, or technology to ask for first.</p>
       <p>New Tech Advertising helps small-business owners understand practical AI, improve visibility, connect useful business knowledge, and turn the right ideas into working improvements.</p>
-      <nav aria-label="Start a conversation"><a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/growth-conversation">Talk with Rick</a></nav>
+      <nav aria-label="Start a conversation"><a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/contact">Talk with Rick</a></nav>
       <h2>Choose a simple direction</h2>
       <ul>${paths.map(item => '<li><a href="' + escapeHtml(item.href) + '"><strong>' + escapeHtml(item.label) + '</strong></a>: ' + escapeHtml(item.description) + '</li>').join("")}</ul>
+      <h2>A free, 30-minute conversation with Rick.</h2>
+      <p>Start with one business problem. We will focus on what deserves attention first and a useful next step. If paid work would help, we agree on the scope, responsibilities and price before it begins.</p>
+      <p>A first project might improve one website inquiry path, answer a recurring customer question, or try AI on a task your team already does.</p>
+      <p><a href="/contact">Call, text, or send a question</a></p>
       <h2>Why NTA works this way</h2>
       <p>Start with the business. Teach before selling. Keep people in control. AI, websites, search, content, automation, and marketing are useful only when they help solve the right problem.</p>
       <h2>See the work, not just the claims</h2>
@@ -799,7 +803,7 @@ function homeStaticBody(pathname) {
       <blockquote><p>My mission is to help everyday people and small-business owners understand AI—to clear up the confusion, make it less intimidating, and help them see where it can be useful in their own lives. I want people to have a place to ask their questions and get explanations they can understand, without pressure, judgment, or hype.</p><footer>— Rick Hesse</footer></blockquote>
       <h2>Start with the question you have. We’ll go from there.</h2>
       <p>You can explore the site, ask Your Digital Growth Guide™ to help you think something through, or start a conversation with Rick when that feels useful.</p>
-      <nav aria-label="Homepage next steps"><a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/growth-conversation">Talk with Rick</a> · <a href="/knowledge">Knowledge Library</a></nav>
+      <nav aria-label="Homepage next steps"><a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/contact">Talk with Rick</a> · <a href="/knowledge">Knowledge Library</a></nav>
     </article>
   </main>`;
 }
@@ -1346,7 +1350,7 @@ const AUTHORITY_PAGE_CONTENT = {
   '/work-with-nta': {
     kicker: 'Work with New Tech Advertising',
     heading: 'What happens when you work with NTA?',
-    answer: 'NTA begins by understanding the business, involves the people closest to the work with the owner’s permission, identifies the right order of operations, connects the useful pieces, and keeps the owner informed and in control before paid scope or costs are approved.',
+    answer: 'Start with a free, 30-minute conversation with Rick about one business problem. Identify a useful next step, then agree on scope, responsibilities and price before paid work begins. NTA learns how the business works and builds useful improvements with the owner and team.',
   },
   '/growth-show': {
     kicker: 'The NTA Growth Show',
@@ -1354,9 +1358,9 @@ const AUTHORITY_PAGE_CONTENT = {
     answer: 'The NTA Growth Show turns practical business conversations into connected learning. Each episode can lead into related Knowledge Library lessons, Journal material, books, and useful next steps instead of ending as a stand-alone video.',
   },
   '/growth-guide': {
-    kicker: 'Your Digital Growth Guide · NTA Authority System',
+    kicker: 'Your Digital Growth Guide',
     heading: 'Start with the question, frustration, or opportunity on your mind.',
-    answer: 'Your Digital Growth Guide is the conversational doorway into the NTA Authority System. It begins with your situation, preserves useful business context, connects you to the right NTA knowledge, and helps move you toward a Growth Roadmap, the Digital Growth Office, or a human conversation when action is needed.',
+    answer: 'Begin with your business question. Open it as an editable draft in Your Digital Growth Guide, then choose Send when you are ready. You can also read an existing answer or contact Rick directly.',
   },
   '/growth-conversation': {
     kicker: 'NTA Growth Conversation',
@@ -1612,6 +1616,8 @@ function contactStaticBody(pathname) {
       <p class="speakable">Tell Rick what you are trying to improve. Choose the easiest way to continue the conversation.</p>
       <h2>Call or text Rick</h2>
       <p><a href="tel:6414208816">641-420-8816</a> · <a href="sms:16414208816">Open a text to this number</a></p>
+      <h2>A free, 30-minute conversation with Rick.</h2>
+      <p>Start with one business problem and identify a useful next step. We agree on scope, responsibilities and price before paid work begins.</p>
       <h2>Location &amp; Service Areas</h2>
       <p>Based in Mason City, Iowa. Working with businesses across the country, with roots in North Iowa and Southern Minnesota.</p>
       <h2>Ask Rick to follow up</h2>
@@ -2008,6 +2014,7 @@ function syncSearchRecoveryDates() {
   const changed = new Map([
     ...SEARCH_RECOVERY_CHANGED_PAGES.map(pathname => [pathname, SEARCH_RECOVERY_CONTENT_DATE]),
     ...ANSWER_FINDER_CHANGED_PAGES.map(pathname => [pathname, ANSWER_FINDER_CONTENT_DATE]),
+    ...['/', '/about', '/contact', '/growth-guide', '/work-with-nta'].map(pathname => [pathname, '2026-12-06']),
   ]);
   const seen = new Set();
   const xml = fs.readFileSync(sourceSitemap, 'utf8').replace(/<url>[\s\S]*?<\/url>/g, block => {
