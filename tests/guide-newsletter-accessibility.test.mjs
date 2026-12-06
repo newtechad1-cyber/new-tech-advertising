@@ -213,9 +213,9 @@ test('Guide minimizes to its launcher when the original opener has unmounted, re
   assert.equal(find(h.render(), n => n.type === 'input' && n.props['aria-label']).props.value, 'Keep this question');
 });
 
-test('Contact and Guide entry keep forms clear of floating avatars and retain their draft', () => {
-  for (const pathname of ['/contact', '/growth-guide']) {
-  const launcherId = pathname === '/contact' ? 'contact-growth-guide-launcher' : 'growth-guide-question-launcher';
+test('Contact, Guide entry and Free Audit keep forms clear of floating avatars and retain their draft', () => {
+  for (const pathname of ['/contact', '/growth-guide', '/free-audit', '/Free-Audit/']) {
+  const launcherId = pathname === '/contact' ? 'contact-growth-guide-launcher' : pathname === '/growth-guide' ? 'growth-guide-question-launcher' : 'audit-form';
   for (const width of [320, 375, 1440]) {
     const h = harness(guidePath, { width });
     let tree = h.render();
