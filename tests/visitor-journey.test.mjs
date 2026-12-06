@@ -139,11 +139,12 @@ test('free audit submits the unchanged business purpose and website with email a
   assert.equal(payload.email, 'audit-form@example.invalid');
   assert.equal(payload.phone, '');
   assert.equal(payload.website, 'https://service.example.invalid');
-  assert.match(auditText(h.render()), /accepted|confirm/i);
+  assert.match(auditText(h.render()), /We Received Your Audit Request/);
+  assert.doesNotMatch(auditText(h.render()), /in your inbox|email was delivered/i);
   assert.equal(auditNodes(h.render()).filter(node => node.type === 'form').length, 0);
 });
 
-test('a failed email-only audit request retains entered details and allows an optional phone', async () => {
+test('a failed audit request retains entered email and the optional phone', async () => {
   const h = auditFormHarness(async () => { throw new Error('Synthetic request unavailable.'); });
   filledAudit(h);
   auditField(h.render(), 'audit-phone').props.onChange({ target: { value: '5550100101' } });
