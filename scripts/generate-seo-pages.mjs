@@ -1360,7 +1360,7 @@ const AUTHORITY_PAGE_CONTENT = {
   '/growth-guide': {
     kicker: 'Your Digital Growth Guide',
     heading: 'Start with the question, frustration, or opportunity on your mind.',
-    answer: 'Begin with your business question. Open it as an editable draft in Your Digital Growth Guide, then choose Send when you are ready. You can also read an existing answer or contact Rick directly without completing a name-and-role journey.',
+    answer: 'Begin with your business question. Open it as an editable draft in Your Digital Growth Guide, then choose Send when you are ready. You can also read an existing answer or contact Rick directly.',
   },
   '/growth-conversation': {
     kicker: 'NTA Growth Conversation',
