@@ -213,13 +213,15 @@ test('Guide minimizes to its launcher when the original opener has unmounted, re
   assert.equal(find(h.render(), n => n.type === 'input' && n.props['aria-label']).props.value, 'Keep this question');
 });
 
-test('Contact never renders a floating avatar, even when a larger launcher was selected on another page', () => {
+test('Contact and Guide entry keep forms clear of floating avatars and retain their draft', () => {
+  for (const pathname of ['/contact', '/growth-guide']) {
+  const launcherId = pathname === '/contact' ? 'contact-growth-guide-launcher' : 'growth-guide-question-launcher';
   for (const width of [320, 375, 1440]) {
     const h = harness(guidePath, { width });
     let tree = h.render();
     const restore = find(tree, n => n.props?.['aria-label'] === 'Restore the larger Digital Growth Guide');
     if (restore) restore.props.onClick();
-    h.window.location.pathname = '/contact';
+    h.window.location.pathname = pathname;
     tree = h.render();
     assert.equal(find(tree, n => n.props?.['aria-label'] === 'Open Your Digital Growth Guide'), undefined);
     assert.equal(find(tree, n => n.props?.drag === true), undefined);
@@ -227,21 +229,22 @@ test('Contact never renders a floating avatar, even when a larger launcher was s
     h.listeners.get('nta:open-growth-guide')({ detail: { source: 'contact_page' } });
     tree = h.render();
     const content = find(tree, n => n.type === Dialog.Content);
-    assert.ok(content, 'Contact still opens the existing Guide on request');
+    assert.ok(content, pathname + ' still opens the existing Guide on request');
     find(tree, n => n.type === 'input' && n.props['aria-label']).props.onChange({ target: { value: 'Keep this question' } });
     tree = h.render();
     find(tree, n => n.props?.['aria-label'] === 'Minimize Your Digital Growth Guide').props.onClick();
     tree = h.render();
     assert.equal(find(tree, n => n.props?.['aria-label'] === 'Open Your Digital Growth Guide'), undefined);
     h.document.activeElement.isConnected = false;
-    h.elements.set('contact-growth-guide-launcher', h.focusable('contact-launcher'));
+    h.elements.set(launcherId, h.focusable('in-flow-launcher'));
     content.props.onCloseAutoFocus(preventedEvent());
-    assert.deepEqual(h.focusHistory, ['contact-launcher']);
+    assert.deepEqual(h.focusHistory, ['in-flow-launcher']);
     h.listeners.get('nta:open-growth-guide')({ detail: { source: 'contact_page' } });
     assert.equal(find(h.render(), n => n.type === 'input' && n.props['aria-label']).props.value, 'Keep this question');
     find(h.render(), n => n.type === Dialog.Root).props.onOpenChange(false);
     h.window.location.pathname = '/services';
     assert.ok(find(h.render(), n => n.props?.['aria-label'] === 'Open Your Digital Growth Guide'));
+  }
   }
 });
 
