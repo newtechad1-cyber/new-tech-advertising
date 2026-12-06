@@ -54,6 +54,7 @@ export default function Home() {
           <div className="mx-auto max-w-6xl rounded-3xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8 md:p-10">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">Published work you can examine</p>
             <h2 id="client-work-heading" className="mt-3 text-3xl font-black text-white">Real businesses. Real questions. Work you can examine.</h2>
+            <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">These examples show what is finished, what is still being built, and what has actually been learned.</p>
             <article className="mt-7 rounded-2xl border border-cyan-500/30 bg-slate-950/70 p-6 sm:p-8" aria-labelledby="appliance-work-heading">
               <p className="text-sm font-semibold text-cyan-300">{APPLIANCE_OUTLET_CASE.clientName} · {APPLIANCE_OUTLET_CASE.location}</p>
               <h3 id="appliance-work-heading" className="mt-3 text-2xl font-bold text-white">Keep the website in step with the campaign.</h3>
