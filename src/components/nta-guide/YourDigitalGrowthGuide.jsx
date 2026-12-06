@@ -283,8 +283,11 @@ export default function YourDigitalGrowthGuide() {
     if (context && !discoveryMode) {
       setReadingContext(context);
       // The answer finder hands over a visitor's explicit draft; article links keep an existing draft.
-      const finderQuestion = detail?.source === 'question_finder' && context.path === '/knowledge/questions' && typeof detail?.question === 'string'
-        ? detail.question.trim().slice(0, 240) : '';
+      const explicitDraft = (detail?.source === 'question_finder' && context.path === '/knowledge/questions')
+        || (detail?.source === 'growth_guide_page' && context.path === '/growth-guide')
+        || (detail?.source === 'homepage_question_paths' && context.path === '/');
+      const finderQuestion = explicitDraft && typeof detail?.question === 'string'
+        ? detail.question.trim().slice(0, detail.source === 'growth_guide_page' ? 500 : 240) : '';
       setInput(current => finderQuestion || (current.trim() ? current : guideQuestion(context)));
     }
     dismissHomeWelcome();
