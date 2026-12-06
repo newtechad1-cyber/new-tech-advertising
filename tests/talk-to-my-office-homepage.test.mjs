@@ -226,3 +226,95 @@ test('voice handler responds safely to invalid JSON and unsupported audio', asyn
   assert.equal((await unsupported.json()).diagnostic_code, 'AUDIO_FORMAT_UNSUPPORTED');
   assert.equal(fixture.providerCalls(), 0);
 });
+ 
+// Execute the visitor entrances with real JSX and isolated React hooks.
+// Network and backend clients are intentionally unavailable in this fixture.
+function customerEntrance(path) {
+  const events = [], slots = [];
+  let cursor = 0;
+  const jsx = { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }) };
+  const context = {
+    exports: {},
+    window: { dispatchEvent(event) { events.push(event); } },
+    CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } },
+    require(name) {
+      if (name === 'react/jsx-runtime') return jsx;
+      if (name === 'react') return { useState(initial) { const index = cursor++; if (!(index in slots)) slots[index] = initial; return [slots[index], value => { slots[index] = value; }]; } };
+      if (name === 'react-router-dom') return { Link: 'a' };
+      if (name === '@/lib/journeyAnalytics') return { trackJourneyEvent() {} };
+      if (name === '@/components/config/bookingConfig') {
+        const exports = {};
+        vm.runInNewContext(ts.transpileModule(bookingSource, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { exports });
+        return exports;
+      }
+      if (name === 'lucide-react') return new Proxy({}, { get: (_, name) => name });
+      if (name.startsWith('@/components/')) return { default: () => null };
+      throw new Error('Unexpected dependency: ' + name);
+    },
+  };
+  vm.runInNewContext(ts.transpileModule(path, { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS } }).outputText, context);
+  return { render(props = {}) { cursor = 0; return context.exports.default(props); }, events };
+}
+const bookingSource = await read('src/components/config/bookingConfig.jsx');
+const entranceNodes = node => !node || typeof node !== 'object' ? [] : Array.isArray(node) ? node.flatMap(entranceNodes) : [node, ...entranceNodes(node.props?.children)];
+const entranceFind = (tree, predicate) => entranceNodes(tree).find(predicate);
+
+test('homepage question control opens the Guide immediately and human contact bypasses intake', async () => {
+  const h = customerEntrance(await read('src/components/home-conversion/HeroSection.jsx'));
+  const tree = h.render();
+  const primary = entranceFind(tree, n => n.props?.id === 'homepage-growth-guide-launcher');
+  assert.equal(primary.props.to, '/growth-guide', 'A usable public fallback remains');
+  let prevented = false;
+  primary.props.onClick({ preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(h.events.length, 1);
+  assert.equal(h.events[0].type, 'nta:open-growth-guide');
+  assert.equal(h.events[0].detail.source, 'homepage_hero');
+  assert.equal(h.events[0].detail.question, undefined, 'Do not invent the visitor question');
+  assert.ok(entranceFind(tree, n => n.type === 'a' && n.props.to === '/contact'));
+});
+
+test('question page accepts the actual draft without identity fields or an automatic request', async () => {
+  const h = customerEntrance(await read('src/pages/GrowthGuide.jsx'));
+  let tree = h.render();
+  assert.equal(entranceNodes(tree).filter(n => n.type === 'input').length, 0);
+  assert.equal(h.events.length, 0);
+  let form = entranceFind(tree, n => n.type === 'form');
+  form.props.onSubmit({ preventDefault() {} });
+  assert.equal(h.events.length, 0, 'Empty drafts do nothing');
+  const field = entranceFind(tree, n => n.type === 'textarea');
+  assert.equal(field.props.id, 'guide-starting-question');
+  assert.equal(field.props.maxLength, 500);
+  assert.ok(entranceFind(tree, n => n.type === 'label' && n.props.htmlFor === field.props.id));
+  field.props.onChange({ target: { value: '  Why are my estimates not getting replies?  ' } });
+  tree = h.render();
+  form = entranceFind(tree, n => n.type === 'form');
+  form.props.onSubmit({ preventDefault() {} });
+  assert.equal(h.events.length, 1);
+  assert.equal(h.events[0].detail.question, 'Why are my estimates not getting replies?');
+  assert.equal(h.events[0].detail.path, '/growth-guide');
+  assert.equal(h.events[0].detail.source, 'growth_guide_page');
+  assert.ok(entranceFind(tree, n => n.type === 'a' && n.props.to === '/contact'));
+});
+
+test('first engagement uses the approved calendar and can omit a redundant contact-page link', async () => {
+  const h = customerEntrance(await read('src/components/marketing/FirstConversation.jsx'));
+  let tree = h.render();
+  const calendar = entranceFind(tree, n => n.type === 'a' && n.props.href);
+  assert.equal(calendar.props.href, 'https://calendar.app.google/p6ieYanvwhixXxZ67');
+  assert.equal(calendar.props.target, '_blank');
+  assert.equal(calendar.props.rel, 'noopener noreferrer');
+  assert.ok(entranceFind(tree, n => n.type === 'a' && n.props.to === '/contact'));
+  tree = h.render({ showContactLink: false });
+  assert.equal(entranceFind(tree, n => n.type === 'a' && n.props.to === '/contact'), undefined);
+});
+
+test('About offers contact and scheduling without private trial or fabricated live job claims', async () => {
+  const about = await read('src/pages/About.jsx');
+  assert.match(about, /href=\{BOOKING_EXTERNAL_URL\}/);
+  assert.match(about, /to="\/contact"/);
+  assert.match(about, /Example video workflow/);
+  assert.match(about, /Owner review and approval/);
+  assert.doesNotMatch(about, /calendly\.com\/bulldog-tv-sales|start-trial|AI Video Engine — Live|Video ready in ~4 minutes|without manual intervention|I can show you who saw it|cheap client/);
+});
+
