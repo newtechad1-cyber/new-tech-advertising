@@ -14,12 +14,12 @@ test('homepage source preserves both visitor-chosen Guide entrances and their co
   const home = await read('src/pages/Home.jsx');
   const guide = await read('src/components/nta-guide/YourDigitalGrowthGuide.jsx');
   assert.match(home, /<HeroSection\s*\/>/);
-  assert.match(hero, /to="\/growth-guide\?start=fresh"/);
+  assert.match(hero, /to="\/growth-guide" id="homepage-growth-guide-launcher"/);
   assert.match(hero, /What would you like to talk through\?/);
-  assert.match(hero, /to="\/growth-conversation"/);
-  assert.match(hero, /onClick=\{\(\) => openGrowthGuide\('homepage_question_paths'\)\}/);
+  assert.match(hero, /to="\/contact"/);
+  assert.match(hero, /openGrowthGuide\('homepage_question_paths', 'I do not know what to fix first\.'\)/);
   assert.match(hero, /dispatchEvent\(new CustomEvent\('nta:open-growth-guide'/);
-  assert.match(hero, /detail: \{ source, question: 'I do not know what to fix first\.' \}/);
+  assert.match(hero, /detail: \{ source, \.\.\.\(question \? \{ question \} : \{\}\) \}/);
   assert.match(hero, /trackJourneyEvent\('question_growth_guide_opened'/);
   assert.match(guide, /addEventListener\('nta:open-growth-guide', openGuide\)/);
 });
@@ -109,7 +109,7 @@ test('the approved confirmation reminder appears beside the primary Guide entran
   const faq = await read('src/components/home-conversion/FAQSection.jsx');
   const reminder = 'We’ll confirm what we heard before recommending a next step. You stay in control of important decisions.';
   const position = hero.indexOf(reminder);
-  assert.ok(position > hero.indexOf('to="/growth-guide?start=fresh"'));
+  assert.ok(position > hero.indexOf('id="homepage-growth-guide-launcher"'));
   assert.ok(position >= 0 && position < hero.indexOf('Or choose a simple direction.'));
   assert.equal(hero.split(reminder).length - 1, 1);
   assert.match(home, /Owners and responsible people still approve important decisions and promises/);
