@@ -161,7 +161,7 @@ const STATIC_SEO = {
   },
   "/growth-guide": {
     title: "Your Digital Growth Guide™ | Conversational Entry to NTA",
-    description: "Start with the question, frustration, or opportunity on your mind. Your Digital Growth Guide™ connects your business context to NTA knowledge, the Authority System, and the next useful action.",
+    description: "Ask Your Digital Growth Guide a question about your business, website, customers or practical AI. Begin with your question, read a useful answer, or contact Rick directly.",
   },
   "/growth-conversation": {
     title: "Small Business Growth Conversation | New Tech Advertising",

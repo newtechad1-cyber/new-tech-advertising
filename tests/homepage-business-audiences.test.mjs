@@ -105,7 +105,7 @@ test('page descriptions agree with central route metadata', async () => {
 
 test('real built homepage retains the current question-first message and public next steps', async () => {
   const html = await read('dist/index.html');
-  for (const phrase of ['What are you trying to figure out in your business?', 'You do not need to know which tool, service, or technology to ask for first', 'Teach before selling. Keep people in control.', 'href="/knowledge"', 'href="/ai-seo"', 'href="/operating-system"', 'href="/growth-guide"', 'href="/growth-conversation"', 'href="/case-studies"', 'what is finished, what is still being built']) {
+  for (const phrase of ['What are you trying to figure out in your business?', 'You do not need to know which tool, service, or technology to ask for first', 'Teach before selling. Keep people in control.', 'href="/knowledge"', 'href="/ai-seo"', 'href="/operating-system"', 'href="/growth-guide"', 'href="/contact"', 'href="/case-studies"', 'what is finished, what is still being built']) {
     assert.ok(html.includes(phrase), `Built homepage missing: ${phrase}`);
   }
 });

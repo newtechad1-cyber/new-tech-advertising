@@ -11,6 +11,7 @@ import { Mail, Phone, CheckCircle2, Loader2, MapPin } from 'lucide-react';
 import MarketingNav from '../components/nav/MarketingNav';
 import SiteFooter from '../components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
+import FirstConversation from '@/components/marketing/FirstConversation';
 
 function createIntakeRequestId() {
   const secureCrypto = globalThis.crypto;
@@ -216,6 +217,8 @@ export default function Contact() {
               </div>
             </Card>
           </div>
+
+          <div className="mb-12 overflow-hidden rounded-2xl"><FirstConversation showContactLink={false} /></div>
 
           <Card className="p-6 bg-white border-2 border-slate-200 mb-12">
             <div className="flex items-start gap-4">

@@ -13,8 +13,10 @@ import {
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
+import FirstConversation from '@/components/marketing/FirstConversation';
+import { BOOKING_EXTERNAL_URL } from '@/components/config/bookingConfig';
 
-const BOOKING_URL = 'https://calendar.app.google/p6ieYanvwhixXxZ67';
+const BOOKING_URL = BOOKING_EXTERNAL_URL;
 const PHONE = '6414208816';
 const PHONE_DISPLAY = '641-420-8816';
 
@@ -219,6 +221,7 @@ export default function WorkWithNTA() {
             </div>
           </div>
         </section>
+        <FirstConversation />
 
         <section id="working-brain" aria-labelledby="working-brain-heading" className="scroll-mt-24 border-b border-slate-800/70 bg-blue-950/20 px-6 py-16 md:py-20">
           <div className="mx-auto max-w-6xl">
