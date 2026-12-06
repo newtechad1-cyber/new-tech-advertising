@@ -249,10 +249,11 @@ export default function YourDigitalGrowthGuide() {
   const scrollContainerRef = useRef(null);
   const [autoScroll, setAutoScroll] = useState(true);
   const location = useLocation();
-  // Dedicated question/contact pages have in-flow launchers; keep their forms clear.
+  // Form pages retain navigation or in-page Guide controls; keep entry fields clear.
   const isContactPage = /^\/contact\/?$/i.test(location.pathname);
   const isGuideEntryPage = /^\/growth-guide\/?$/i.test(location.pathname);
-  const hasInFlowLauncher = isContactPage || isGuideEntryPage;
+  const isAuditPage = /^\/free-audit\/?$/i.test(location.pathname);
+  const hasInFlowLauncher = isContactPage || isGuideEntryPage || isAuditPage;
   const navigate = useNavigate();
   const dragControls = useDragControls();
 
@@ -391,7 +392,8 @@ export default function YourDigitalGrowthGuide() {
     const target = previous?.isConnected && previous !== document.body
       ? previous
       : isContactPage ? document.getElementById('contact-growth-guide-launcher')
-        : isGuideEntryPage ? document.getElementById('growth-guide-question-launcher') : guideLauncherRef.current;
+        : isGuideEntryPage ? document.getElementById('growth-guide-question-launcher')
+          : isAuditPage ? document.getElementById('audit-form') : guideLauncherRef.current;
     target?.focus({ preventScroll: true });
   };
 
