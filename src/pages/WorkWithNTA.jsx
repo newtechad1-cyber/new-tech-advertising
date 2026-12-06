@@ -154,7 +154,6 @@ export default function WorkWithNTA() {
       <MarketingNav />
 
       <main>
-        <FirstConversation />
         <section className="relative overflow-hidden border-b border-slate-800/70 bg-gradient-to-br from-slate-950 via-blue-950/60 to-slate-950 px-6 pb-24 pt-24 md:pb-32 md:pt-32">
           <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-blue-600/15 blur-3xl" />
           <div className="pointer-events-none absolute -right-24 bottom-0 h-[30rem] w-[30rem] rounded-full bg-cyan-500/10 blur-3xl" />
@@ -222,6 +221,7 @@ export default function WorkWithNTA() {
             </div>
           </div>
         </section>
+        <FirstConversation />
 
         <section id="working-brain" aria-labelledby="working-brain-heading" className="scroll-mt-24 border-b border-slate-800/70 bg-blue-950/20 px-6 py-16 md:py-20">
           <div className="mx-auto max-w-6xl">
