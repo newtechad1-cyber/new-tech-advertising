@@ -27,7 +27,7 @@ export default function GrowthGuide() {
             <label htmlFor="guide-starting-question" className="block text-lg font-semibold">Your business question</label>
             <textarea id="guide-starting-question" name="question" required maxLength={500} rows={4} value={question} onChange={event => setQuestion(event.target.value)} aria-describedby="guide-question-help" placeholder="For example: People visit my website, but very few contact me." className="w-full rounded-xl border border-slate-600 bg-slate-900 p-4 text-base text-white placeholder:text-slate-400 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400" />
             <p id="guide-question-help" className="text-sm leading-6 text-slate-300">Your question opens as an editable draft. Choose Send in the Guide when you are ready to discuss it.</p>
-            <button type="submit" aria-haspopup="dialog" className="min-h-11 rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-500">Open my question in the Guide</button>
+            <button id="growth-guide-question-launcher" type="submit" aria-haspopup="dialog" className="min-h-11 rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-500">Open my question in the Guide</button>
           </form>
           <div className="mt-8 flex flex-col gap-4 border-t border-slate-700 pt-6 sm:flex-row">
             <Link to="/knowledge/questions" className="font-semibold text-cyan-300 hover:underline">Prefer to read? Find an answer</Link>
