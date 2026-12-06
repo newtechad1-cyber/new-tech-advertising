@@ -4,6 +4,7 @@ import MarketingNav from '../components/nav/MarketingNav';
 import SiteFooter from '../components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
 import QuestionDiscovery from '@/components/knowledge/QuestionDiscovery';
+import FirstConversation from '@/components/marketing/FirstConversation';
 import HeroSection from '../components/home-conversion/HeroSection';
 import RickMissionStatement from '../components/home-conversion/RickMissionStatement';
 import FAQSection, { HOMEPAGE_FAQS } from '../components/home-conversion/FAQSection';
@@ -31,6 +32,7 @@ export default function Home() {
 
       <main>
         <HeroSection />
+        <FirstConversation />
 
         <section className="border-y border-slate-800 bg-slate-900/45 px-6 py-16">
           <div className="mx-auto max-w-6xl">
@@ -74,7 +76,7 @@ export default function Home() {
             <p className="mt-4 text-lg leading-8 text-slate-300">You can explore the site, ask Your Digital Growth Guide™ to help you think something through, or start a conversation with Rick when that feels useful.</p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <Link to="/growth-guide" className="rounded-xl bg-blue-600 px-6 py-3.5 font-bold text-white hover:bg-blue-500">Your Digital Growth Guide™</Link>
-              <Link to="/growth-conversation" className="rounded-xl border border-slate-600 px-6 py-3.5 font-bold text-white hover:border-slate-400">Talk with Rick</Link>
+              <Link to="/contact" className="rounded-xl border border-slate-600 px-6 py-3.5 font-bold text-white hover:border-slate-400">Talk with Rick</Link>
             </div>
           </div>
         </section>
