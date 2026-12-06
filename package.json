@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "audit:security": "node scripts/security-audit.mjs",
     "test:growth-guide": "node --test src/lib/growth-guide/*.test.js",
+    "test:guide-knowledge": "node --experimental-loader=./scripts/resolve-extensionless-modules.mjs --test tests/guide-knowledge-mcp.test.mjs tests/guide-knowledge-catalog.test.mjs",
     "test:route-governance": "node --experimental-loader=./scripts/resolve-extensionless-modules.mjs --test tests/route-governance.test.mjs",
     "test:public-seo": "npm run build && node --experimental-loader=./scripts/resolve-extensionless-modules.mjs --test tests/public-boundary.test.mjs tests/production-seo-output.test.mjs tests/search-delivery.test.mjs tests/business-answer-search.test.mjs tests/video-publication.test.mjs",
     "lint:fix": "eslint . --fix",
