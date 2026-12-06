@@ -136,11 +136,15 @@ test('missing-page renderer status stays isolated from every valid public page',
     const html = route === '/' ? fs.readFileSync('dist/index.html', 'utf8') : output(route);
     assert.doesNotMatch(html, /name="prerender-status-code"/, route);
   }
-  for (const route of SEARCH_RECOVERY_CHANGED_PAGES) {
+  const currentContentDates = new Map([
+    ...SEARCH_RECOVERY_CHANGED_PAGES.map(route => [route, SEARCH_RECOVERY_CONTENT_DATE]),
+    ...['/', '/about', '/contact', '/growth-guide', '/work-with-nta'].map(route => [route, '2026-12-06']),
+  ]);
+  for (const [route, contentDate] of currentContentDates) {
     const canonical = 'https://newtechadvertising.com' + (route === '/' ? '' : route);
     const block = [...sitemap.matchAll(/<url>[\s\S]*?<\/url>/g)].find(match => match[0].includes('<loc>' + canonical + '</loc>') || (route === '/' && match[0].includes('<loc>' + canonical + '/</loc>')))?.[0];
     assert.ok(block, route);
-    assert.ok(block.includes('<lastmod>' + SEARCH_RECOVERY_CONTENT_DATE + '</lastmod>'), route);
+    assert.ok(block.includes('<lastmod>' + contentDate + '</lastmod>'), route);
   }
 });
 
