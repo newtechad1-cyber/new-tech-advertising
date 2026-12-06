@@ -4,6 +4,7 @@ import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { collectionsOrder } from '../src/data/masterCurriculum.js';
+import { APPLIANCE_OUTLET_CASE } from '../src/data/applianceOutletCase.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
@@ -716,4 +717,41 @@ test('founder portrait and publisher logo use the existing identity assets rathe
   assert.equal(article.publisher.logo.url, brandAssets.NTA_LOGO_URL);
   assert.equal(article.image, brandAssets.NTA_SOCIAL_IMAGE_URL);
   assert.equal(doc.head.querySelector('meta[property="og:image"]').getAttribute('content'), brandAssets.NTA_SOCIAL_IMAGE_URL);
+});
+
+test('homepage and client case initial HTML carry the same dated public work and result limits', () => {
+  for (const route of ['/', APPLIANCE_OUTLET_CASE.path]) {
+    const html = readOutputForRoute(route);
+    assert.match(html, /data-static-client-work="true"/);
+    for (const statement of [
+      APPLIANCE_OUTLET_CASE.need, APPLIANCE_OUTLET_CASE.work,
+      APPLIANCE_OUTLET_CASE.observed, APPLIANCE_OUTLET_CASE.resultLimit,
+      APPLIANCE_OUTLET_CASE.videoContext,
+    ]) assert.ok(html.includes(statement), route + ': ' + statement);
+    for (const url of [APPLIANCE_OUTLET_CASE.websiteUrl, APPLIANCE_OUTLET_CASE.videoUrl]) {
+      assert.ok(html.includes('href="' + url + '"'), route + ': ' + url);
+    }
+    assert.doesNotMatch(html, /app\.applianceoutletsupercenter\.com|illegal-campaign-vault-sync|my-office\?view=campaigns/);
+  }
+  const html = readOutputForRoute(APPLIANCE_OUTLET_CASE.path);
+  const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .flatMap(match => { const item = JSON.parse(match[1]); return item['@graph'] || [item]; });
+  const article = schemas.find(item => item.headline === APPLIANCE_OUTLET_CASE.headline);
+  assert.ok(article);
+  assert.equal(article.datePublished, '2026-10-20');
+  assert.equal(article.dateModified, '2026-12-06');
+  assert.ok(html.includes('rel="canonical" href="https://newtechadvertising.com' + APPLIANCE_OUTLET_CASE.path + '"'));
+});
+
+test('audit search copy and saved editorial dates match the email-first request and updated case', () => {
+  const html = readOutputForRoute('/free-audit');
+  assert.match(html, /Email is required for a reply; phone is optional/);
+  assert.match(html, /starts with the business website you provide/);
+  const sitemap = fs.readFileSync(path.join(root, 'public/sitemap.xml'), 'utf8');
+  const blocks = sitemap.match(/<url>[\s\S]*?<\/url>/g) || [];
+  for (const route of ['/free-audit', '/case-studies', APPLIANCE_OUTLET_CASE.path]) {
+    const block = blocks.find(item => item.includes('<loc>https://newtechadvertising.com' + route + '</loc>'));
+    assert.ok(block, route);
+    assert.ok(block.includes('<lastmod>2026-12-06</lastmod>'), route);
+  }
 });

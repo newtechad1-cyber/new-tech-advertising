@@ -1,5 +1,6 @@
 import { getKnowledgeQuestionBySlug } from "../data/knowledgeQuestions.js";
 import { getVideoWatchByPath } from "../data/videoSeo.js";
+import { APPLIANCE_OUTLET_CASE } from "../data/applianceOutletCase.js";
 import { getCollectionBySlug, getLessonBySlug } from "../data/masterCurriculum.js";
 import { SEED_GROWTH_SHOW_EPISODES } from "../data/growthShowEpisodes.js";
 
@@ -328,8 +329,8 @@ const STATIC_SEO = {
     description: "Explore examples of websites, marketing, visibility, and connected growth work for local and small businesses.",
   },
   "/case-studies/appliance-outlet": {
-    title: "Appliance Outlet Super Center | Case Study in Progress | NTA",
-    description: "The real story of how NTA listened, demonstrated, revised proposals and began a video-first marketing relationship with Appliance Outlet Super Center.",
+    title: "Appliance Outlet Supercenter | Published Client Work | NTA",
+    description: APPLIANCE_OUTLET_CASE.description,
   },
   "/case-studies/how-nta-became-a-digital-growth-office": {
     title: "How NTA Became a Digital Growth Office | Case Study",
