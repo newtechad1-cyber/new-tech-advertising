@@ -9,6 +9,7 @@ import HeroSection from '../components/home-conversion/HeroSection';
 import RickMissionStatement from '../components/home-conversion/RickMissionStatement';
 import FAQSection, { HOMEPAGE_FAQS } from '../components/home-conversion/FAQSection';
 import { trackJourneyEvent } from '@/lib/journeyAnalytics';
+import { APPLIANCE_OUTLET_CASE } from '@/data/applianceOutletCase';
 
 export default function Home() {
   useEffect(() => {
@@ -49,16 +50,28 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="px-6 py-16">
-          <div className="mx-auto max-w-6xl rounded-3xl border border-slate-800 bg-slate-900/60 p-8 md:flex md:items-center md:justify-between md:gap-10 md:p-10">
-            <div className="max-w-3xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">See the work, not just the claims</p>
-              <h2 className="mt-3 text-3xl font-black text-white">Real businesses. Real questions. Work you can examine.</h2>
-              <p className="mt-4 text-lg leading-8 text-slate-300">NTA case studies show how discovery, websites, content, connected systems, and ongoing client work develop in practice—including what is finished, what is still being built, and what has actually been learned.</p>
-            </div>
-            <div className="mt-6 flex shrink-0 flex-col gap-3 md:mt-0">
-              <Link to="/case-studies" className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-6 py-3.5 font-bold text-white hover:bg-blue-500">Explore case studies</Link>
-              <Link to="/work-with-nta" className="inline-flex items-center justify-center rounded-xl border border-slate-600 px-6 py-3.5 font-bold text-white hover:border-slate-400">See how NTA works</Link>
+        <section className="px-6 py-16" aria-labelledby="client-work-heading">
+          <div className="mx-auto max-w-6xl rounded-3xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8 md:p-10">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">Published work you can examine</p>
+            <h2 id="client-work-heading" className="mt-3 text-3xl font-black text-white">Real businesses. Real questions. Work you can examine.</h2>
+            <article className="mt-7 rounded-2xl border border-cyan-500/30 bg-slate-950/70 p-6 sm:p-8" aria-labelledby="appliance-work-heading">
+              <p className="text-sm font-semibold text-cyan-300">{APPLIANCE_OUTLET_CASE.clientName} · {APPLIANCE_OUTLET_CASE.location}</p>
+              <h3 id="appliance-work-heading" className="mt-3 text-2xl font-bold text-white">Keep the website in step with the campaign.</h3>
+              <dl className="mt-6 grid gap-5 md:grid-cols-3">
+                <div><dt className="font-bold text-white">The need</dt><dd className="mt-2 leading-7 text-slate-300">{APPLIANCE_OUTLET_CASE.need}</dd></div>
+                <div><dt className="font-bold text-white">The work</dt><dd className="mt-2 leading-7 text-slate-300">{APPLIANCE_OUTLET_CASE.work}</dd></div>
+                <div><dt className="font-bold text-white">What you can see</dt><dd className="mt-2 leading-7 text-slate-300">{APPLIANCE_OUTLET_CASE.observed}</dd></div>
+              </dl>
+              <p className="mt-5 text-sm leading-6 text-slate-400">Website update published {APPLIANCE_OUTLET_CASE.workDateLabel}. {APPLIANCE_OUTLET_CASE.resultLimit}</p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <Link to={APPLIANCE_OUTLET_CASE.path} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-500">See the client example</Link>
+                <a href={APPLIANCE_OUTLET_CASE.videoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-600 px-6 py-3 text-center font-bold text-white hover:border-slate-400">{APPLIANCE_OUTLET_CASE.videoLabel} ↗</a>
+              </div>
+              <p className="mt-3 text-xs leading-5 text-slate-400">{APPLIANCE_OUTLET_CASE.videoContext}</p>
+            </article>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <Link to="/case-studies" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-600 px-6 py-3 font-bold text-white hover:border-slate-400">Explore case studies</Link>
+              <Link to="/work-with-nta" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-600 px-6 py-3 font-bold text-white hover:border-slate-400">See how NTA works</Link>
             </div>
           </div>
         </section>
