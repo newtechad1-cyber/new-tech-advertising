@@ -24,7 +24,7 @@ export default function CaseStudyApplianceOutlet() {
       <Link to="/case-studies" className="text-cyan-300 hover:text-white">← All NTA Case Studies</Link>
       <p className="mt-9 text-sm font-bold uppercase tracking-widest text-cyan-300">Active client · Published work and an ongoing relationship · Updated December 6, 2026</p>
       <h1 className="mt-4 text-4xl font-extrabold leading-tight text-white md:text-5xl">{APPLIANCE_OUTLET_CASE.headline}</h1>
-      <p className="mt-6 text-xl leading-9">I first talked with Scott. He understood the bigger possibilities I was describing, and I got excited. I built too much, too soon. The first proposal was more than the business was ready to spend before I had proven myself. Going back to the video-first marketing they really needed opened the door to a working relationship—and now we're building from there.</p>
+      <p className="mt-6 text-xl leading-9">The first practical step was video-first marketing. By December, that work included a published client video and a website updated to match the campaign. Examine the delivered work below, then explore the earlier story of how the relationship began.</p>
       <div className="mt-10 space-y-10 leading-8">
         <section className="rounded-2xl border border-cyan-500/30 bg-slate-900 p-6 sm:p-7" aria-labelledby="published-client-work">
           <p className="text-sm font-bold uppercase tracking-widest text-cyan-300">Published work · {APPLIANCE_OUTLET_CASE.workDateLabel}</p>
@@ -41,6 +41,10 @@ export default function CaseStudyApplianceOutlet() {
           <p className="mt-3 text-sm leading-6 text-slate-400">{APPLIANCE_OUTLET_CASE.videoContext}</p>
           <p className="mt-6">{APPLIANCE_OUTLET_CASE.lesson}</p>
         </section>
+        <details className="rounded-2xl border border-slate-700 bg-slate-900/40 p-6 sm:p-7">
+          <summary className="min-h-11 cursor-pointer text-xl font-bold text-white">Read the earlier story: how the first step changed</summary>
+          <div className="mt-6 space-y-10">
+<p className="mt-6 text-xl leading-9">I first talked with Scott. He understood the bigger possibilities I was describing, and I got excited. I built too much, too soon. The first proposal was more than the business was ready to spend before I had proven myself. Going back to the video-first marketing they really needed opened the door to a working relationship—and now we're building from there.</p>
         <section className="rounded-2xl border border-cyan-500/30 bg-slate-900 p-7">
           <p className="text-sm font-bold uppercase tracking-widest text-cyan-300">The journey before the sale</p>
           <h2 className="mt-2 text-3xl font-bold text-white">Show me before you sell me</h2>
@@ -78,6 +82,8 @@ export default function CaseStudyApplianceOutlet() {
         <section><h2 className="text-2xl font-bold text-white">Different people need different dashboards</h2><p className="mt-3">Early workspace planning separated the needs of Scott, Don and John so each could understand the information relevant to their role. That planning is part of the October development story; this update verifies the public campaign and website work.</p></section>
         <section><h2 className="text-2xl font-bold text-white">Speak or Type: work naturally</h2><p className="mt-3">We explored ways for people to communicate requests by speaking or typing instead of mastering complicated software. Those early demonstrations do not establish unattended execution. The practical aim remains to fit the work around the people using it.</p></section>
         <section><h2 className="text-2xl font-bold text-white">One connected marketing relationship</h2><p className="mt-3">The December example connects a published campaign video and the customer website around one current message. Client review and approval remain part of the working relationship. Broader inventory and financial-system possibilities are separate from the marketing work documented here.</p></section>
+          </div>
+        </details>
         <section className="rounded-2xl border border-cyan-500/30 bg-slate-900 p-7"><h2 className="text-2xl font-bold text-white">Where things stand</h2><p className="mt-3">As of December 6, 2026, the video-first relationship has progressed to published client work. The December 4 website update and December campaign video can be examined through the public links above. This case documents that delivery; it does not establish an increase in leads, sales or return on investment. Further updates will distinguish work completed, client-reported feedback and measured business results.</p><p className="mt-4 font-semibold text-cyan-300">Every step is a collaboration.</p></section>
       </div>
       <div className="mt-12 border-t border-slate-800 pt-7"><Link className="text-cyan-300 hover:text-white" to="/knowledge/truth-about-business-growth/show-me-before-you-sell-me">Read the earlier lesson: Show Me Before You Sell Me →</Link></div>
