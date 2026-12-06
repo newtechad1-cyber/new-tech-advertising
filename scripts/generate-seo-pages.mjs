@@ -1616,6 +1616,8 @@ function contactStaticBody(pathname) {
       <p class="speakable">Tell Rick what you are trying to improve. Choose the easiest way to continue the conversation.</p>
       <h2>Call or text Rick</h2>
       <p><a href="tel:6414208816">641-420-8816</a> · <a href="sms:16414208816">Open a text to this number</a></p>
+      <h2>A free, 30-minute conversation with Rick.</h2>
+      <p>Start with one business problem and identify a useful next step. We agree on scope, responsibilities and price before paid work begins.</p>
       <h2>Location &amp; Service Areas</h2>
       <p>Based in Mason City, Iowa. Working with businesses across the country, with roots in North Iowa and Southern Minnesota.</p>
       <h2>Ask Rick to follow up</h2>
@@ -2012,6 +2014,7 @@ function syncSearchRecoveryDates() {
   const changed = new Map([
     ...SEARCH_RECOVERY_CHANGED_PAGES.map(pathname => [pathname, SEARCH_RECOVERY_CONTENT_DATE]),
     ...ANSWER_FINDER_CHANGED_PAGES.map(pathname => [pathname, ANSWER_FINDER_CONTENT_DATE]),
+    ...['/', '/about', '/contact', '/growth-guide', '/work-with-nta'].map(pathname => [pathname, '2026-12-06']),
   ]);
   const seen = new Set();
   const xml = fs.readFileSync(sourceSitemap, 'utf8').replace(/<url>[\s\S]*?<\/url>/g, block => {
