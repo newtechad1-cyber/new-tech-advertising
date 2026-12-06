@@ -23,6 +23,7 @@ import { STREAMING_CAMPAIGN_GUIDE } from "../src/data/streamingCampaignGuide.js"
 import { ANSWER_TOPICS, ANSWER_FINDER_CONTENT_DATE, ANSWER_FINDER_ENTRY_PAGES, ANSWER_FINDER_CHANGED_PAGES } from "../src/lib/businessAnswerSearch.js";
 import { resolveYouTubeThumbnail } from "../src/lib/videoThumbnail.js";
 import { getPublicJournalArchive } from "../src/lib/journalIssueIdentity.js";
+import { APPLIANCE_OUTLET_CASE } from "../src/data/applianceOutletCase.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
@@ -797,7 +798,7 @@ function homeStaticBody(pathname) {
       <h2>Why NTA works this way</h2>
       <p>Start with the business. Teach before selling. Keep people in control. AI, websites, search, content, automation, and marketing are useful only when they help solve the right problem.</p>
       <h2>See the work, not just the claims</h2>
-      <p>NTA case studies show how discovery, websites, content, connected systems, and ongoing client work develop in practice, including what is finished, what is still being built, and what has actually been learned.</p>
+      ${publishedClientWorkHtml(true)}
       <p><a href="/case-studies">Explore case studies</a> · <a href="/work-with-nta">See how NTA works</a></p>
       <h2>My mission</h2>
       <blockquote><p>My mission is to help everyday people and small-business owners understand AI—to clear up the confusion, make it less intimidating, and help them see where it can be useful in their own lives. I want people to have a place to ask their questions and get explanations they can understand, without pressure, judgment, or hype.</p><footer>— Rick Hesse</footer></blockquote>
@@ -1191,13 +1192,28 @@ function bookSchemaMarkup(pathname) {
     JSON.stringify(item).replace(/</g, '\\u003c') + '</script>').join('\n');
 }
 
+function publishedClientWorkHtml(includeCaseLink = false) {
+  const example = APPLIANCE_OUTLET_CASE;
+  return '<section data-static-client-work="true">' +
+    '<h2>' + escapeHtml(example.clientName) + ': published work</h2>' +
+    '<p>Website update published ' + escapeHtml(example.workDateLabel) + '.</p>' +
+    '<h3>The need</h3><p>' + escapeHtml(example.need) + '</p>' +
+    '<h3>The work</h3><p>' + escapeHtml(example.work) + '</p>' +
+    '<h3>What you can see</h3><p>' + escapeHtml(example.observed) + '</p>' +
+    '<p>' + escapeHtml(example.resultLimit) + '</p>' +
+    (includeCaseLink ? '<p><a href="' + escapeHtml(example.path) + '">See the client example</a></p>' : '') +
+    '<p><a href="' + escapeHtml(example.videoUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(example.videoLabel) + '</a> · ' +
+    '<a href="' + escapeHtml(example.websiteUrl) + '" target="_blank" rel="noopener noreferrer">Visit the client’s public website</a></p>' +
+    '<p>' + escapeHtml(example.videoContext) + '</p></section>';
+}
+
 function caseStudySchemaMarkup(pathname, metadata) {
   const cases = {
     '/case-studies/appliance-outlet': {
-      headline: 'Appliance Outlet Super Center — Building a Digital Growth Office Around the Business',
-      description: 'The real story of how NTA listened, demonstrated, revised proposals and began a video-first marketing relationship with Appliance Outlet Super Center.',
-      datePublished: '2026-10-20',
-      dateModified: '2026-10-20',
+      headline: APPLIANCE_OUTLET_CASE.headline,
+      description: APPLIANCE_OUTLET_CASE.description,
+      datePublished: APPLIANCE_OUTLET_CASE.publishedDate,
+      dateModified: APPLIANCE_OUTLET_CASE.modifiedDate,
       learning: false,
     },
     '/case-studies/how-nta-became-a-digital-growth-office': {
@@ -1370,7 +1386,7 @@ const AUTHORITY_PAGE_CONTENT = {
   '/free-audit': {
     kicker: 'Free Business Gap Audit',
     heading: 'What deserves attention first in your business?',
-    answer: 'The free Business Gap Audit reviews what you want to change, what is happening now, where time or opportunities are getting stuck, what tools and processes you already use, and what appears to deserve attention first. A deeper paid diagnostic is separate and only recommended when more evidence would help.',
+    answer: 'The free Business Gap Audit starts with the business website you provide and looks for visible gaps, priorities and a useful next step. Email is required for a reply; phone is optional. A deeper paid diagnostic is separate, with scope and price agreed before paid work begins.',
   },
   '/why-nta': {
     kicker: 'Why NTA',
@@ -1389,8 +1405,8 @@ const AUTHORITY_PAGE_CONTENT = {
   },
   '/case-studies/appliance-outlet': {
     kicker: 'Active client · Case study in progress',
-    heading: 'Appliance Outlet Super Center — Building a Digital Growth Office Around the Business',
-    answer: 'The Appliance Outlet relationship began by listening, demonstrating possibilities, revising an overbuilt first proposal, and returning to a video-first marketing need the client was ready to approve. The broader workspace and connected system remain an active implementation.',
+    heading: APPLIANCE_OUTLET_CASE.headline,
+    answer: APPLIANCE_OUTLET_CASE.description,
   },
   '/case-studies/how-nta-became-a-digital-growth-office': {
     kicker: 'NTA’s own case study',
@@ -1441,6 +1457,7 @@ function authorityPageStaticBody(pathname) {
     '<p class="seo-kicker">' + escapeHtml(item.kicker) + '</p>' +
     '<h1>' + escapeHtml(item.heading) + '</h1>' +
     '<p class="speakable">' + escapeHtml(item.answer) + '</p>' +
+    (pathname === APPLIANCE_OUTLET_CASE.path ? publishedClientWorkHtml() : '') +
     '<h2>Continue with NTA</h2><nav aria-label="Related NTA resources"><a href="/knowledge">Knowledge Library</a><a href="/growth-system">Digital Growth Office</a><a href="/start">Start a Growth Conversation</a></nav>' +
     '</article></main>';
 }
