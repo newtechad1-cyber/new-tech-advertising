@@ -2,34 +2,54 @@ import { Link } from 'react-router-dom';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
+import { APPLIANCE_OUTLET_CASE } from '@/data/applianceOutletCase';
 
 export default function CaseStudyApplianceOutlet() {
   return <div className="min-h-screen bg-slate-950 text-slate-300">
     <SEOHead
-      title="Appliance Outlet Super Center | Case Study in Progress | NTA"
-      description="The real story of how NTA listened, demonstrated, revised proposals and began a video-first marketing relationship with Appliance Outlet Super Center."
+      title="Appliance Outlet Supercenter | Published Client Work | NTA"
+      description={APPLIANCE_OUTLET_CASE.description}
       canonical="https://newtechadvertising.com/case-studies/appliance-outlet"
       articleData={{
-        title: 'Appliance Outlet Super Center — Building a Digital Growth Office Around the Business',
-        description: 'The real story of how NTA listened, demonstrated, revised proposals and began a video-first marketing relationship with Appliance Outlet Super Center.',
+        title: APPLIANCE_OUTLET_CASE.headline,
+        description: APPLIANCE_OUTLET_CASE.description,
         author: 'Rick Hesse',
-        datePublished: '2026-10-20',
-        dateModified: '2026-10-20',
+        datePublished: APPLIANCE_OUTLET_CASE.publishedDate,
+        dateModified: APPLIANCE_OUTLET_CASE.modifiedDate,
         slug: '/case-studies/appliance-outlet'
       }}
     />
     <MarketingNav />
     <main className="mx-auto max-w-4xl px-6 pb-20 pt-28">
       <Link to="/case-studies" className="text-cyan-300 hover:text-white">← All NTA Case Studies</Link>
-      <p className="mt-9 text-sm font-bold uppercase tracking-widest text-cyan-300">Active client · Case study in progress · Updated October 20, 2026</p>
-      <h1 className="mt-4 text-4xl font-extrabold leading-tight text-white md:text-5xl">Appliance Outlet Super Center — Building a Digital Growth Office Around the Business</h1>
-      <p className="mt-6 text-xl leading-9">I first talked with Scott. He understood the bigger possibilities I was describing, and I got excited. I built too much, too soon. The first proposal was more than the business was ready to spend before I had proven myself. Going back to the video-first marketing they really needed opened the door to a working relationship—and now we're building from there.</p>
+      <p className="mt-9 text-sm font-bold uppercase tracking-widest text-cyan-300">Active client · Published work and an ongoing relationship · Updated December 6, 2026</p>
+      <h1 className="mt-4 text-4xl font-extrabold leading-tight text-white md:text-5xl">{APPLIANCE_OUTLET_CASE.headline}</h1>
+      <p className="mt-6 text-xl leading-9">The first practical step was video-first marketing. By December, that work included a published client video and a website updated to match the campaign. Examine the delivered work below, then explore the earlier story of how the relationship began.</p>
       <div className="mt-10 space-y-10 leading-8">
+        <section className="rounded-2xl border border-cyan-500/30 bg-slate-900 p-6 sm:p-7" aria-labelledby="published-client-work">
+          <p className="text-sm font-bold uppercase tracking-widest text-cyan-300">Published work · {APPLIANCE_OUTLET_CASE.workDateLabel}</p>
+          <h2 id="published-client-work" className="mt-3 text-3xl font-bold text-white">A current campaign customers can find on the website</h2>
+          <dl className="mt-6 space-y-4">
+            <div><dt className="font-bold text-white">The need</dt><dd>{APPLIANCE_OUTLET_CASE.need}</dd></div>
+            <div><dt className="font-bold text-white">What we delivered</dt><dd>{APPLIANCE_OUTLET_CASE.work}</dd></div>
+            <div><dt className="font-bold text-white">What is verified</dt><dd>{APPLIANCE_OUTLET_CASE.observed} {APPLIANCE_OUTLET_CASE.resultLimit}</dd></div>
+          </dl>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <a href={APPLIANCE_OUTLET_CASE.videoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-center font-bold text-white hover:bg-blue-500">{APPLIANCE_OUTLET_CASE.videoLabel} ↗</a>
+            <a href={APPLIANCE_OUTLET_CASE.websiteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-600 px-5 py-3 text-center font-bold text-white hover:border-slate-400">Visit the client’s public website ↗</a>
+          </div>
+          <p className="mt-3 text-sm leading-6 text-slate-400">{APPLIANCE_OUTLET_CASE.videoContext}</p>
+          <p className="mt-6">{APPLIANCE_OUTLET_CASE.lesson}</p>
+        </section>
+        <details className="rounded-2xl border border-slate-700 bg-slate-900/40 p-6 sm:p-7">
+          <summary className="min-h-11 cursor-pointer text-xl font-bold text-white">Read the earlier story: how the first step changed</summary>
+          <div className="mt-6 space-y-10">
+<p className="mt-6 text-xl leading-9">I first talked with Scott. He understood the bigger possibilities I was describing, and I got excited. I built too much, too soon. The first proposal was more than the business was ready to spend before I had proven myself. Going back to the video-first marketing they really needed opened the door to a working relationship—and now we're building from there.</p>
         <section className="rounded-2xl border border-cyan-500/30 bg-slate-900 p-7">
           <p className="text-sm font-bold uppercase tracking-widest text-cyan-300">The journey before the sale</p>
           <h2 className="mt-2 text-3xl font-bold text-white">Show me before you sell me</h2>
           <p className="mt-4">My first contact was Scott. We connected over marketing and what technology might make possible for Appliance Outlet. Scott understood what I wanted to build, and that encouraged me to keep going. As Don became involved, we learned more about the practical side of the business. I put together a much bigger proposal than they were ready for. They had a reasonable concern: it cost too much to commit before I had proven what I could do for them. Instead of pushing it, I came back to what they really needed first—video-first marketing. That was the work they agreed to start with.</p>
-          <p className="mt-3">This is an account of the working process, not a transcript of every email or an assertion that every proposal was accepted.</p>
+          <p className="mt-3">The October story below preserves how the relationship began. Demonstrations and larger proposals are identified separately from the published marketing work above.</p>
         </section>
         <section><h2 className="text-2xl font-bold text-white">The path from first contact to an agreement</h2>
           <ol className="mt-5 space-y-6">
@@ -57,12 +77,14 @@ export default function CaseStudyApplianceOutlet() {
         </section>
         <section><h2 className="text-2xl font-bold text-white">The proposal changed because the conversation mattered</h2><p className="mt-3">The first proposal was too ambitious for a new relationship. I had become excited because Scott understood what I was trying to do, but understanding the vision was not the same as being ready to buy it. The original larger system proposal, the revised video-first offer and the later television-first recommendation should not be confused. They represent different stages of listening and problem-solving. The approved starting relationship is the monthly video-first marketing package. Broader business-system work and any separate media buys require their own decisions and authorization.</p><p className="mt-3">That is the lesson behind the case study: show the possibilities, invite questions, revise what does not fit and begin with work the business is ready to use.</p></section>
 
-        <section><h2 className="text-2xl font-bold text-white">Start with the business, not the technology</h2><p className="mt-3">Appliance Outlet serves retail and wholesale customers, with products, inventory details, selling terms and different responsibilities across the team. Early conversations with Scott and Don revealed why marketing cannot be treated as an isolated activity. The goal became to understand the business first, then connect useful tools around its real needs.</p></section>
+        <section><h2 className="text-2xl font-bold text-white">Start with the business, not the technology</h2><p className="mt-3">Appliance Outlet serves customers choosing appliances from a changing local inventory, with product details and different responsibilities across the team. Early conversations with Scott and Don revealed why marketing cannot be treated as an isolated activity. The goal became to understand the business first, then connect useful tools around its real needs.</p></section>
         <section><h2 className="text-2xl font-bold text-white">From proposal to active client</h2><p className="mt-3">On October 17, Appliance Outlet approved a monthly video-first marketing relationship with New Tech Advertising. The initial work focuses on building a recognizable local brand through useful video and coordinated distribution, rather than promising a fixed number of posts. Facebook, Instagram, TikTok and YouTube are part of the planned channel mix, alongside website and business-profile work.</p></section>
-        <section><h2 className="text-2xl font-bold text-white">Different people need different dashboards</h2><p className="mt-3">The client workspace is being organized around three distinct roles. Scott's view focuses on marketing. Don's includes marketing and financial visibility. John's provides a whole-company overview. Each role is being given a simple three-step welcome experience to explain what they can see and how to begin.</p></section>
-        <section><h2 className="text-2xl font-bold text-white">Speak or Type: work naturally</h2><p className="mt-3">The workspace is designed to let people communicate requests by speaking or typing, rather than requiring them to master complicated software. Typed request capture and browser speech-recognition support have been added. Full AI interpretation, automatic execution and final microphone testing are still in progress. The system should adapt to the people using it—not the other way around.</p></section>
-        <section><h2 className="text-2xl font-bold text-white">One connected marketing relationship</h2><p className="mt-3">The work is bringing together video production, social channels, business profiles, advertising coordination, website experience and measurement. Marketing account connections and workspace setup are underway. NTA can prepare and organize work, but client review and approval remain essential before public release. Broader inventory and financial-system integrations are possible future work, not completed capabilities.</p></section>
-        <section className="rounded-2xl border border-cyan-500/30 bg-slate-900 p-7"><h2 className="text-2xl font-bold text-white">Where things stand</h2><p className="mt-3">As of October 20, 2026, this is a sold client and an active implementation. The video-first relationship is approved; the role-based workspace and onboarding are taking shape; conversational request capture is being developed. We have not yet reported measured increases in leads, sales or return on investment. This case study will grow as actual work and results can be verified.</p><p className="mt-4 font-semibold text-cyan-300">Every step is a collaboration.</p></section>
+        <section><h2 className="text-2xl font-bold text-white">Different people need different dashboards</h2><p className="mt-3">Early workspace planning separated the needs of Scott, Don and John so each could understand the information relevant to their role. That planning is part of the October development story; this update verifies the public campaign and website work.</p></section>
+        <section><h2 className="text-2xl font-bold text-white">Speak or Type: work naturally</h2><p className="mt-3">We explored ways for people to communicate requests by speaking or typing instead of mastering complicated software. Those early demonstrations do not establish unattended execution. The practical aim remains to fit the work around the people using it.</p></section>
+        <section><h2 className="text-2xl font-bold text-white">One connected marketing relationship</h2><p className="mt-3">The December example connects a published campaign video and the customer website around one current message. Client review and approval remain part of the working relationship. Broader inventory and financial-system possibilities are separate from the marketing work documented here.</p></section>
+          </div>
+        </details>
+        <section className="rounded-2xl border border-cyan-500/30 bg-slate-900 p-7"><h2 className="text-2xl font-bold text-white">Where things stand</h2><p className="mt-3">As of December 6, 2026, the video-first relationship has progressed to published client work. The December 4 website update and December campaign video can be examined through the public links above. This case documents that delivery; it does not establish an increase in leads, sales or return on investment. Further updates will distinguish work completed, client-reported feedback and measured business results.</p><p className="mt-4 font-semibold text-cyan-300">Every step is a collaboration.</p></section>
       </div>
       <div className="mt-12 border-t border-slate-800 pt-7"><Link className="text-cyan-300 hover:text-white" to="/knowledge/truth-about-business-growth/show-me-before-you-sell-me">Read the earlier lesson: Show Me Before You Sell Me →</Link></div>
     </main><SiteFooter />

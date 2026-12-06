@@ -579,6 +579,29 @@ test('ntaUnifiedIntake: only the exact Core 409 intake conflict maps to the fixe
   }
 });
 
+
+
+for (const phone of ['', '5550100101']) test('ntaUnifiedIntake: an email-only free audit preserves its purpose and optional phone (' + (phone ? 'provided' : 'omitted') + ')', async () => {
+  const expected = { success: true, submission_id: 'synthetic-audit-receipt', audit_delivery_status: 'accepted' };
+  const fixture = setup('ntaUnifiedIntake', { crossAppResult: expected });
+  const response = await fixture.request({
+    ...validPayloads.ntaUnifiedIntake, submission_type: 'free_audit_request',
+    business_name: 'Synthetic Service', website: 'https://service.example.invalid',
+    phone, source_page: '/free-audit', verification_token: 'isolated-audit-proof',
+  });
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), expected);
+  assert.equal(fixture.stats.crossAppCalls.length, 1);
+  const call = fixture.stats.crossAppCalls[0];
+  assert.equal(call.appId, '6a7215451eb90dc843a94546');
+  assert.equal(call.name, 'ntaUnifiedIntake');
+  assert.equal(call.payload.submission_type, 'free_audit_request');
+  assert.equal(call.payload.email, validPayloads.ntaUnifiedIntake.email);
+  assert.equal(call.payload.phone, phone);
+  assert.equal(call.payload.website, 'https://service.example.invalid');
+  assert.equal(fixture.stats.provider, 1, 'Only the stubbed verification provider is called');
+});
+
 test('ntaUnifiedIntake: local form validation and accepted Core responses remain intact', async () => {
   const fixture = setup('ntaUnifiedIntake');
   const invalid = await fixture.request({
