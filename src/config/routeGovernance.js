@@ -329,6 +329,7 @@ export const ROUTE_OVERRIDES = {
   '/north-iowa-southern-minnesota': 'public',
   '/clear-lake-iowa':            'public',
   '/fort-dodge-iowa':            'public',
+  '/rochester-minnesota':        'public',
   '/contractor-marketing-north-iowa': 'public',
   '/small-business-marketing-north-iowa': 'public',
   '/small-businesses-nationwide': 'public',

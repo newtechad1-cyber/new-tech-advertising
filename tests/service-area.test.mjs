@@ -166,6 +166,18 @@ test('llms.txt does not point AI crawlers at pages hidden from search', () => {
   }
 });
 
+test('Rochester is an honest expansion page in the same TV market', () => {
+  const page = LOCAL_SERVICE_PAGES['/rochester-minnesota'];
+  assert.ok(page);
+  const faq = page.faqs.find((item) => /already have Rochester clients/.test(item.question));
+  assert.ok(faq && /^Not yet\./.test(faq.answer), 'the page must say plainly that there is no Rochester client yet');
+  assert.ok(!page.work.some((item) => /Rochester/.test(item.name + item.text)), 'no work item may claim Rochester');
+  assert.match(page.intro[0], /Rochester–Mason City–Austin/);
+  for (const county of ['Olmsted', 'Freeborn', 'Mower', 'Cerro Gordo']) assert.ok(page.areaText.includes(county), county);
+  assert.ok(read('src/components/marketing/SiteFooter.jsx').includes('<Link to="/rochester-minnesota"'));
+  assert.equal(getSeoMetadata('/website-rebuilds/rochester-mn').canonical, 'https://newtechadvertising.com/rochester-minnesota');
+});
+
 test('homepage H1 names the services and area while keeping the question-first opening', () => {
   const hero = read('src/components/home-conversion/HeroSection.jsx');
   const h1 = hero.match(/<h1[^>]*>([^<]+)<\/h1>/)?.[1];
@@ -190,11 +202,11 @@ test('former local landing pages continue to the current service-area pages', ()
     '/small-business-marketing-north-iowa': '/north-iowa-southern-minnesota',
     '/ContractorMarketingNorthIowa': '/hvac-marketing-north-iowa',
     '/website-rebuilds/mason-city-ia': '/mason-city-iowa',
-    '/website-rebuilds/rochester-mn': '/north-iowa-southern-minnesota',
+    '/website-rebuilds/rochester-mn': '/rochester-minnesota',
     '/website-rebuilds/austin-mn': '/north-iowa-southern-minnesota',
     '/website-rebuilds/albert-lea-mn': '/north-iowa-southern-minnesota',
     '/social-media/mason-city-ia': '/mason-city-iowa',
-    '/social-media/rochester-mn': '/north-iowa-southern-minnesota',
+    '/social-media/rochester-mn': '/rochester-minnesota',
   };
   for (const [from, to] of Object.entries(moved)) {
     assert.ok(app.includes(`'${from}': '${to}'`), from + ' must redirect to ' + to);

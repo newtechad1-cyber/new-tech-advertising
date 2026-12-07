@@ -163,11 +163,11 @@ const LEGACY_PUBLIC_REDIRECTS = {
   '/contractor-marketing-north-iowa': '/hvac-marketing-north-iowa',
   '/small-business-marketing-north-iowa': '/north-iowa-southern-minnesota',
   '/website-rebuilds/mason-city-ia': '/mason-city-iowa',
-  '/website-rebuilds/rochester-mn': '/north-iowa-southern-minnesota',
+  '/website-rebuilds/rochester-mn': '/rochester-minnesota',
   '/website-rebuilds/austin-mn': '/north-iowa-southern-minnesota',
   '/website-rebuilds/albert-lea-mn': '/north-iowa-southern-minnesota',
   '/social-media/mason-city-ia': '/mason-city-iowa',
-  '/social-media/rochester-mn': '/north-iowa-southern-minnesota',
+  '/social-media/rochester-mn': '/rochester-minnesota',
   '/social-media/austin-mn': '/north-iowa-southern-minnesota',
   '/social-media/albert-lea-mn': '/north-iowa-southern-minnesota',
   // Consolidate the former public duplicate under the canonical service URL.
