@@ -60,6 +60,19 @@ const LOCAL_WORK = [
   },
 ];
 
+// Clients named on a town page are real NTA clients Rick has confirmed may be
+// named. A work item without href has no page of its own and renders as text.
+const PAPA_EVERETTS = {
+  name: "Papa Everett's Pizza",
+  text: "A Clear Lake restaurant NTA worked with for ten years, until it was sold in May 2026.",
+};
+
+const CLUB_FITNESS = {
+  name: 'Club Fitness, Fort Dodge',
+  href: '/our-work',
+  text: 'A website rebuild for an 18+ fitness and recovery center, built around clear service pages, 24/7 access and an easy way to join.',
+};
+
 export const LOCAL_SERVICE_PAGES = {
   '/mason-city-iowa': {
     title: 'Websites, Marketing & Practical AI in Mason City, IA | NTA',
@@ -77,6 +90,7 @@ export const LOCAL_SERVICE_PAGES = {
     areaHeading: 'Towns NTA serves locally',
     areaText: `Locally, NTA works with businesses in ${formatAreaList(NTA_LOCAL_SERVICE_AREA)}.`,
     areaLink: { href: '/north-iowa-southern-minnesota', label: 'See the full North Iowa and Southern Minnesota service area' },
+    townLinks: [{ href: '/clear-lake-iowa', label: 'Clear Lake, Iowa' }],
     faqs: [
       {
         question: 'Does New Tech Advertising have an office I can visit?',
@@ -88,7 +102,7 @@ export const LOCAL_SERVICE_PAGES = {
       },
       {
         question: 'Do you only work with Mason City businesses?',
-        answer: 'No. Mason City and the Clear Lake area are home, and NTA also serves North Iowa and Southern Minnesota, including Albert Lea, Austin, and Rochester.',
+        answer: 'No. Mason City and the Clear Lake area are home, and NTA also serves North Iowa, Fort Dodge and Webster City, and Southern Minnesota, including Albert Lea, Austin, and Rochester.',
       },
     ],
   },
@@ -99,19 +113,85 @@ export const LOCAL_SERVICE_PAGES = {
     heading: 'Websites, marketing and practical AI for small businesses across North Iowa and Southern Minnesota',
     intro: [
       'New Tech Advertising is based in Mason City, Iowa and works with small businesses throughout North Iowa and Southern Minnesota.',
-      'Whether you are in Clear Lake, Charles City, Albert Lea, Austin, or Rochester, the work starts the same way: a conversation about how your business works and what your customers need before anything is recommended.',
+      'Whether you are in Clear Lake, Charles City, Fort Dodge, Albert Lea, Austin, or Rochester, the work starts the same way: a conversation about how your business works and what your customers need before anything is recommended.',
     ],
     servicesHeading: 'What NTA helps regional businesses with',
     services: SERVICES,
     workHeading: 'Examples from the region',
-    work: LOCAL_WORK,
+    work: [...LOCAL_WORK, PAPA_EVERETTS, CLUB_FITNESS],
     areaHeading: 'Where NTA works',
     areaText: `Locally, NTA works with businesses in ${formatAreaList(NTA_LOCAL_SERVICE_AREA)}. Regionally, NTA serves the rest of North Iowa and Southern Minnesota, including ${formatAreaList(NTA_REGIONAL_SERVICE_AREA)}.`,
     areaLink: { href: '/mason-city-iowa', label: 'More about NTA in Mason City' },
+    townLinks: [
+      { href: '/clear-lake-iowa', label: 'Clear Lake, Iowa' },
+      { href: '/fort-dodge-iowa', label: 'Fort Dodge and Webster City, Iowa' },
+    ],
     faqs: [
       {
         question: 'Can NTA work with a business that is not near Mason City?',
         answer: 'Yes. Much of the work happens by phone, text, video, and shared documents, so distance within North Iowa and Southern Minnesota is rarely a barrier. NTA can also work with businesses elsewhere in the United States.',
+      },
+      {
+        question: 'What does it cost to get started?',
+        answer: 'The first 30-minute conversation and the Business Gap Audit are free. If paid work would help, the scope, responsibilities, and price are agreed before it begins.',
+      },
+      {
+        question: 'How do I start?',
+        answer: 'Call or text 641-420-8816, send a message through the contact page, or book a free 30-minute conversation with Rick.',
+      },
+    ],
+  },
+  '/clear-lake-iowa': {
+    title: 'Websites, Marketing & Practical AI in Clear Lake, IA | NTA',
+    description: 'Websites, Google Maps visibility, social media, video and practical AI for Clear Lake businesses, from New Tech Advertising in nearby Mason City.',
+    kicker: 'Clear Lake, Iowa',
+    heading: 'Websites, local marketing and practical AI for Clear Lake businesses',
+    intro: [
+      "New Tech Advertising is based in Mason City, about ten miles from Clear Lake. Rick Hesse has worked with Clear Lake businesses for years, including ten years with Papa Everett's Pizza, until the restaurant was sold in May 2026.",
+      'Clear Lake businesses serve year-round neighbors and summer visitors, and both look you up on their phones, on Google Maps and increasingly in AI search. NTA helps you show up with the right details, explain what you offer, and make it easy to call, order, book, or ask a question.',
+    ],
+    servicesHeading: 'What NTA helps Clear Lake businesses with',
+    services: SERVICES,
+    workHeading: 'Work in Clear Lake and Mason City',
+    work: [PAPA_EVERETTS, ...LOCAL_WORK],
+    areaHeading: 'Clear Lake and the towns around it',
+    areaText: `Clear Lake is part of NTA's home area. Locally, NTA works with businesses in ${formatAreaList(NTA_LOCAL_SERVICE_AREA)}.`,
+    areaLink: { href: '/mason-city-iowa', label: 'More about NTA in Mason City' },
+    faqs: [
+      {
+        question: 'My business is busier in summer. Does that change what I should do online?',
+        answer: 'Usually it means your Google Business Profile hours, photos and menu or service details need to be right before the season starts, because visitors decide from their phones. NTA can check those details with you in the free conversation.',
+      },
+      {
+        question: 'Can we meet in person?',
+        answer: 'Yes. NTA is in Mason City, a short drive from Clear Lake. Start with a call or text to 641-420-8816 or a message through the contact page, and Rick will set a time.',
+      },
+      {
+        question: 'What does it cost to get started?',
+        answer: 'The first 30-minute conversation and the Business Gap Audit are free. If paid work would help, the scope, responsibilities, and price are agreed before it begins.',
+      },
+    ],
+  },
+  '/fort-dodge-iowa': {
+    title: 'Websites, Marketing & Practical AI in Fort Dodge, IA | NTA',
+    description: 'Websites, Google visibility, social media, video and practical AI for small businesses in Fort Dodge and Webster City, from New Tech Advertising.',
+    kicker: 'Fort Dodge and Webster City, Iowa',
+    heading: 'Websites, local marketing and practical AI for Fort Dodge and Webster City businesses',
+    intro: [
+      'New Tech Advertising is based in Mason City and works with businesses in Fort Dodge, including Club Fitness, whose website NTA rebuilt. NTA has also worked with businesses in Webster City.',
+      'Most of the work happens by phone, text, video, and shared documents, so the distance is rarely a barrier. It starts with a conversation about how your business works and what your customers need before anything is recommended.',
+    ],
+    servicesHeading: 'What NTA helps Fort Dodge and Webster City businesses with',
+    services: SERVICES,
+    workHeading: 'Work in Fort Dodge and across Iowa',
+    work: [CLUB_FITNESS, ...LOCAL_WORK],
+    areaHeading: 'Where NTA works',
+    areaText: `NTA works with businesses in Fort Dodge and Webster City. Regionally, NTA serves North Iowa and Southern Minnesota, including ${formatAreaList(NTA_REGIONAL_SERVICE_AREA.filter(({ name }) => name !== 'Fort Dodge' && name !== 'Webster City'))}.`,
+    areaLink: { href: '/north-iowa-southern-minnesota', label: 'See the full North Iowa and Southern Minnesota service area' },
+    faqs: [
+      {
+        question: 'Do you work with businesses this far from Mason City?',
+        answer: 'Yes. NTA already works with businesses in Fort Dodge. Meetings, reviews, and updates happen by phone, text, or video, and in person when the work calls for it.',
       },
       {
         question: 'What does it cost to get started?',

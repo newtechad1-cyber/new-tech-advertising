@@ -125,6 +125,8 @@ import PublicSeoPage040 from './pages/KnowledgeBuildingSmallBusinessWithAiCollec
 import PublicSeoPage041 from './pages/KnowledgeLifetimeBusinessCollection';
 import PublicSeoPage042 from './pages/MasonCityIowa';
 import PublicSeoPage043 from './pages/NorthIowaSouthernMinnesota';
+import PublicSeoPage044 from './pages/ClearLakeIowa';
+import PublicSeoPage045 from './pages/FortDodgeIowa';
 import PublicJournalIssue01 from './pages/journal/issue-1-the-system-behind-the-work';
 import PublicJournalIssue02 from './pages/journal/issue-2-what-i-learned-while-rebuilding-nta';
 import PublicJournalIssue03 from './pages/journal/issue-3-what-i-learned-about-making-complicated-things-simple';
@@ -381,6 +383,8 @@ const PAGES = {
   'hvac-marketing-north-iowa': PublicSeoPage027,
   'mason-city-iowa': PublicSeoPage042,
   'north-iowa-southern-minnesota': PublicSeoPage043,
+  'clear-lake-iowa': PublicSeoPage044,
+  'fort-dodge-iowa': PublicSeoPage045,
   'small-businesses-nationwide': PublicSeoPage028,
   'knowledge/business-foundations': PublicSeoPage029,
   'knowledge/truth-about-business-growth': PublicSeoPage030,
