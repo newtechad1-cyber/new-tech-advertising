@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Brain, Compass, MessageCircle, Repeat2, Users } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
+import ServiceQuestionLinks from '@/components/shared/ServiceQuestionLinks';
 import SEOHead from '@/components/shared/SEOHead';
 
 const ideas = [
@@ -45,6 +46,7 @@ export default function AiSocialMedia() {
         </section>
         <section className="bg-indigo-950/30 py-20 text-center"><div className="mx-auto max-w-4xl px-6"><h2 className="text-3xl font-black text-white md:text-4xl">Bring us the communication problem—not a package choice.</h2><p className="mx-auto mt-5 max-w-2xl text-lg text-slate-300">We will start with the business, the people and the customers, then decide whether social media belongs in the next practical step.</p><Link to="/start" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-8 py-4 font-bold text-white transition hover:bg-indigo-500">Start a Free Growth Conversation <ArrowRight className="h-5 w-5" /></Link></div></section>
       </main>
+      <ServiceQuestionLinks servicePath="/ai-social-media" />
       <SiteFooter />
     </div>
   );

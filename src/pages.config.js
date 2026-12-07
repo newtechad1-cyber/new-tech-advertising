@@ -237,12 +237,12 @@ import RecentQuestionPage09 from './pages/knowledge/questions/can-ai-help-me-sto
 import RecentQuestionPage10 from './pages/knowledge/questions/is-using-ai-the-same-as-multitasking';
 import RecentQuestionPage11 from './pages/knowledge/questions/what-should-i-save-when-i-pause-ai-work';
 import RecentQuestionPage12 from './pages/knowledge/questions/how-do-i-stay-in-control-when-ai-helps-with-many-projects';
-import RecentQuestionPage13 from './pages/knowledge/questions/do-i-need-the-newest-ai-model-for-my-business';
-import RecentQuestionPage14 from './pages/knowledge/questions/when-is-a-cheaper-ai-model-good-enough';
 import RecentQuestionPage15 from './pages/knowledge/questions/how-do-i-compare-ai-cost-with-business-value';
-import RecentQuestionPage16 from './pages/knowledge/questions/when-should-i-pay-for-a-stronger-ai-model';
-import RecentQuestionPage17 from './pages/knowledge/questions/am-i-paying-for-too-many-ai-tools';
-import RecentQuestionPage18 from './pages/knowledge/questions/how-do-i-test-an-ai-model-on-real-work';
+import LocalQuestionPage01 from './pages/knowledge/questions/why-isnt-my-business-showing-up-on-google-maps';
+import LocalQuestionPage02 from './pages/knowledge/questions/how-do-i-get-more-google-reviews';
+import LocalQuestionPage03 from './pages/knowledge/questions/how-much-does-a-small-business-website-cost';
+import LocalQuestionPage04 from './pages/knowledge/questions/do-i-need-a-website-if-i-have-a-facebook-page';
+import LocalQuestionPage05 from './pages/knowledge/questions/how-much-does-social-media-management-cost';
 import WhereShouldIStartWithAiQuestionPage from './pages/knowledge/questions/where-should-i-start-with-ai';
 import WhatCanChatgptDoForASmallBusinessQuestionPage from './pages/knowledge/questions/what-can-chatgpt-do-for-a-small-business';
 import DoINeedAPerfectPromptQuestionPage from './pages/knowledge/questions/do-i-need-a-perfect-prompt';
@@ -507,12 +507,7 @@ const PAGES = {
   'knowledge/questions/is-using-ai-the-same-as-multitasking': RecentQuestionPage10,
   'knowledge/questions/what-should-i-save-when-i-pause-ai-work': RecentQuestionPage11,
   'knowledge/questions/how-do-i-stay-in-control-when-ai-helps-with-many-projects': RecentQuestionPage12,
-  'knowledge/questions/do-i-need-the-newest-ai-model-for-my-business': RecentQuestionPage13,
-  'knowledge/questions/when-is-a-cheaper-ai-model-good-enough': RecentQuestionPage14,
   'knowledge/questions/how-do-i-compare-ai-cost-with-business-value': RecentQuestionPage15,
-  'knowledge/questions/when-should-i-pay-for-a-stronger-ai-model': RecentQuestionPage16,
-  'knowledge/questions/am-i-paying-for-too-many-ai-tools': RecentQuestionPage17,
-  'knowledge/questions/how-do-i-test-an-ai-model-on-real-work': RecentQuestionPage18,
   'knowledge/questions/how-can-a-small-business-use-ai': HowCanASmallBusinessUseAI,
   'knowledge/questions/where-should-i-start-with-ai': WhereShouldIStartWithAiQuestionPage,
   'knowledge/questions/what-can-chatgpt-do-for-a-small-business': WhatCanChatgptDoForASmallBusinessQuestionPage,
@@ -540,6 +535,11 @@ const PAGES = {
   'knowledge/questions/what-should-i-automate-in-my-small-business': WhatShouldIAutomateInMySmallBusinessQuestionPage,
   'knowledge/questions/is-ai-safe-for-my-small-business-and-customer-data': IsAiSafeForMySmallBusinessAndCustomerDataQuestionPage,
   'knowledge/questions/is-ai-worth-it-for-a-small-business': IsAiWorthItForASmallBusinessQuestionPage,
+  'knowledge/questions/why-isnt-my-business-showing-up-on-google-maps': LocalQuestionPage01,
+  'knowledge/questions/how-do-i-get-more-google-reviews': LocalQuestionPage02,
+  'knowledge/questions/how-much-does-a-small-business-website-cost': LocalQuestionPage03,
+  'knowledge/questions/do-i-need-a-website-if-i-have-a-facebook-page': LocalQuestionPage04,
+  'knowledge/questions/how-much-does-social-media-management-cost': LocalQuestionPage05,
   restaurants: RestaurantSolutions,
   'digital-growth-advisor': DigitalGrowthAdvisor,
   OurStory,

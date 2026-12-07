@@ -16,7 +16,7 @@ export const ANSWER_TOPICS = [
       lesson('how-customers-decide-who-to-trust', 'people-trust-what-they-can-understand'),
       lesson('what-is-digital-trust', 'your-website-is-no-longer-just-a-website'),
     ],
-    questionSlugs: ['why-isnt-my-website-generating-leads', 'how-can-ai-help-my-small-business-website', 'how-do-i-build-customer-trust', 'can-ai-find-gaps-in-my-website-and-social-media'],
+    questionSlugs: ['why-isnt-my-website-generating-leads', 'how-can-ai-help-my-small-business-website', 'how-do-i-build-customer-trust', 'can-ai-find-gaps-in-my-website-and-social-media', 'how-much-does-a-small-business-website-cost', 'do-i-need-a-website-if-i-have-a-facebook-page'],
     collections: ['what-is-digital-trust'],
   },
   {
@@ -36,7 +36,7 @@ export const ANSWER_TOPICS = [
       lesson('truth-about-business-growth', 'the-difference-between-activity-and-progress'),
       question('what-should-i-do-with-my-first-500-marketing-budget'),
     ],
-    questionSlugs: ['how-do-i-know-whether-my-marketing-is-working', 'how-much-should-a-small-business-spend-on-marketing', 'what-should-i-do-with-my-first-500-marketing-budget', 'why-does-marketing-require-ongoing-spending', 'how-do-i-market-a-local-service-business', 'should-a-small-business-still-advertise-on-tv'],
+    questionSlugs: ['how-do-i-know-whether-my-marketing-is-working', 'how-much-should-a-small-business-spend-on-marketing', 'what-should-i-do-with-my-first-500-marketing-budget', 'why-does-marketing-require-ongoing-spending', 'how-do-i-market-a-local-service-business', 'should-a-small-business-still-advertise-on-tv', 'why-isnt-my-business-showing-up-on-google-maps', 'how-do-i-get-more-google-reviews'],
     collections: ['truth-about-business-growth'],
   },
   {
@@ -46,7 +46,7 @@ export const ANSWER_TOPICS = [
       question('how-can-ai-help-with-social-media-for-my-business'),
       lesson('what-a-lifetime-in-business-taught-me', 'i-was-afraid-ai-would-take-my-voice-it-helped-me-find-it'),
     ],
-    questionSlugs: ['what-can-customer-questions-teach-my-business', 'how-can-ai-help-with-social-media-for-my-business', 'is-social-media-enough-for-a-small-business', 'how-can-ai-help-market-my-small-business'],
+    questionSlugs: ['what-can-customer-questions-teach-my-business', 'how-can-ai-help-with-social-media-for-my-business', 'is-social-media-enough-for-a-small-business', 'how-can-ai-help-market-my-small-business', 'how-much-does-social-media-management-cost'],
     collections: [],
   },
   {

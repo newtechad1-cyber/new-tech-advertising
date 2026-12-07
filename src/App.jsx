@@ -150,6 +150,12 @@ const LEGACY_PUBLIC_REDIRECTS = {
   '/IWasEarlyAgain': '/i-was-early-again',
   '/aipolicy': '/ai-policy',
   '/CaseStudies': '/case-studies',
+  // Five overlapping AI model and cost questions were merged into one guide (Dec 7, 2026).
+  '/knowledge/questions/do-i-need-the-newest-ai-model-for-my-business': '/knowledge/questions/how-do-i-compare-ai-cost-with-business-value',
+  '/knowledge/questions/when-is-a-cheaper-ai-model-good-enough': '/knowledge/questions/how-do-i-compare-ai-cost-with-business-value',
+  '/knowledge/questions/when-should-i-pay-for-a-stronger-ai-model': '/knowledge/questions/how-do-i-compare-ai-cost-with-business-value',
+  '/knowledge/questions/am-i-paying-for-too-many-ai-tools': '/knowledge/questions/how-do-i-compare-ai-cost-with-business-value',
+  '/knowledge/questions/how-do-i-test-an-ai-model-on-real-work': '/knowledge/questions/how-do-i-compare-ai-cost-with-business-value',
   // Former local landing pages that earned search impressions now continue to
   // the current service-area pages (Search Console review, Dec 7, 2026).
   '/ContractorMarketingNorthIowa': '/north-iowa-southern-minnesota',

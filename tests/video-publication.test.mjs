@@ -66,7 +66,19 @@ test('generated video schema and sitemap use the same original timestamps', () =
 
 test('all 37 initially flagged pages have their own initial HTML and canonical', () => {
   const urls=JSON.parse(fs.readFileSync('docs/releases/search-delivery-2026-10-28/initially-flagged-urls.json'));
+  // Two of the original 37 were later merged into one AI cost guide (Dec 7, 2026).
+  // The October record stays unchanged; those addresses must now redirect there.
+  const mergedInto={
+    'https://newtechadvertising.com/knowledge/questions/am-i-paying-for-too-many-ai-tools': '/knowledge/questions/how-do-i-compare-ai-cost-with-business-value',
+    'https://newtechadvertising.com/knowledge/questions/do-i-need-the-newest-ai-model-for-my-business': '/knowledge/questions/how-do-i-compare-ai-cost-with-business-value',
+  };
+  const app=fs.readFileSync('src/App.jsx','utf8');
   for (const url of urls) {
+    if (mergedInto[url]) {
+      assert.ok(app.includes("'"+new URL(url).pathname+"': '"+mergedInto[url]+"'"), url+' redirects to the merged guide');
+      assert.ok(fs.existsSync('dist'+mergedInto[url]+'.html'), url+' merged guide has initial HTML');
+      continue;
+    }
     const html=fs.readFileSync('dist'+new URL(url).pathname+'.html','utf8');
     assert.ok(html.includes('<link rel="canonical" href="'+url+'"'),url);
     assert.match(html, /<h1[ >]/,url);

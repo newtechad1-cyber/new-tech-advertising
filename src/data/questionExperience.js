@@ -1,3 +1,6 @@
+import { localBusinessQuestionExperience } from './localBusinessQuestions.js';
+import { getServiceForQuestion } from './serviceQuestionLinks.js';
+
 /**
  * Question-first enhancements for existing NTA Knowledge Library answers.
  *
@@ -25,6 +28,66 @@ export const questionExperienceBySlug = {
     "aiCannotHelp": "It cannot make an unsupported price or appointment true. The person responsible for the work must verify the facts and the final message."
   },
   "how-do-i-compare-ai-cost-with-business-value": {
+    "guide": {
+      "sections": [
+        {
+          "heading": "Do I need the newest AI model?",
+          "paragraphs": [
+            "Usually not. Choose a model by the work it needs to do and how reliable the result has to be. A short internal note and a difficult analysis do not need the same level of reasoning, and paying every month for capability you rarely use becomes an unnecessary recurring cost.",
+            "A newer or more expensive model earns its price when a real task actually benefits from it. Decide that by testing, not by the announcement."
+          ]
+        },
+        {
+          "heading": "When is a cheaper model good enough?",
+          "paragraphs": [
+            "A cheaper option is good enough when it reliably completes the task to the standard you need, including the time it takes to check and correct the result. Rick’s lesson favors the least expensive option that reliably does the job.",
+            "Price alone does not tell you the true cost. A cheap result that repeatedly needs repair can cost more in staff time than a stronger model that gets it right the first time."
+          ]
+        },
+        {
+          "heading": "When should I pay for a stronger model?",
+          "paragraphs": [
+            "Pay more when a real task needs the extra capability and the better reliability or quality justifies the added cost. Complex analysis, delicate customer communication or difficult technical work may deserve a stronger model. A routine summary of a document you already trust may not.",
+            "Start with one task where the lower-cost option struggles, and compare both results along with the time it takes to check each one."
+          ]
+        },
+        {
+          "heading": "Am I paying for too many AI tools?",
+          "paragraphs": [
+            "Possibly, if several subscriptions do the same jobs or rarely produce a useful result. Low monthly prices make it easy to collect tools out of excitement, and across a business, overlapping subscriptions and repeated setup add up without improving the work."
+          ],
+          "steps": [
+            "List every AI tool the business pays for and its monthly cost.",
+            "Write the specific job each one does and how often it is used.",
+            "Mark overlaps: two tools doing the same job.",
+            "Test one overlap on real work before canceling anything people depend on."
+          ]
+        },
+        {
+          "heading": "How to test an AI model on real work",
+          "paragraphs": [
+            "Model names and demos can mislead. Give two options the same representative task and the same approved information, then compare accuracy, usefulness, review time, usage limits, and the cost of the final usable result."
+          ],
+          "steps": [
+            "Pick a task you already understand well and do often.",
+            "Write down what a good result looks like before you start.",
+            "Run the same task on each option more than once.",
+            "Time the full job, including checking and correcting.",
+            "Use the worksheet below to compare the full cost per useful result."
+          ]
+        }
+      ],
+      "mistakes": {
+        "heading": "Common AI cost mistakes",
+        "items": [
+          "Upgrading to the newest model for every task because it was just announced.",
+          "Comparing subscription prices without counting the time spent checking and fixing results.",
+          "Keeping several tools that do the same job.",
+          "Judging a model from a demo instead of from your own repeated work.",
+          "Comparing the first month, with all its setup time, against a later routine month."
+        ]
+      }
+    },
     "examples": [
       {
         "title": "Use the same task and standard",
@@ -514,6 +577,13 @@ export const questionExperienceBySlug = {
   }
 };
 
+Object.assign(questionExperienceBySlug, localBusinessQuestionExperience);
+
 export function getQuestionExperience(slug) {
-  return questionExperienceBySlug[String(slug || '').toLowerCase()] || null;
+  const key = String(slug || '').toLowerCase();
+  const experience = questionExperienceBySlug[key] || null;
+  // Every question that supports a service links back to it (serviceQuestionLinks.js).
+  const service = experience?.service || getServiceForQuestion(key);
+  if (!experience) return service ? { service } : null;
+  return service ? { ...experience, service } : experience;
 }
