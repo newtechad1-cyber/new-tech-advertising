@@ -140,3 +140,24 @@ test('homepage FAQ answers stay in the HTML while collapsed', () => {
   assert.match(accordion, /props\.forceMount && "data-\[state=closed\]:hidden"/);
   assert.match(read('scripts/generate-seo-pages.mjs'), /readHomepageFaqs\(\)\.map/);
 });
+
+test('former local landing pages continue to the current service-area pages', () => {
+  const app = read('src/App.jsx');
+  const moved = {
+    '/contractor-marketing-north-iowa': '/north-iowa-southern-minnesota',
+    '/small-business-marketing-north-iowa': '/north-iowa-southern-minnesota',
+    '/ContractorMarketingNorthIowa': '/north-iowa-southern-minnesota',
+    '/website-rebuilds/mason-city-ia': '/mason-city-iowa',
+    '/website-rebuilds/rochester-mn': '/north-iowa-southern-minnesota',
+    '/website-rebuilds/austin-mn': '/north-iowa-southern-minnesota',
+    '/website-rebuilds/albert-lea-mn': '/north-iowa-southern-minnesota',
+    '/social-media/mason-city-ia': '/mason-city-iowa',
+    '/social-media/rochester-mn': '/north-iowa-southern-minnesota',
+  };
+  for (const [from, to] of Object.entries(moved)) {
+    assert.ok(app.includes(`'${from}': '${to}'`), from + ' must redirect to ' + to);
+    const metadata = getSeoMetadata(from);
+    assert.equal(metadata.noIndex, true, from + ' stays out of the index itself');
+    assert.equal(metadata.canonical, 'https://newtechadvertising.com' + to, from + ' points search engines to ' + to);
+  }
+});
