@@ -81,6 +81,11 @@ const CLUB_FITNESS = {
   text: 'A website rebuild for an 18+ fitness and recovery center, built around clear service pages, 24/7 access and an easy way to join.',
 };
 
+// Rochester has no NTA client yet. It is the expansion city in the same TV
+// market (Nielsen's Rochester-Mason City-Austin DMA), so its page must say so
+// plainly and show only real work from elsewhere in that market.
+export const DMA_COUNTIES_TEXT = 'Olmsted, Dodge, Fillmore, Mower and Freeborn counties in Minnesota and Cerro Gordo, Floyd, Hancock, Howard, Mitchell, Winnebago and Worth counties in Iowa';
+
 export const LOCAL_SERVICE_PAGES = {
   '/mason-city-iowa': {
     title: 'Websites, Marketing & Practical AI in Mason City, IA | NTA',
@@ -120,7 +125,7 @@ export const LOCAL_SERVICE_PAGES = {
     kicker: 'North Iowa and Southern Minnesota',
     heading: 'Websites, marketing and practical AI for small businesses across North Iowa and Southern Minnesota',
     intro: [
-      'New Tech Advertising is based in Mason City, Iowa and works with small businesses throughout North Iowa and Southern Minnesota.',
+      'New Tech Advertising is based in Mason City, Iowa and works with small businesses throughout North Iowa and Southern Minnesota. That area is the Rochester–Mason City–Austin TV market, which is how Rick Hesse, with his background in TV advertising sales, has always thought about it.',
       'Whether you are in Clear Lake, Charles City, Fort Dodge, Albert Lea, Austin, or Rochester, the work starts the same way: a conversation about how your business works and what your customers need before anything is recommended.',
     ],
     servicesHeading: 'What NTA helps regional businesses with',
@@ -133,6 +138,7 @@ export const LOCAL_SERVICE_PAGES = {
     townLinks: [
       { href: '/clear-lake-iowa', label: 'Clear Lake, Iowa' },
       { href: '/fort-dodge-iowa', label: 'Fort Dodge and Webster City, Iowa' },
+      { href: '/rochester-minnesota', label: 'Rochester, Minnesota' },
     ],
     faqs: [
       {
@@ -208,6 +214,44 @@ export const LOCAL_SERVICE_PAGES = {
       {
         question: 'How do I start?',
         answer: 'Call or text 641-420-8816, send a message through the contact page, or book a free 30-minute conversation with Rick.',
+      },
+    ],
+  },
+  '/rochester-minnesota': {
+    title: 'Websites, Marketing & Practical AI in Rochester, MN | NTA',
+    description: 'Websites, Google Maps visibility, social media, video and streaming TV planning for Rochester businesses, from NTA in the same TV market.',
+    kicker: 'Rochester, Minnesota',
+    heading: 'Websites, local marketing and practical AI for Rochester businesses',
+    intro: [
+      "Rochester, Austin, Albert Lea and Mason City share one TV market: the Rochester–Mason City–Austin DMA, twelve counties across Southern Minnesota and North Iowa. Rick Hesse's background is in TV advertising sales, so he has always worked this area as one market, and NTA is now taking on Rochester clients.",
+      'Rochester is a bigger, busier market than Mason City, so being clear matters even more: the right details on Google and Maps, a website that answers what customers search for, and fast follow-up when someone reaches out. NTA brings the same approach it uses with Mason City and Clear Lake businesses.',
+    ],
+    servicesHeading: 'What NTA helps Rochester businesses with',
+    services: [
+      ...SERVICES,
+      {
+        name: 'Streaming TV planning across the market',
+        href: '/streaming-tv-advertising',
+        text: 'Streaming TV can usually be aimed at a whole TV market or at smaller areas such as ZIP codes. NTA helps decide whether it fits, and what has to be ready, before money is spent.',
+      },
+    ],
+    workHeading: 'Work from the same TV market',
+    work: [...LOCAL_WORK, PAPA_EVERETTS],
+    areaHeading: 'One market: Rochester, Austin, Albert Lea and Mason City',
+    areaText: `The Rochester–Mason City–Austin TV market covers ${DMA_COUNTIES_TEXT}. NTA serves businesses across all of it.`,
+    areaLink: { href: '/north-iowa-southern-minnesota', label: 'See the full North Iowa and Southern Minnesota service area' },
+    faqs: [
+      {
+        question: 'Does NTA already have Rochester clients?',
+        answer: "Not yet. NTA's current clients are in Mason City, Clear Lake and Fort Dodge, and Rochester is where NTA is expanding. Every example on this page is real work from the same TV market, and the first conversation is free.",
+      },
+      {
+        question: 'Can we meet in person?',
+        answer: 'Yes. Rick can meet in Rochester when it helps. Much of the work also happens by phone, text, video, and shared documents.',
+      },
+      {
+        question: 'What does it cost to get started?',
+        answer: 'The first 30-minute conversation and the Business Gap Audit are free. If paid work would help, the scope, responsibilities, and price are agreed before it begins.',
       },
     ],
   },

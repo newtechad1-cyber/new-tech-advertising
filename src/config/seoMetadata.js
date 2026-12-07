@@ -249,7 +249,7 @@ const STATIC_SEO = {
   "/social-media/rochester-mn": {
     title: "Social Media Marketing in Rochester, MN | NTA",
     description: "Social media management for small businesses in Rochester, MN. This page has moved to NTA's North Iowa and Southern Minnesota page.",
-    canonical: "https://newtechadvertising.com/north-iowa-southern-minnesota",
+    canonical: "https://newtechadvertising.com/rochester-minnesota",
     noIndex: true,
   },
   "/social-media/austin-mn": {
@@ -273,7 +273,7 @@ const STATIC_SEO = {
   "/website-rebuilds/rochester-mn": {
     title: "Website Rebuilds in Rochester, MN | NTA",
     description: "Modern website rebuilds for Rochester businesses, built around local SEO, clearer messaging, and Southeast Minnesota customer action.",
-    canonical: "https://newtechadvertising.com/north-iowa-southern-minnesota",
+    canonical: "https://newtechadvertising.com/rochester-minnesota",
     noIndex: true,
   },
   "/website-rebuilds/austin-mn": {
@@ -359,6 +359,10 @@ const STATIC_SEO = {
   "/fort-dodge-iowa": {
     title: LOCAL_SERVICE_PAGES["/fort-dodge-iowa"].title,
     description: LOCAL_SERVICE_PAGES["/fort-dodge-iowa"].description,
+  },
+  "/rochester-minnesota": {
+    title: LOCAL_SERVICE_PAGES["/rochester-minnesota"].title,
+    description: LOCAL_SERVICE_PAGES["/rochester-minnesota"].description,
   },
   "/small-businesses-nationwide": {
     title: "Practical AI and Digital Growth for Small Businesses Nationwide",
