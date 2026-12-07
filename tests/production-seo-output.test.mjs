@@ -402,6 +402,7 @@ import ts from 'typescript';
 import * as schemaManager from '../src/lib/seoSchema.js';
 import { getSeoMetadata } from '../src/config/seoMetadata.js';
 import * as socialLinks from '../src/config/socialLinks.js';
+import * as serviceArea from '../src/config/serviceArea.js';
 import * as brandAssets from '../src/config/brandAssets.js';
 import * as videoPublication from '../src/lib/videoPublication.js';
 import { VIDEO_WATCH_PAGES } from '../src/data/videoSeo.js';
@@ -457,6 +458,7 @@ function headEffects(doc, pathname, componentPath = 'src/components/shared/SEOHe
       if (id === 'react-router-dom') return { useLocation: () => ({ pathname }) };
       if (id === '@/config/seoMetadata') return { getSeoMetadata };
       if (id === '@/config/socialLinks') return socialLinks;
+      if (id === '@/config/serviceArea') return serviceArea;
       if (id === '@/config/brandAssets') return brandAssets;
       if (id === '@/lib/videoPublication') return videoPublication;
       if (id === '@/lib/seoSchema') return schemaManager;
