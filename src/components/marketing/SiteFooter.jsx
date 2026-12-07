@@ -18,7 +18,7 @@ export default function SiteFooter() {
             style={{ height: '40px', width: 'auto', objectFit: 'contain', display: 'block' }}
             className="mb-3"
           />
-          <p className="text-sm leading-relaxed">Built in Mason City, Iowa, NTA works with businesses wherever they are. We help owners and teams understand what they already have, capture what they are learning, and build a practical Digital Growth Roadmap™.</p>
+          <p className="text-sm leading-relaxed">Based in Mason City, Iowa, NTA serves small businesses across North Iowa and Southern Minnesota, and works with businesses elsewhere too. We help owners and teams understand what they already have, capture what they are learning, and build a practical Digital Growth Roadmap™.</p>
         </div>
 
         {/* Service Areas */}
@@ -40,10 +40,11 @@ export default function SiteFooter() {
             <li><Link to="/operating-system" className="hover:text-white transition-colors">Digital Growth Office</Link></li>
             <li><Link to="/work-with-nta" className="hover:text-white transition-colors">Work With NTA</Link></li>
             <li><Link to="/services" className="hover:text-white transition-colors">Services Overview</Link></li>
-            <li><Link to="/services/website-rebuilds" className="hover:text-white transition-colors">Websites</Link></li>
-            <li><Link to="/services/social-media-management" className="hover:text-white transition-colors">Social Media</Link></li>
+            <li><Link to="/ai-websites" className="hover:text-white transition-colors">Websites</Link></li>
+            <li><Link to="/ai-social-media" className="hover:text-white transition-colors">Social Media</Link></li>
             <li><Link to="/ai-video-marketing" className="hover:text-white transition-colors">Video Services</Link></li>
-            <li><Link to="/local-visibility" className="hover:text-white transition-colors">Local Visibility</Link></li>
+            <li><Link to="/mason-city-iowa" className="hover:text-white transition-colors">Mason City, Iowa</Link></li>
+            <li><Link to="/north-iowa-southern-minnesota" className="hover:text-white transition-colors">North Iowa &amp; Southern Minnesota</Link></li>
           </ul>
         </div>
 
