@@ -1,5 +1,6 @@
 import { localBusinessQuestionExperience } from './localBusinessQuestions.js';
 import { getServiceForQuestion } from './serviceQuestionLinks.js';
+import { expandedQuestionGuides } from './expandedQuestionGuides.js';
 
 /**
  * Question-first enhancements for existing NTA Knowledge Library answers.
@@ -578,6 +579,9 @@ export const questionExperienceBySlug = {
 };
 
 Object.assign(questionExperienceBySlug, localBusinessQuestionExperience);
+for (const [slug, guide] of Object.entries(expandedQuestionGuides)) {
+  questionExperienceBySlug[slug] = { ...(questionExperienceBySlug[slug] || {}), guide };
+}
 
 export function getQuestionExperience(slug) {
   const key = String(slug || '').toLowerCase();
