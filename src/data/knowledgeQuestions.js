@@ -1,4 +1,5 @@
 import { recentKnowledgeQuestions } from './recentLessonQuestions';
+import { localBusinessQuestions } from './localBusinessQuestions.js';
 
 export const KNOWLEDGE_QUESTION_LAST_UPDATED = '2026-09-11';
 
@@ -21,6 +22,7 @@ export const knowledgeQuestionGroups = [
 ];
 
 export const knowledgeQuestions = [
+  ...localBusinessQuestions,
   ...recentKnowledgeQuestions,
   {
     group: 'trust-and-visibility',

@@ -1,3 +1,4 @@
+import ServiceQuestionLinks from '@/components/shared/ServiceQuestionLinks';
 import ServicePageLayout from '../components/service-pages/ServicePageLayout';
 import SEOHead from '@/components/shared/SEOHead';
 import VideoWorkShowcase from '@/components/video-gallery/VideoWorkShowcase';
@@ -69,6 +70,7 @@ export default function AIVideoMarketing() {
         ]}
         formSource="AIVideoMarketing"
       />
+      <ServiceQuestionLinks servicePath="/ai-video-marketing" />
     </>
   );
 }

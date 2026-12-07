@@ -26,6 +26,7 @@ import { resolveYouTubeThumbnail } from "../src/lib/videoThumbnail.js";
 import { getPublicJournalArchive } from "../src/lib/journalIssueIdentity.js";
 import { APPLIANCE_OUTLET_CASE } from "../src/data/applianceOutletCase.js";
 import { getLocalServicePage } from "../src/data/localServicePages.js";
+import { SERVICE_QUESTION_LINKS } from "../src/data/serviceQuestionLinks.js";
 import { serviceAreaSchema } from "../src/config/serviceArea.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -903,6 +904,17 @@ function knowledgeQuestionStaticBody(pathname) {
         + row.slice(1).map(cell => '<td>' + escapeHtml(cell) + '</td>').join("") + '</tr>').join("")
       + '</tbody></table></div><p>' + escapeHtml(experience.worksheet.note) + '</p></section>'
     : "";
+  const guideMarkup = experience?.guide?.sections?.length
+    ? '<section data-static-question-guide="true">' + experience.guide.sections
+      .map(section => '<h2>' + escapeHtml(section.heading) + '</h2>'
+        + (section.paragraphs || []).map(paragraph => '<p>' + escapeHtml(paragraph) + '</p>').join("")
+        + (section.steps?.length ? '<ol>' + section.steps.map(step => '<li>' + escapeHtml(step) + '</li>').join("") + '</ol>' : ""))
+      .join("")
+      + (experience.guide.mistakes?.items?.length
+        ? '<h2>' + escapeHtml(experience.guide.mistakes.heading) + '</h2><ul>' + experience.guide.mistakes.items.map(item => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul>'
+        : "")
+      + '</section>'
+    : "";
   const aiRoleMarkup = experience?.aiCanHelp || experience?.aiCannotHelp
     ? '<h2>What AI can and cannot help with</h2>'
       + (experience.aiCanHelp ? '<p><strong>AI can help with:</strong> ' + escapeHtml(experience.aiCanHelp) + '</p>' : "")
@@ -933,6 +945,7 @@ function knowledgeQuestionStaticBody(pathname) {
       <p>${escapeHtml(question.context)}</p>
       <h2>One useful next step</h2>
       <p>${escapeHtml(question.nextStep)}</p>
+      ${guideMarkup}
       ${exampleMarkup}
       ${worksheetMarkup}
       ${aiRoleMarkup}
@@ -1734,12 +1747,23 @@ function streamingCampaignStaticMarkup(pathname) {
     + '</ol><p>' + escapeHtml(guide.note) + '</p></section>';
 }
 
+function serviceQuestionStaticMarkup(pathname) {
+  const service = SERVICE_QUESTION_LINKS[pathname];
+  if (!service) return '';
+  const links = service.questionSlugs
+    .map(slug => getKnowledgeQuestionBySlug(slug))
+    .filter(Boolean)
+    .map(question => '<li><a href="' + escapeHtml(getKnowledgeQuestionPath(question)) + '">' + escapeHtml(question.question) + '</a></li>')
+    .join('');
+  return links ? '<section data-static-service-questions="true"><h2>Questions owners ask about this</h2><ul>' + links + '</ul></section>' : '';
+}
+
 function appendDiscoveryContent(body, pathname) {
   if (ANSWER_FINDER_ENTRY_PAGES.includes(pathname)) {
     const entry = '<p><a href="/knowledge/questions">Find an answer to your business question</a> — search practical answers and lessons in your own words.</p>';
     body = body.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/, '$1' + entry);
   }
-  const addition = streamingCampaignStaticMarkup(pathname) + questionDiscoveryStaticMarkup(pathname);
+  const addition = streamingCampaignStaticMarkup(pathname) + questionDiscoveryStaticMarkup(pathname) + serviceQuestionStaticMarkup(pathname);
   if (!addition) return body;
   const closingTag = body.includes('</article>') ? '</article>' : '</main>';
   const at = body.lastIndexOf(closingTag);

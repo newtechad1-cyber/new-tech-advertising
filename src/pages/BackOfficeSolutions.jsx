@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Brain, ClipboardList, Compass, FileText, MessageSquareText, Smartphone, Users, Workflow } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
+import ServiceQuestionLinks from '@/components/shared/ServiceQuestionLinks';
 import SEOHead from '@/components/shared/SEOHead';
 
 const friction=[
@@ -43,4 +44,4 @@ export default function BackOfficeSolutions(){return <div className="min-h-scree
 <section className="bg-emerald-950/30 py-20"><div className="mx-auto max-w-5xl px-6"><div className="grid gap-10 md:grid-cols-2"><div><Users className="h-8 w-8 text-emerald-400"/><h2 className="mt-4 text-2xl font-black text-white">People know where the friction is.</h2><p className="mt-3 leading-relaxed text-slate-300">Owners, office staff, technicians and other employees experience the workflow differently. Listening across the business helps uncover problems a software demo cannot see.</p></div><div><Brain className="h-8 w-8 text-emerald-400"/><h2 className="mt-4 text-2xl font-black text-white">The Digital Growth Office™ connects what the business learns.</h2><p className="mt-3 leading-relaxed text-slate-300">Operational knowledge can become part of the Knowledge Library so useful decisions, procedures and explanations are easier to find and improve over time.</p></div></div></div></section>
 
 <section className="bg-white py-20 text-slate-900"><div className="mx-auto max-w-5xl px-6 text-center"><h2 className="text-3xl font-black md:text-4xl">You do not have to know which software you need.</h2><p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">Bring us the part of the work that feels disconnected, repetitive or difficult. We can follow it with you, understand the real problem, and decide whether a process, connection, automation or custom tool belongs on the Digital Growth Roadmap™.</p><Link to="/start" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-8 py-4 font-bold text-white hover:bg-emerald-500">Start a Free Growth Conversation <ArrowRight className="h-5 w-5"/></Link></div></section>
-</main><SiteFooter/></div>}
+</main><ServiceQuestionLinks servicePath="/back-office-solutions" /><SiteFooter/></div>}

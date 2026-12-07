@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Users, Compass } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
+import ServiceQuestionLinks from '@/components/shared/ServiceQuestionLinks';
 import SEOHead from '@/components/shared/SEOHead';
 import QuestionDiscovery from '@/components/knowledge/QuestionDiscovery';
 import BookStructuredData from '@/components/books/BookStructuredData';
@@ -243,6 +244,8 @@ export default function PracticalAI() {
         </section>
         <QuestionDiscovery page="/practical-ai-for-small-business" />
       </main>
+
+      <ServiceQuestionLinks servicePath="/practical-ai-for-small-business" />
 
       <SiteFooter />
     </div>

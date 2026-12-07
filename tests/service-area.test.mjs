@@ -17,6 +17,10 @@ import { NTA_SOCIAL_LINKS } from '../src/config/socialLinks.js';
 import { LOCAL_SERVICE_PAGES } from '../src/data/localServicePages.js';
 import { getSeoMetadata } from '../src/config/seoMetadata.js';
 import { classifyRoute } from '../src/config/routeGovernance.js';
+import { knowledgeQuestions, getKnowledgeQuestionBySlug, getKnowledgeQuestionPath } from '../src/data/knowledgeQuestions.js';
+import { localBusinessQuestions } from '../src/data/localBusinessQuestions.js';
+import { getQuestionExperience } from '../src/data/questionExperience.js';
+import { SERVICE_QUESTION_LINKS } from '../src/data/serviceQuestionLinks.js';
 
 const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 
@@ -160,4 +164,51 @@ test('former local landing pages continue to the current service-area pages', ()
     assert.equal(metadata.noIndex, true, from + ' stays out of the index itself');
     assert.equal(metadata.canonical, 'https://newtechadvertising.com' + to, from + ' points search engines to ' + to);
   }
+});
+
+test('local business questions are full guides, routed, public and listed', () => {
+  const registry = read('src/pages.config.js');
+  const sitemap = read('public/sitemap.xml');
+  for (const question of localBusinessQuestions) {
+    const route = getKnowledgeQuestionPath(question);
+    assert.ok(registry.includes(`'${route.slice(1)}':`), route + ' must be registered');
+    assert.equal(classifyRoute(route), 'public', route);
+    assert.equal(getSeoMetadata(route).noIndex, false, route);
+    assert.ok(sitemap.includes('<loc>https://newtechadvertising.com' + route + '</loc>'), route);
+    assert.ok(question.seoTitle.length <= 60, route + ' title fits a search result');
+    const experience = getQuestionExperience(question.slug);
+    assert.ok(experience?.guide?.sections?.length >= 4, route + ' has a full guide');
+    assert.ok(experience.service?.path, route + ' links to its service');
+    for (const slug of question.relatedQuestionSlugs) assert.ok(getKnowledgeQuestionBySlug(slug), route + ' related: ' + slug);
+  }
+});
+
+test('every service page links to real questions and those questions link back', () => {
+  const slugs = new Set(knowledgeQuestions.map((question) => question.slug));
+  for (const [path, service] of Object.entries(SERVICE_QUESTION_LINKS)) {
+    assert.ok(service.questionSlugs.length >= 3, path);
+    for (const slug of service.questionSlugs) {
+      assert.ok(slugs.has(slug), path + ' lists a missing question: ' + slug);
+      assert.ok(getQuestionExperience(slug)?.service?.path, slug + ' links back to a service');
+    }
+  }
+  for (const page of ['AiWebsites', 'AiSeo', 'AiSocialMedia', 'AIVideoMarketing', 'PracticalAI', 'BackOfficeSolutions']) {
+    assert.match(read('src/pages/' + page + '.jsx'), /<ServiceQuestionLinks servicePath="\/[a-z-]+" \/>/, page);
+  }
+});
+
+test('merged AI cost questions redirect to the single guide and leave the indexes', () => {
+  const hub = '/knowledge/questions/how-do-i-compare-ai-cost-with-business-value';
+  const app = read('src/App.jsx');
+  const sitemap = read('public/sitemap.xml');
+  const registry = read('src/pages.config.js');
+  for (const slug of ['do-i-need-the-newest-ai-model-for-my-business', 'when-is-a-cheaper-ai-model-good-enough', 'when-should-i-pay-for-a-stronger-ai-model', 'am-i-paying-for-too-many-ai-tools', 'how-do-i-test-an-ai-model-on-real-work']) {
+    const route = '/knowledge/questions/' + slug;
+    assert.equal(getKnowledgeQuestionBySlug(slug), null, slug + ' is no longer a separate question');
+    assert.ok(app.includes(`'${route}': '${hub}'`), slug + ' redirects to the guide');
+    assert.equal(getSeoMetadata(route).canonical, 'https://newtechadvertising.com' + hub, slug);
+    assert.ok(!sitemap.includes(route + '<'), slug + ' left the sitemap');
+    assert.ok(!registry.includes(`'${route.slice(1)}':`), slug + ' page removed');
+  }
+  assert.ok(getQuestionExperience('how-do-i-compare-ai-cost-with-business-value').guide.sections.length >= 5);
 });

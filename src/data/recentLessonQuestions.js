@@ -286,59 +286,15 @@ export const recentLessonQuestions = [
     "questions": [
       {
         "group": "practical-ai",
-        "slug": "do-i-need-the-newest-ai-model-for-my-business",
-        "question": "Do I need the newest AI model for my business?",
-        "seoTitle": "Do I need the newest AI model for my business? | NTA",
-        "description": "No. Choose a model by the work it needs to do and the reliability of its result. A newer or more expensive model is useful when the task actually benefits fr",
-        "answer": "No. Choose a model by the work it needs to do and the reliability of its result. A newer or more expensive model is useful when the task actually benefits from the extra capability.",
-        "context": "A short internal note and a difficult analysis do not demand the same level of reasoning. Paying for capacity you do not use can become an unnecessary recurring cost.",
-        "nextStep": "Pick a real task and compare the result from a lower-cost option with the stronger one before changing subscriptions.",
-        "updatedDate": "2026-09-29",
-        "resources": [
-          {
-            "title": "Use the Model That Gets the Job Done",
-            "path": "/knowledge/ai-foundations/use-the-model-that-gets-the-job-done"
-          }
-        ],
-        "relatedQuestionSlugs": [
-          "when-is-a-cheaper-ai-model-good-enough",
-          "how-do-i-compare-ai-cost-with-business-value",
-          "when-should-i-pay-for-a-stronger-ai-model"
-        ]
-      },
-      {
-        "group": "practical-ai",
-        "slug": "when-is-a-cheaper-ai-model-good-enough",
-        "question": "When is a cheaper AI model good enough?",
-        "seoTitle": "When is a cheaper AI model good enough? | NTA",
-        "description": "It is good enough when it reliably completes the defined task to the standard you need, including the time it takes to check and correct the result. Price al",
-        "answer": "It is good enough when it reliably completes the defined task to the standard you need, including the time it takes to check and correct the result. Price alone does not tell you the true cost.",
-        "context": "Rick’s lesson favors the least expensive option that reliably does the job. A cheap output that repeatedly needs repair may cost more in staff time than a stronger model.",
-        "nextStep": "Test the same representative task several times. Compare accuracy, review time, limits, and cost per useful result.",
-        "updatedDate": "2026-09-29",
-        "resources": [
-          {
-            "title": "Use the Model That Gets the Job Done",
-            "path": "/knowledge/ai-foundations/use-the-model-that-gets-the-job-done"
-          }
-        ],
-        "relatedQuestionSlugs": [
-          "how-do-i-compare-ai-cost-with-business-value",
-          "when-should-i-pay-for-a-stronger-ai-model",
-          "am-i-paying-for-too-many-ai-tools"
-        ]
-      },
-      {
-        "group": "practical-ai",
         "slug": "how-do-i-compare-ai-cost-with-business-value",
-        "question": "How do I compare AI cost with business value?",
-        "seoTitle": "How do I compare AI cost with business value? | NTA",
-        "description": "Measure the cost of getting a useful result, not just the subscription price. Include usage, time spent reviewing, reliability, and the work the result saves",
-        "answer": "Measure the cost of getting a useful result, not just the subscription price. Include usage, time spent reviewing, reliability, and the work the result saves or improves.",
+        "question": "How do I know if an AI tool or model is worth the cost?",
+        "seoTitle": "Is an AI Tool or Model Worth the Cost for My Business? | NTA",
+        "description": "Compare the full cost of a useful result, not the subscription price: whether you need the newest model, when a cheaper one is enough, and how to test it.",
+        "answer": "Measure the cost of getting a useful result, not just the subscription price. Include usage, time spent reviewing and correcting, reliability, and the work the result saves or improves. Most small businesses do not need the newest or most expensive model for every task; test a cheaper option and a stronger one on the same real work before deciding.",
         "context": "A free plan may have limits; a paid plan may still be wasteful if it does not improve the actual task. The business question is whether the result is worth its full cost.",
         "nextStep": "Use the comparison worksheet below for one repeated task. Replace the fictional figures with your own subscription and usage costs, setup time, and complete working time, including review and corrections. Compare the first month separately from later months and check that the finished work meets the same standard.",
         "publishedDate": "2026-09-29",
-        "updatedDate": "2026-11-12",
+        "updatedDate": "2026-12-07",
         "resources": [
           {
             "title": "Use the Model That Gets the Job Done",
@@ -346,75 +302,9 @@ export const recentLessonQuestions = [
           }
         ],
         "relatedQuestionSlugs": [
-          "when-should-i-pay-for-a-stronger-ai-model",
-          "am-i-paying-for-too-many-ai-tools",
-          "how-do-i-test-an-ai-model-on-real-work"
-        ]
-      },
-      {
-        "group": "practical-ai",
-        "slug": "when-should-i-pay-for-a-stronger-ai-model",
-        "question": "When should I pay for a stronger AI model?",
-        "seoTitle": "When should I pay for a stronger AI model? | NTA",
-        "description": "Pay more when a real task needs its capability and the improved reliability or quality justifies the added cost. Test that claim on your own work before maki",
-        "answer": "Pay more when a real task needs its capability and the improved reliability or quality justifies the added cost. Test that claim on your own work before making it the default.",
-        "context": "Complex analysis, delicate communication, or difficult coding may deserve a stronger model. A routine summary of a known source may not.",
-        "nextStep": "Choose one task where the lower-cost model struggles. Compare the stronger result and the time needed to verify both.",
-        "updatedDate": "2026-09-29",
-        "resources": [
-          {
-            "title": "Use the Model That Gets the Job Done",
-            "path": "/knowledge/ai-foundations/use-the-model-that-gets-the-job-done"
-          }
-        ],
-        "relatedQuestionSlugs": [
-          "am-i-paying-for-too-many-ai-tools",
-          "how-do-i-test-an-ai-model-on-real-work",
-          "do-i-need-the-newest-ai-model-for-my-business"
-        ]
-      },
-      {
-        "group": "practical-ai",
-        "slug": "am-i-paying-for-too-many-ai-tools",
-        "question": "Am I paying for too many AI tools?",
-        "seoTitle": "Am I paying for too many AI tools? | NTA",
-        "description": "Possibly, if several subscriptions do the same jobs or rarely produce a useful result. List the work each tool actually performs before deciding what to keep",
-        "answer": "Possibly, if several subscriptions do the same jobs or rarely produce a useful result. List the work each tool actually performs before deciding what to keep.",
-        "context": "Low monthly prices make it easy to collect tools by excitement. Across a business, overlapping subscriptions and repeated setup can add up without improving the work.",
-        "nextStep": "List your tools, their monthly cost, their specific jobs, and how often you use them. Test one overlap before canceling anything essential.",
-        "updatedDate": "2026-09-29",
-        "resources": [
-          {
-            "title": "Use the Model That Gets the Job Done",
-            "path": "/knowledge/ai-foundations/use-the-model-that-gets-the-job-done"
-          }
-        ],
-        "relatedQuestionSlugs": [
-          "how-do-i-test-an-ai-model-on-real-work",
-          "do-i-need-the-newest-ai-model-for-my-business",
-          "when-is-a-cheaper-ai-model-good-enough"
-        ]
-      },
-      {
-        "group": "practical-ai",
-        "slug": "how-do-i-test-an-ai-model-on-real-work",
-        "question": "How do I test an AI model on real business work?",
-        "seoTitle": "How do I test an AI model on real business work? | NTA",
-        "description": "Give two options the same representative task and approved context. Compare the accuracy, usefulness, review time, limits, and cost of the final usable resul",
-        "answer": "Give two options the same representative task and approved context. Compare the accuracy, usefulness, review time, limits, and cost of the final usable result.",
-        "context": "Model names and demos can mislead. The lesson asks whether a capability reliably does the job your business actually needs, especially when the task repeats.",
-        "nextStep": "Choose a task you already understand, set clear success criteria, and run it more than once before choosing a default model.",
-        "updatedDate": "2026-09-29",
-        "resources": [
-          {
-            "title": "Use the Model That Gets the Job Done",
-            "path": "/knowledge/ai-foundations/use-the-model-that-gets-the-job-done"
-          }
-        ],
-        "relatedQuestionSlugs": [
-          "do-i-need-the-newest-ai-model-for-my-business",
-          "when-is-a-cheaper-ai-model-good-enough",
-          "how-do-i-compare-ai-cost-with-business-value"
+          "what-ai-tools-does-a-small-business-really-need",
+          "is-ai-worth-it-for-a-small-business",
+          "how-can-ai-save-me-time-in-my-business"
         ]
       }
     ]

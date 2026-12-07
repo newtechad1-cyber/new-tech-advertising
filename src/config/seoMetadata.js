@@ -468,6 +468,12 @@ const STATIC_SEO = {
 };
 
 const LEGACY_CANONICALS = {
+  // Merged into the AI cost guide (Dec 7, 2026).
+  "/knowledge/questions/do-i-need-the-newest-ai-model-for-my-business": "/knowledge/questions/how-do-i-compare-ai-cost-with-business-value",
+  "/knowledge/questions/when-is-a-cheaper-ai-model-good-enough": "/knowledge/questions/how-do-i-compare-ai-cost-with-business-value",
+  "/knowledge/questions/when-should-i-pay-for-a-stronger-ai-model": "/knowledge/questions/how-do-i-compare-ai-cost-with-business-value",
+  "/knowledge/questions/am-i-paying-for-too-many-ai-tools": "/knowledge/questions/how-do-i-compare-ai-cost-with-business-value",
+  "/knowledge/questions/how-do-i-test-an-ai-model-on-real-work": "/knowledge/questions/how-do-i-compare-ai-cost-with-business-value",
   // Match the retired URL redirects and omit query strings from canonicals.
   "/services/ai-managed-marketing": "/ai-marketing-platform",
   "/services/ai-marketing-systems": "/ai-marketing-platform",

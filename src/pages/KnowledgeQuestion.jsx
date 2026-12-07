@@ -127,6 +127,36 @@ export default function KnowledgeQuestion({ questionSlugOverride }) {
             </div>
           </section>
 
+          {experience?.guide?.sections?.length > 0 && (
+            <section className="px-6 pb-12" aria-labelledby="question-guide-heading">
+              <div className="max-w-3xl mx-auto">
+                <p className="text-xs font-bold uppercase tracking-widest text-blue-400 mb-3">The full guide</p>
+                <h2 id="question-guide-heading" className="sr-only">The full guide</h2>
+                {experience.guide.sections.map((section) => (
+                  <div key={section.heading} className="mt-10 first:mt-4">
+                    <h2 className="text-2xl font-black text-white mb-4">{section.heading}</h2>
+                    {(section.paragraphs || []).map((paragraph) => (
+                      <p key={paragraph} className="leading-8 text-slate-300 mb-4">{paragraph}</p>
+                    ))}
+                    {section.steps?.length > 0 && (
+                      <ol className="mt-2 space-y-3 list-decimal pl-6 text-slate-300 leading-7">
+                        {section.steps.map((step) => <li key={step}>{step}</li>)}
+                      </ol>
+                    )}
+                  </div>
+                ))}
+                {experience.guide.mistakes?.items?.length > 0 && (
+                  <div className="mt-10 rounded-2xl border border-amber-500/25 bg-amber-950/20 p-6">
+                    <h2 className="text-xl font-black text-white mb-4">{experience.guide.mistakes.heading}</h2>
+                    <ul className="space-y-3 list-disc pl-6 text-slate-300 leading-7">
+                      {experience.guide.mistakes.items.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
           {experience?.examples?.length > 0 && (
             <section className="border-y border-slate-800 bg-slate-900/30 px-6 py-12">
               <div className="max-w-3xl mx-auto">

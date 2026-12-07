@@ -86,6 +86,16 @@ The NTA Knowledge Library is the approved public knowledge source behind the NTA
 
 Plainspoken answers to common questions about AI, marketing, customer trust, websites, and local visibility. Each answer points to the NTA teaching that explains the connected idea.
 
+- [Why isn’t my business showing up on Google Maps?](https://newtechadvertising.com/knowledge/questions/why-isnt-my-business-showing-up-on-google-maps): Usually one of four things: the Google Business Profile is not verified, Google places your business somewhere other than where your customers are, your name and category do not match what people search for, or Google has too little local evidence to trust. Check them in that order.
+
+- [How do I get more Google reviews?](https://newtechadvertising.com/knowledge/questions/how-do-i-get-more-google-reviews): Ask every satisfied customer, right after the work is done, with a direct link that takes them straight to the review form. Reply to every review you receive. Do not offer rewards for reviews or ask only the customers you expect to be happy: Google’s rules prohibit both.
+
+- [How much does a small-business website cost?](https://newtechadvertising.com/knowledge/questions/how-much-does-a-small-business-website-cost): It depends on what the site has to do, but plan for two costs: a one-time build and ongoing care. At NTA, one-time setup and onboarding, which can include a new website or a focused rebuild, is $750–$1,500 or more, and ongoing monthly support starts around $300–$700. Always ask what is included and who owns the site.
+
+- [Do I need a website if I have a Facebook page?](https://newtechadvertising.com/knowledge/questions/do-i-need-a-website-if-i-have-a-facebook-page): For most local businesses, yes. Facebook is a good place to stay in touch with people who already know you, but you do not control it, many customers never check it, and Google and AI search tools rely on websites to understand what you do and where. Keep the Facebook page and make the website your home base.
+
+- [How much does social media management cost?](https://newtechadvertising.com/knowledge/questions/how-much-does-social-media-management-cost): It depends on how many platforms, how many posts, who creates the photos and video, and whether replying to comments and running ads are included. At NTA, a focused monthly plan that can include social media runs $300–$700 a month; a broader plan with content, social media, graphics, and short-form video runs $700–$1,500. Ad spend is always separate from the management fee.
+
 - [What should happen before I add AI to my business?](https://newtechadvertising.com/knowledge/questions/what-should-happen-before-i-add-ai-to-my-business): Follow one real piece of work from the first request to the final response. Find out who does it, where it stalls, what information is needed, and which decisions belong to a person. Only then give AI a specific job in that process.
 
 - [Can AI help turn my business ideas into useful work?](https://newtechadvertising.com/knowledge/questions/can-ai-turn-my-business-ideas-into-useful-work): Yes. It can capture a conversation, organize the thinking, draft a first version, and keep track of next steps. The idea still needs facts, a workable process, and your judgment before it becomes something the business can use.
@@ -110,17 +120,7 @@ Plainspoken answers to common questions about AI, marketing, customer trust, web
 
 - [How do I stay in control when AI helps with many projects?](https://newtechadvertising.com/knowledge/questions/how-do-i-stay-in-control-when-ai-helps-with-many-projects): Set direction, give the work enough context, review the result, and keep approval for important actions. AI can carry preparation and detail while you remain responsible for the decisions.
 
-- [Do I need the newest AI model for my business?](https://newtechadvertising.com/knowledge/questions/do-i-need-the-newest-ai-model-for-my-business): No. Choose a model by the work it needs to do and the reliability of its result. A newer or more expensive model is useful when the task actually benefits from the extra capability.
-
-- [When is a cheaper AI model good enough?](https://newtechadvertising.com/knowledge/questions/when-is-a-cheaper-ai-model-good-enough): It is good enough when it reliably completes the defined task to the standard you need, including the time it takes to check and correct the result. Price alone does not tell you the true cost.
-
-- [How do I compare AI cost with business value?](https://newtechadvertising.com/knowledge/questions/how-do-i-compare-ai-cost-with-business-value): Measure the cost of getting a useful result, not just the subscription price. Include usage, time spent reviewing, reliability, and the work the result saves or improves.
-
-- [When should I pay for a stronger AI model?](https://newtechadvertising.com/knowledge/questions/when-should-i-pay-for-a-stronger-ai-model): Pay more when a real task needs its capability and the improved reliability or quality justifies the added cost. Test that claim on your own work before making it the default.
-
-- [Am I paying for too many AI tools?](https://newtechadvertising.com/knowledge/questions/am-i-paying-for-too-many-ai-tools): Possibly, if several subscriptions do the same jobs or rarely produce a useful result. List the work each tool actually performs before deciding what to keep.
-
-- [How do I test an AI model on real business work?](https://newtechadvertising.com/knowledge/questions/how-do-i-test-an-ai-model-on-real-work): Give two options the same representative task and approved context. Compare the accuracy, usefulness, review time, limits, and cost of the final usable result.
+- [How do I know if an AI tool or model is worth the cost?](https://newtechadvertising.com/knowledge/questions/how-do-i-compare-ai-cost-with-business-value): Measure the cost of getting a useful result, not just the subscription price. Include usage, time spent reviewing and correcting, reliability, and the work the result saves or improves. Most small businesses do not need the newest or most expensive model for every task; test a cheaper option and a stronger one on the same real work before deciding.
 
 - [Why should a business listen before trying to sell?](https://newtechadvertising.com/knowledge/questions/why-should-a-business-listen-before-selling): Listening helps you understand what someone is trying to do, what worries them, and what they need to know before deciding. An explanation that begins there is more useful than a pitch prepared before the conversation.
 

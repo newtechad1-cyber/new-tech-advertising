@@ -1,5 +1,5 @@
 import KnowledgeQuestion from '../../KnowledgeQuestion';
 
 export default function QuestionPage() {
-  return <KnowledgeQuestion questionSlugOverride="when-should-i-pay-for-a-stronger-ai-model" />;
+  return <KnowledgeQuestion questionSlugOverride="how-much-does-a-small-business-website-cost" />;
 }

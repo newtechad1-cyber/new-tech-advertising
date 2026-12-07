@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Brain, CheckCircle2, Compass, FileQuestion, Search, Users } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
+import ServiceQuestionLinks from '@/components/shared/ServiceQuestionLinks';
 import SEOHead from '@/components/shared/SEOHead';
 import QuestionDiscovery from '@/components/knowledge/QuestionDiscovery';
 
@@ -162,6 +163,7 @@ export default function AiSeo() {
         </section>
         <QuestionDiscovery page="/ai-seo" />
       </main>
+      <ServiceQuestionLinks servicePath="/ai-seo" />
       <SiteFooter />
     </div>
   );

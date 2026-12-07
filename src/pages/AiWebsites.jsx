@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, BookOpen, Brain, Building2, CheckCircle2, Compass, Lightbulb, MessageSquareText, MonitorSmartphone, Search, Users } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
+import ServiceQuestionLinks from '@/components/shared/ServiceQuestionLinks';
 import SEOHead from '@/components/shared/SEOHead';
 
 const cycle = ['Listen', 'Capture', 'Understand', 'Decide', 'Act', 'Measure', 'Learn', 'Improve'];
@@ -223,6 +224,8 @@ export default function AiWebsites() {
           </div>
         </section>
       </main>
+
+      <ServiceQuestionLinks servicePath="/ai-websites" />
 
       <SiteFooter />
     </div>
