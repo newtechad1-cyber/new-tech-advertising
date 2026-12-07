@@ -158,9 +158,9 @@ const LEGACY_PUBLIC_REDIRECTS = {
   '/knowledge/questions/how-do-i-test-an-ai-model-on-real-work': '/knowledge/questions/how-do-i-compare-ai-cost-with-business-value',
   // Former local landing pages that earned search impressions now continue to
   // the current service-area pages (Search Console review, Dec 7, 2026).
-  '/ContractorMarketingNorthIowa': '/north-iowa-southern-minnesota',
+  '/ContractorMarketingNorthIowa': '/hvac-marketing-north-iowa',
   '/SmallBusinessMarketingNorthIowa': '/north-iowa-southern-minnesota',
-  '/contractor-marketing-north-iowa': '/north-iowa-southern-minnesota',
+  '/contractor-marketing-north-iowa': '/hvac-marketing-north-iowa',
   '/small-business-marketing-north-iowa': '/north-iowa-southern-minnesota',
   '/website-rebuilds/mason-city-ia': '/mason-city-iowa',
   '/website-rebuilds/rochester-mn': '/north-iowa-southern-minnesota',

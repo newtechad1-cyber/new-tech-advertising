@@ -2,6 +2,7 @@ import { getKnowledgeQuestionBySlug } from "../data/knowledgeQuestions.js";
 import { getVideoWatchByPath } from "../data/videoSeo.js";
 import { APPLIANCE_OUTLET_CASE } from "../data/applianceOutletCase.js";
 import { LOCAL_SERVICE_PAGES } from "../data/localServicePages.js";
+import { CONTRACTOR_MARKETING_PAGE } from "../data/contractorMarketingPage.js";
 import { getCollectionBySlug, getLessonBySlug } from "../data/masterCurriculum.js";
 import { SEED_GROWTH_SHOW_EPISODES } from "../data/growthShowEpisodes.js";
 
@@ -337,12 +338,12 @@ const STATIC_SEO = {
   "/contractor-marketing-north-iowa": {
     title: "Contractor Marketing in Iowa & Southern Minnesota | NTA",
     description: "Practical contractor marketing for Iowa, North Iowa, and Southern Minnesota: local SEO, useful content, social media, and follow-up systems.",
-    canonical: "https://newtechadvertising.com/north-iowa-southern-minnesota",
+    canonical: "https://newtechadvertising.com/hvac-marketing-north-iowa",
     noIndex: true,
   },
   "/hvac-marketing-north-iowa": {
-    title: "HVAC Marketing in North Iowa | NTA",
-    description: "Help North Iowa HVAC businesses explain their work, improve local visibility, and build a more dependable path to customer inquiries.",
+    title: CONTRACTOR_MARKETING_PAGE.title,
+    description: CONTRACTOR_MARKETING_PAGE.description,
   },
   "/mason-city-iowa": {
     title: LOCAL_SERVICE_PAGES["/mason-city-iowa"].title,

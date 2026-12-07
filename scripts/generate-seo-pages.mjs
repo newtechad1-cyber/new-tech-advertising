@@ -26,6 +26,7 @@ import { resolveYouTubeThumbnail } from "../src/lib/videoThumbnail.js";
 import { getPublicJournalArchive } from "../src/lib/journalIssueIdentity.js";
 import { APPLIANCE_OUTLET_CASE } from "../src/data/applianceOutletCase.js";
 import { getLocalServicePage } from "../src/data/localServicePages.js";
+import { CONTRACTOR_MARKETING_PAGE } from "../src/data/contractorMarketingPage.js";
 import { SERVICE_QUESTION_LINKS } from "../src/data/serviceQuestionLinks.js";
 import { GET_FOUND_OFFER } from "../src/data/getFoundOffer.js";
 import { serviceAreaSchema } from "../src/config/serviceArea.js";
@@ -1591,6 +1592,53 @@ function localServiceStaticBody(pathname) {
     '</article></main>';
 }
 
+function contractorPageStaticBody(pathname) {
+  const page = CONTRACTOR_MARKETING_PAGE;
+  if (pathname !== page.path) return '';
+  const links = items => '<ul>' + items.map(item => '<li><a href="' + escapeHtml(item.href) + '"><strong>' + escapeHtml(item.name) + '</strong></a>: ' + escapeHtml(item.text) + '</li>').join('') + '</ul>';
+  return '<main data-prerendered="true" class="seo-shell"><article data-static-contractor-page="true">' +
+    '<p class="seo-kicker">' + escapeHtml(page.kicker) + '</p>' +
+    '<h1>' + escapeHtml(page.heading) + '</h1>' +
+    '<p>' + escapeHtml(page.question) + '</p>' +
+    page.intro.map((paragraph, index) => '<p' + (index === 0 ? ' class="speakable"' : '') + '>' + escapeHtml(paragraph) + '</p>').join('') +
+    '<nav aria-label="Contact NTA"><a href="/contact">Talk with Rick</a><a href="tel:6414208816">Call or text 641-420-8816</a></nav>' +
+    '<h2>' + escapeHtml(page.proofHeading) + '</h2>' + links(page.proof) +
+    '<h2>' + escapeHtml(page.checksHeading) + '</h2><ul>' + page.checks.map(check => '<li>' + escapeHtml(check) + '</li>').join('') + '</ul>' +
+    '<h2>' + escapeHtml(page.servicesHeading) + '</h2>' + links(page.services) +
+    '<h2>' + escapeHtml(page.teachHeading) + '</h2>' + page.teach.map(item => '<h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.text) + '</p>').join('') +
+    '<h2>Common questions</h2>' + page.faqs.map(faq => '<h3>' + escapeHtml(faq.question) + '</h3><p>' + escapeHtml(faq.answer) + '</p>').join('') +
+    '<nav aria-label="Next steps"><a href="/contact">Talk with Rick</a><a href="/free-audit">Get the free Business Gap Audit</a></nav>' +
+    '</article></main>';
+}
+
+function contractorPageSchemaMarkup(pathname, metadata) {
+  const page = CONTRACTOR_MARKETING_PAGE;
+  if (pathname !== page.path || metadata.noIndex) return '';
+  const canonical = metadata.canonical;
+  const schemas = [{
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': canonical + '#service',
+    name: page.heading,
+    serviceType: 'Marketing, websites and Google visibility for HVAC, plumbing and trades contractors',
+    description: metadata.description,
+    url: canonical,
+    provider: { '@id': SITE_ORIGIN + '/#organization' },
+    areaServed: serviceAreaSchema(),
+    audience: { '@type': 'Audience', audienceType: 'HVAC, plumbing and trades contractors' },
+  }, {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': canonical + '#faq',
+    mainEntity: page.faqs.map(faq => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  }];
+  return schemas.map((schema) => '<script type="application/ld+json" data-seo-static-contractor-page="true">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>').join('\n');
+}
+
 function localServiceSchemaMarkup(pathname, metadata) {
   const page = getLocalServicePage(pathname);
   if (!page || metadata.noIndex) return '';
@@ -1798,6 +1846,7 @@ function shellMarkup(metadata, pathname) {
     || approvedLessonStaticBody(pathname)
     || aiContentStaticBody(pathname, metadata)
     || localServiceStaticBody(pathname)
+    || contractorPageStaticBody(pathname)
     || servicePageStaticBody(pathname)
     || accessibilityStaticBody(pathname)
     || videoWatchStaticBody(pathname)
@@ -1878,7 +1927,7 @@ function renderHtml(template, metadata, pathname) {
     opportunitySchemaMarkup(pathname, metadata) + knowledgeQuestionSchemaMarkup(pathname, metadata) +
     aiContentSchemaMarkup(pathname, metadata) + videoSchemaMarkup(pathname) + bookSchemaMarkup(pathname) +
     caseStudySchemaMarkup(pathname, metadata) + servicePageSchemaMarkup(pathname, metadata) +
-    localServiceSchemaMarkup(pathname, metadata),
+    localServiceSchemaMarkup(pathname, metadata) + contractorPageSchemaMarkup(pathname, metadata),
     metadata.canonical
   );
   html = html.replace("</head>", criticalStyles + pageSchemas + '<meta property="og:image" content="' + NTA_SOCIAL_IMAGE_URL + '" />\n    <meta name="twitter:image" content="' + NTA_SOCIAL_IMAGE_URL + '" />\n    <meta name="twitter:card" content="summary_large_image" />\n    <meta name="robots" content="' + shell.robots + '" />\n    <meta property="og:title" content="' + shell.title + '" />\n    <meta property="og:description" content="' + shell.description + '" />\n    <meta property="og:url" content="' + shell.canonical + '" />\n  </head>');
@@ -2143,6 +2192,8 @@ function syncSearchRecoveryDates() {
     ['/', '2026-12-07'],
     // Get Found setup offer added to the AI Search Visibility page.
     ['/ai-seo', '2026-12-07'],
+    // HVAC page rebuilt as HVAC and contractor marketing with client proof.
+    ['/hvac-marketing-north-iowa', '2026-12-07'],
   ]);
   const seen = new Set();
   const xml = fs.readFileSync(sourceSitemap, 'utf8').replace(/<url>[\s\S]*?<\/url>/g, block => {

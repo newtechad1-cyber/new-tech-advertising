@@ -92,6 +92,23 @@ test('town pages exist only where NTA has named, confirmed clients', () => {
   assert.match(generator, /item\.href \?/, 'static HTML renders work items without a page as text');
 });
 
+test('HVAC page covers contractors with proof that matches the case studies', async () => {
+  const { CONTRACTOR_MARKETING_PAGE: page } = await import('../src/data/contractorMarketingPage.js');
+  const metadata = getSeoMetadata(page.path);
+  assert.equal(metadata.noIndex, false);
+  assert.equal(metadata.title, page.title);
+  assert.ok(page.title.length <= 60 && page.description.length <= 160);
+  assert.match(page.heading, /contractors/i);
+  const johnson = read('src/pages/CaseStudyJohnsonHeating.jsx');
+  for (const fact of ['309 calls', '58%', '+33%']) assert.ok(johnson.includes(fact), 'case study states ' + fact);
+  assert.match(page.proof[0].text, /309 calls, up 58%/);
+  assert.match(page.proof[0].text, /cannot isolate a single cause/);
+  assert.deepEqual(page.proof.map((item) => item.href), ['/case-studies/johnson-heating', '/case-studies/monson-plumbing']);
+  for (const link of [...page.proof, ...page.services]) assert.equal(getSeoMetadata(link.href).noIndex, false, link.href);
+  assert.match(read('src/pages/HVACMarketingNorthIowa.jsx'), /CONTRACTOR_MARKETING_PAGE/);
+  assert.equal(getSeoMetadata('/contractor-marketing-north-iowa').canonical, 'https://newtechadvertising.com/hvac-marketing-north-iowa');
+});
+
 test('the Google Business Profile link carries no map coordinates', () => {
   const url = NTA_SOCIAL_LINKS.googleBusiness.url;
   assert.equal(url, NTA_GOOGLE_BUSINESS_PROFILE_URL);
@@ -169,9 +186,9 @@ test('homepage FAQ answers stay in the HTML while collapsed', () => {
 test('former local landing pages continue to the current service-area pages', () => {
   const app = read('src/App.jsx');
   const moved = {
-    '/contractor-marketing-north-iowa': '/north-iowa-southern-minnesota',
+    '/contractor-marketing-north-iowa': '/hvac-marketing-north-iowa',
     '/small-business-marketing-north-iowa': '/north-iowa-southern-minnesota',
-    '/ContractorMarketingNorthIowa': '/north-iowa-southern-minnesota',
+    '/ContractorMarketingNorthIowa': '/hvac-marketing-north-iowa',
     '/website-rebuilds/mason-city-ia': '/mason-city-iowa',
     '/website-rebuilds/rochester-mn': '/north-iowa-southern-minnesota',
     '/website-rebuilds/austin-mn': '/north-iowa-southern-minnesota',
