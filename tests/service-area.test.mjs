@@ -83,6 +83,9 @@ test('town pages exist only where NTA has named, confirmed clients', () => {
     assert.ok(read('src/components/marketing/SiteFooter.jsx').includes(`<Link to="${route}"`), route + ' is linked from the footer');
     assert.ok(LOCAL_SERVICE_PAGES['/north-iowa-southern-minnesota'].townLinks.some((town) => town.href === route), route + ' is linked from the regional page');
   }
+  const clearLakeWork = LOCAL_SERVICE_PAGES['/clear-lake-iowa'].work;
+  assert.ok(clearLakeWork.some((item) => item.name.startsWith('Monson Plumbing') && /Clear Lake/.test(item.text)), 'Clear Lake page names Monson as a Clear Lake client');
+  assert.equal(new Set(clearLakeWork.map((item) => item.name)).size, clearLakeWork.length, 'no client listed twice');
   const names = NTA_REGIONAL_SERVICE_AREA.map(({ name }) => name);
   assert.ok(names.includes('Fort Dodge') && names.includes('Webster City'));
   const generator = read('scripts/generate-seo-pages.mjs');
