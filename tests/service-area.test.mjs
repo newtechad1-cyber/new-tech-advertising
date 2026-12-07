@@ -71,6 +71,24 @@ test('the business publishes a city and service area, never a street address', (
   }
 });
 
+test('town pages exist only where NTA has named, confirmed clients', () => {
+  const towns = {
+    '/clear-lake-iowa': "Papa Everett's Pizza",
+    '/fort-dodge-iowa': 'Club Fitness, Fort Dodge',
+  };
+  for (const [route, client] of Object.entries(towns)) {
+    const page = LOCAL_SERVICE_PAGES[route];
+    assert.ok(page, route + ' must exist');
+    assert.equal(page.work[0].name, client, route + ' leads with its own client');
+    assert.ok(read('src/components/marketing/SiteFooter.jsx').includes(`<Link to="${route}"`), route + ' is linked from the footer');
+    assert.ok(LOCAL_SERVICE_PAGES['/north-iowa-southern-minnesota'].townLinks.some((town) => town.href === route), route + ' is linked from the regional page');
+  }
+  const names = NTA_REGIONAL_SERVICE_AREA.map(({ name }) => name);
+  assert.ok(names.includes('Fort Dodge') && names.includes('Webster City'));
+  const generator = read('scripts/generate-seo-pages.mjs');
+  assert.match(generator, /item\.href \?/, 'static HTML renders work items without a page as text');
+});
+
 test('the Google Business Profile link carries no map coordinates', () => {
   const url = NTA_SOCIAL_LINKS.googleBusiness.url;
   assert.equal(url, NTA_GOOGLE_BUSINESS_PROFILE_URL);
@@ -231,22 +249,4 @@ test('the sitewide footer links to the local pages and not to hidden service add
   for (const retired of ['/services/website-rebuilds', '/services/social-media-management', '/local-visibility']) {
     assert.ok(!footer.includes(`to="${retired}"`), 'footer still links to ' + retired);
   }
-});
-
-test('town pages exist only where NTA has named, confirmed clients', () => {
-  const towns = {
-    '/clear-lake-iowa': "Papa Everett's Pizza",
-    '/fort-dodge-iowa': 'Club Fitness, Fort Dodge',
-  };
-  for (const [route, client] of Object.entries(towns)) {
-    const page = LOCAL_SERVICE_PAGES[route];
-    assert.ok(page, route + ' must exist');
-    assert.equal(page.work[0].name, client, route + ' leads with its own client');
-    assert.ok(read('src/components/marketing/SiteFooter.jsx').includes(`<Link to="${route}"`), route + ' is linked from the footer');
-    assert.ok(LOCAL_SERVICE_PAGES['/north-iowa-southern-minnesota'].townLinks.some((town) => town.href === route), route + ' is linked from the regional page');
-  }
-  const names = NTA_REGIONAL_SERVICE_AREA.map(({ name }) => name);
-  assert.ok(names.includes('Fort Dodge') && names.includes('Webster City'));
-  const generator = read('scripts/generate-seo-pages.mjs');
-  assert.match(generator, /item\.href \?/, 'static HTML renders work items without a page as text');
 });
