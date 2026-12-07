@@ -201,6 +201,8 @@ export const knowledgeQuestions = [
   {
     group: 'marketing-decisions',
     slug: 'how-much-should-a-small-business-spend-on-marketing',
+    publishedDate: '2026-09-11',
+    updatedDate: '2026-12-07',
     question: 'How much should a small business spend on marketing?',
     seoTitle: 'How Much Should a Small Business Spend on Marketing? | NTA',
     description: 'There is no honest universal marketing budget. Start with an amount you can sustain and use it to build a stronger foundation.',
@@ -265,6 +267,8 @@ export const knowledgeQuestions = [
   {
     group: 'trust-and-visibility',
     slug: 'why-isnt-my-website-generating-leads',
+    publishedDate: '2026-09-11',
+    updatedDate: '2026-12-07',
     question: 'Why isn’t my website generating leads?',
     seoTitle: 'Why Isn’t My Website Generating Leads? | NTA',
     description: 'A website may need stronger visibility, clarity, proof, a clear next action, or better follow-up—not simply a new design.',
@@ -274,7 +278,7 @@ export const knowledgeQuestions = [
     resources: [
       { title: 'Why a Small Business Website Is More Than a Brochure', path: '/knowledge/what-is-digital-trust/your-website-is-no-longer-just-a-website' },
       { title: 'Why Customers Trust What They Can Understand', path: '/knowledge/how-customers-decide-who-to-trust/people-trust-what-they-can-understand' },
-      { title: 'AI Website Rebuilds for Small Business', path: '/services/website-rebuilds' }
+      { title: 'AI Website Rebuilds for Small Business', path: '/ai-websites' }
     ],
     relatedQuestionSlugs: ['how-do-i-build-customer-trust', 'how-do-i-market-a-local-service-business', 'is-social-media-enough-for-a-small-business']
   },
@@ -297,6 +301,8 @@ export const knowledgeQuestions = [
   {
     group: 'trust-and-visibility',
     slug: 'how-do-i-market-a-local-service-business',
+    publishedDate: '2026-09-11',
+    updatedDate: '2026-12-07',
     question: 'How do I market a local service business?',
     seoTitle: 'How Do I Market a Local Service Business? | NTA',
     description: 'Help local customers find, understand, trust, and contact your service business with accurate information, proof, and follow-up.',
@@ -304,7 +310,7 @@ export const knowledgeQuestions = [
     context: 'Local customers are often looking for a business they can understand and trust quickly. Clear service information, consistent local details, real proof, and a good response after the inquiry work together.',
     nextStep: 'Check the information a local customer sees first: Google, your website, and recent reviews. Make sure all three tell the same clear story about what you do and where you work.',
     resources: [
-      { title: 'Local Business Marketing', path: '/local-business-marketing' },
+      { title: 'Local marketing in Mason City and North Iowa', path: '/mason-city-iowa' },
       { title: 'What Is Digital Trust for a Small Business?', path: '/knowledge/what-is-digital-trust/what-is-digital-trust' },
       { title: 'Why Traditional Marketing Is No Longer Enough for Small Business', path: '/knowledge/what-is-digital-trust/why-traditional-marketing-is-no-longer-enough' }
     ],
@@ -313,6 +319,8 @@ export const knowledgeQuestions = [
   {
     group: 'trust-and-visibility',
     slug: 'is-social-media-enough-for-a-small-business',
+    publishedDate: '2026-09-11',
+    updatedDate: '2026-12-07',
     question: 'Is social media enough for a small business?',
     seoTitle: 'Is Social Media Enough for a Small Business? | NTA',
     description: 'Social media can help a business earn attention, but it should connect to a clear website, local visibility, proof, and follow-up.',
@@ -320,9 +328,9 @@ export const knowledgeQuestions = [
     context: 'Social media is useful when it helps people keep seeing the business and gives them a reason to learn more. It should be a doorway into a clearer system, not the only place the business exists online.',
     nextStep: 'Look at the last few posts. If someone is interested, can they quickly find the service details, proof, and next step they need somewhere you control?',
     resources: [
-      { title: 'Social Media Marketing in Iowa and Southern Minnesota', path: '/services/social-media-management' },
+      { title: 'Social Media Marketing in Iowa and Southern Minnesota', path: '/ai-social-media' },
       { title: 'Why a Small Business Website Is More Than a Brochure', path: '/knowledge/what-is-digital-trust/your-website-is-no-longer-just-a-website' },
-      { title: 'Local Business Marketing', path: '/local-business-marketing' }
+      { title: 'Local marketing in Mason City and North Iowa', path: '/mason-city-iowa' }
     ],
     relatedQuestionSlugs: ['how-do-i-market-a-local-service-business', 'why-isnt-my-website-generating-leads', 'how-do-i-build-customer-trust']
   },
@@ -408,7 +416,7 @@ export const knowledgeQuestions = [
     resources: [
       { title: 'Why a Small Business Website Is More Than a Brochure', path: '/knowledge/what-is-digital-trust/your-website-is-no-longer-just-a-website' },
       { title: 'Why Customer Evidence Matters More Than Marketing Claims', path: '/knowledge/how-customers-decide-who-to-trust/customers-trust-evidence-more-than-claims' },
-      { title: 'Local Business Marketing', path: '/local-business-marketing' }
+      { title: 'Local marketing in Mason City and North Iowa', path: '/mason-city-iowa' }
     ],
     relatedQuestionSlugs: ['how-can-ai-help-market-my-small-business', 'why-isnt-my-website-generating-leads', 'how-can-ai-help-with-customer-follow-up']
   },
@@ -444,7 +452,7 @@ export const knowledgeQuestions = [
     resources: [
       { title: 'Why a Small Business Website Is More Than a Brochure', path: '/knowledge/what-is-digital-trust/your-website-is-no-longer-just-a-website' },
       { title: 'Start With the Work, Not the Tool', path: '/knowledge/ai-foundations/start-with-the-work-not-the-tool' },
-      { title: 'Social Media Marketing', path: '/services/social-media-management' }
+      { title: 'Social Media Marketing', path: '/ai-social-media' }
     ],
     relatedQuestionSlugs: ['how-can-ai-help-market-my-small-business', 'is-social-media-enough-for-a-small-business', 'how-can-ai-help-me-get-more-customers']
   },
@@ -468,7 +476,7 @@ export const knowledgeQuestions = [
     group: 'trust-and-visibility',
     slug: 'how-can-my-business-show-up-in-chatgpt-and-ai-search',
     publishedDate: '2026-09-11',
-    updatedDate: '2026-12-05',
+    updatedDate: '2026-12-07',
     question: 'How can my business show up in ChatGPT and AI search?',
     seoTitle: 'How Can My Business Show Up in ChatGPT and AI Search? | NTA',
     description: 'Help AI search systems understand a business with accurate, specific, consistent, and useful information across the website and public web—without chasing guarantees.',
