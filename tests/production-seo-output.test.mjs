@@ -169,7 +169,9 @@ test('question-first knowledge resources are in every intentional discovery surf
   assert.match(llms, /How can AI help my small business\?/);
 
   const homepage = readOutputForRoute('/');
-  assert.match(homepage, /<h1>What are you trying to figure out in your business\?<\/h1>/);
+  assert.match(homepage, /<h1 class="seo-kicker">Practical AI, websites and local marketing for small businesses in Mason City, North Iowa and Southern Minnesota<\/h1>/);
+  assert.match(homepage, /<p class="seo-lead">What are you trying to figure out in your business\?<\/p>/);
+  assert.equal((homepage.match(/<h1[\s>]/g) || []).length, 1, 'Homepage has exactly one H1');
   assert.match(homepage, /<a href="\/growth-guide">Your Digital Growth Guide™<\/a>/);
 
   const answerPage = readOutputForRoute('/knowledge/questions/how-can-a-small-business-use-ai');

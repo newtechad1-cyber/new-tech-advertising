@@ -40,15 +40,85 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Organization",
+            "@type": [
+              "Organization",
+              "ProfessionalService"
+            ],
             "@id": "https://newtechadvertising.com/#organization",
             "name": "New Tech Advertising",
+            "alternateName": "NTA",
             "url": "https://newtechadvertising.com/",
             "logo": "https://media.base44.com/images/public/691f41a18de4a7f498c8f884/b2db6d82d_favicon_192x192.png",
-            "description": "New Tech Advertising is a practical AI education and Digital Growth Office partner for small-business owners. NTA helps owners connect people, business knowledge, visibility, follow-up, websites, marketing, and useful AI around what the business actually needs.",
+            "description": "New Tech Advertising helps small businesses in Mason City, North Iowa and Southern Minnesota with websites, local search and AI search visibility, social media, video, and practical AI education.",
             "foundingDate": "2012",
             "email": "info@newtechadvertising.com",
             "telephone": "+1-641-420-8816",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Mason City",
+              "addressRegion": "IA",
+              "postalCode": "50401",
+              "addressCountry": "US"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Mason City, IA"
+              },
+              {
+                "@type": "City",
+                "name": "Clear Lake, IA"
+              },
+              {
+                "@type": "City",
+                "name": "Charles City, IA"
+              },
+              {
+                "@type": "City",
+                "name": "Garner, IA"
+              },
+              {
+                "@type": "City",
+                "name": "Forest City, IA"
+              },
+              {
+                "@type": "City",
+                "name": "Hampton, IA"
+              },
+              {
+                "@type": "City",
+                "name": "Northwood, IA"
+              },
+              {
+                "@type": "City",
+                "name": "Osage, IA"
+              },
+              {
+                "@type": "City",
+                "name": "Waverly, IA"
+              },
+              {
+                "@type": "City",
+                "name": "Albert Lea, MN"
+              },
+              {
+                "@type": "City",
+                "name": "Austin, MN"
+              },
+              {
+                "@type": "City",
+                "name": "Rochester, MN"
+              },
+              {
+                "@type": "AdministrativeArea",
+                "name": "North Iowa"
+              },
+              {
+                "@type": "AdministrativeArea",
+                "name": "Southern Minnesota"
+              }
+            ],
+            "hasMap": "https://www.google.com/maps?cid=2018403032397235359",
             "founder": {
               "@id": "https://newtechadvertising.com/#rick-hesse"
             },

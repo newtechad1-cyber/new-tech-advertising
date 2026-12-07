@@ -76,7 +76,7 @@ export default function AIPolicy() {
               <p className="mb-2">Please contact us at:</p>
               <ul className="list-none space-y-2">
                 <li><strong>Email:</strong> <a href="mailto:info@newtechadvertising.com" className="text-blue-400 hover:text-blue-300">info@newtechadvertising.com</a></li>
-                <li><strong>Mailing Address:</strong> 102 26th Street SW Mason City IA 50401</li>
+                <li><strong>Phone:</strong> <a href="tel:6414208816" className="text-blue-400 hover:text-blue-300">641-420-8816</a> (Mason City, Iowa)</li>
               </ul>
             </section>
           </div>

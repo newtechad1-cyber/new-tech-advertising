@@ -92,17 +92,7 @@ export default function PlumbingMarketing() {
           "@type": "Service",
           "serviceType": "Plumbing Marketing",
           "provider": {
-            "@type": "Organization",
-            "name": "New Tech Advertising",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "15 E State St, Suite 201",
-              "addressLocality": "Mason City",
-              "addressRegion": "IA",
-              "postalCode": "50401",
-              "addressCountry": "US"
-            },
-            "telephone": "641-420-8816"
+            "@id": "https://newtechadvertising.com/#organization"
           },
           "areaServed": [
             { "@type": "City", "name": "Mason City", "addressRegion": "IA" },

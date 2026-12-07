@@ -325,6 +325,8 @@ export const ROUTE_OVERRIDES = {
   '/social-media-content-system':'public',
   '/ai-video-marketing':         'public',
   '/hvac-marketing-north-iowa':  'public',
+  '/mason-city-iowa':            'public',
+  '/north-iowa-southern-minnesota': 'public',
   '/contractor-marketing-north-iowa': 'public',
   '/small-business-marketing-north-iowa': 'public',
   '/small-businesses-nationwide': 'public',

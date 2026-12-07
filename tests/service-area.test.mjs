@@ -1,0 +1,142 @@
+// Local search identity: NTA is a home-based service-area business in Mason City,
+// Iowa. These checks keep the business described one way everywhere, keep the
+// owner's home address unpublished, and keep the local pages discoverable.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import test from 'node:test';
+
+import {
+  NTA_BUSINESS_NAME,
+  NTA_GOOGLE_BUSINESS_PROFILE_URL,
+  NTA_LOCAL_SERVICE_AREA,
+  NTA_REGIONAL_SERVICE_AREA,
+  baseAddressSchema,
+  serviceAreaSchema,
+} from '../src/config/serviceArea.js';
+import { NTA_SOCIAL_LINKS } from '../src/config/socialLinks.js';
+import { LOCAL_SERVICE_PAGES } from '../src/data/localServicePages.js';
+import { getSeoMetadata } from '../src/config/seoMetadata.js';
+import { classifyRoute } from '../src/config/routeGovernance.js';
+
+const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+
+function walk(dir, out = []) {
+  for (const entry of fs.readdirSync(new URL('../' + dir, import.meta.url), { withFileTypes: true })) {
+    const child = dir + '/' + entry.name;
+    if (entry.isDirectory()) walk(child, out);
+    else if (/\.(jsx?|mjs|ts|tsx|html|json|txt|xml)$/.test(entry.name)) out.push(child);
+  }
+  return out;
+}
+
+function staticOrganization() {
+  const html = read('index.html');
+  const json = html.match(/<script type="application\/ld\+json" data-seo-site-schema="true">([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(json, 'index.html must keep its static site graph');
+  const organization = JSON.parse(json)['@graph'].find((node) => node['@id'] === 'https://newtechadvertising.com/#organization');
+  assert.ok(organization, 'index.html must define the organization');
+  return organization;
+}
+
+test('static and runtime organization schema describe the same service-area business', () => {
+  const organization = staticOrganization();
+  assert.equal(organization.name, NTA_BUSINESS_NAME);
+  assert.deepEqual(organization['@type'], ['Organization', 'ProfessionalService']);
+  assert.deepEqual(organization.address, baseAddressSchema());
+  assert.deepEqual(organization.areaServed, serviceAreaSchema());
+  assert.equal(organization.hasMap, NTA_GOOGLE_BUSINESS_PROFILE_URL);
+
+  const seoHead = read('src/components/shared/SEOHead.jsx');
+  assert.match(seoHead, /"@type": \["Organization", "ProfessionalService"\]/);
+  assert.match(seoHead, /"name": SITE_NAME,/);
+  assert.match(seoHead, /"address": baseAddressSchema\(\)/);
+  assert.match(seoHead, /"areaServed": serviceAreaSchema\(\)/);
+  assert.doesNotMatch(seoHead, /New Tech Advertising \(NTA\)/);
+});
+
+test('the business publishes a city and service area, never a street address', () => {
+  assert.equal(baseAddressSchema().streetAddress, undefined);
+  assert.equal(staticOrganization().address.streetAddress, undefined);
+  const files = [...walk('src'), ...walk('public'), 'index.html']
+    // Fictional demo restaurants carry their own invented addresses.
+    .filter((file) => !file.includes('restaurant-demo') && !file.endsWith('RestaurantDemoMexican.jsx'));
+  for (const file of files) {
+    const text = read(file);
+    assert.doesNotMatch(text, /26th St(reet)? SW/i, file + ' must not publish the home address');
+    assert.doesNotMatch(text, /15 E State St/i, file + ' must not publish an outdated address');
+  }
+});
+
+test('the Google Business Profile link carries no map coordinates', () => {
+  const url = NTA_SOCIAL_LINKS.googleBusiness.url;
+  assert.equal(url, NTA_GOOGLE_BUSINESS_PROFILE_URL);
+  assert.match(url, /[?&]cid=\d+$/);
+  assert.doesNotMatch(url, /@-?\d+\.\d+,-?\d+\.\d+/);
+});
+
+test('local and regional service areas are distinct and Mason City comes first', () => {
+  assert.equal(NTA_LOCAL_SERVICE_AREA[0].name, 'Mason City');
+  const local = new Set(NTA_LOCAL_SERVICE_AREA.map((area) => area.name));
+  for (const area of NTA_REGIONAL_SERVICE_AREA) assert.ok(!local.has(area.name), area.name);
+  assert.ok(NTA_REGIONAL_SERVICE_AREA.some((area) => area.region === 'MN'));
+});
+
+test('local service pages are routed, public, indexable and in every discovery index', () => {
+  const registry = read('src/pages.config.js');
+  const sitemap = read('public/sitemap.xml');
+  const aiSitemap = JSON.parse(read('public/ai-sitemap.json'));
+  const llms = read('public/llms.txt');
+  for (const [route, page] of Object.entries(LOCAL_SERVICE_PAGES)) {
+    const canonical = 'https://newtechadvertising.com' + route;
+    assert.ok(registry.includes(`'${route.slice(1)}':`), route + ' must be registered');
+    assert.equal(classifyRoute(route), 'public', route);
+    const metadata = getSeoMetadata(route);
+    assert.equal(metadata.noIndex, false, route);
+    assert.equal(metadata.canonical, canonical, route);
+    assert.equal(metadata.title, page.title, route);
+    assert.ok(page.title.length <= 60, route + ' title fits a search result');
+    assert.ok(page.description.length <= 160, route + ' description fits a search result');
+    assert.ok(sitemap.includes('<loc>' + canonical + '</loc>'), route);
+    assert.ok(aiSitemap.publicPages.some((item) => item.canonicalUrl === canonical), route);
+    assert.ok(llms.includes('(' + canonical + ')'), route);
+    assert.ok(page.faqs.length > 0 && page.services.length > 0 && page.work.length > 0, route);
+    for (const link of [...page.services, ...page.work, page.areaLink]) {
+      assert.equal(getSeoMetadata(link.href).noIndex, false, route + ' links to an indexable page: ' + link.href);
+    }
+  }
+});
+
+test('local client case studies are indexable and listed', () => {
+  const sitemap = read('public/sitemap.xml');
+  for (const route of ['/case-studies/monson-plumbing', '/case-studies/johnson-heating']) {
+    assert.equal(getSeoMetadata(route).noIndex, false, route);
+    assert.ok(sitemap.includes('<loc>https://newtechadvertising.com' + route + '</loc>'), route);
+  }
+});
+
+test('llms.txt does not point AI crawlers at pages hidden from search', () => {
+  const llms = read('public/llms.txt');
+  for (const match of llms.matchAll(/\]\((https:\/\/newtechadvertising\.com[^)]*)\)/g)) {
+    const pathname = new URL(match[1]).pathname.replace(/\/$/, '') || '/';
+    // Static .html views are listed deliberately for non-JavaScript crawlers.
+    if (pathname.endsWith('.html')) continue;
+    assert.equal(getSeoMetadata(pathname).noIndex, false, pathname);
+  }
+});
+
+test('homepage H1 names the services and area while keeping the question-first opening', () => {
+  const hero = read('src/components/home-conversion/HeroSection.jsx');
+  const h1 = hero.match(/<h1[^>]*>([^<]+)<\/h1>/)?.[1];
+  assert.ok(h1);
+  for (const phrase of ['websites', 'Mason City', 'North Iowa']) assert.ok(h1.includes(phrase), phrase);
+  assert.equal((hero.match(/<h1[\s>]/g) || []).length, 1);
+  assert.match(hero, />What are you trying to figure out in your business\?</);
+});
+
+test('homepage FAQ answers stay in the HTML while collapsed', () => {
+  const faq = read('src/components/home-conversion/FAQSection.jsx');
+  const accordion = read('src/components/ui/accordion.jsx');
+  assert.match(faq, /<AccordionContent forceMount/);
+  assert.match(accordion, /props\.forceMount && "data-\[state=closed\]:hidden"/);
+  assert.match(read('scripts/generate-seo-pages.mjs'), /readHomepageFaqs\(\)\.map/);
+});

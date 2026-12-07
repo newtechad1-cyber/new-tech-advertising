@@ -19,8 +19,8 @@ export default function Home() {
   return (
     <div className="bg-slate-950 min-h-screen">
       <SEOHead
-        title="Practical AI for Small Business | Digital Growth Office | NTA"
-        description="New Tech Advertising helps small-business owners understand practical AI, preserve business knowledge, improve visibility and follow-up, and connect useful work through a Digital Growth Office."
+        title="Practical AI, Websites & Marketing in Mason City, IA | NTA"
+        description="New Tech Advertising helps small businesses in Mason City, North Iowa and Southern Minnesota with websites, local search, social media, video and practical AI."
         faqs={HOMEPAGE_FAQS}
         learningData={{
           name: 'Practical AI and Digital Growth for Small Business',
