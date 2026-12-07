@@ -1,3 +1,5 @@
+import { NTA_GOOGLE_BUSINESS_PROFILE_URL } from './serviceArea.js';
+
 export const NTA_SOCIAL_LINKS = {
   facebook: {
     label: 'Facebook',
@@ -13,7 +15,7 @@ export const NTA_SOCIAL_LINKS = {
   },
   googleBusiness: {
     label: 'Google Business Profile',
-    url: 'https://www.google.com/maps/place/New+Tech+Advertising+-+AI+Marketing+Agency/@44.879956,-93.3614534,6z/data=!3m1!4b1!4m6!3m5!1s0x87f1a9d9290e5555:0x1c02cedd2f9bc49f!8m2!3d44.879956!4d-93.3614534!16s%2Fg%2F11ghr024px?entry=ttu&g_ep=EgoyMDI2MDgxMi4wIKXMDSoASAFQAw%3D%3D',
+    url: NTA_GOOGLE_BUSINESS_PROFILE_URL,
   },
   youtube: {
     label: 'YouTube',

@@ -7,6 +7,7 @@ import { BOOK_PAGES, getBookByPath, bookSchemaFor } from "../src/data/bookSeo.js
 import { VIDEO_WATCH_PAGES, getVideoWatchById, getVideoWatchByPath, videoSchemaFor, getVideoPublicationTimestamp } from "../src/data/videoSeo.js";
 import { READ_WATCH_TOPICS, VIDEO_WORK_EXAMPLES, readingForVideo, videoWatchPath } from "../src/data/videoLearningConnections.js";
 import path from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { getSeoMetadata } from "../src/config/seoMetadata.js";
 import { NTA_SOCIAL_IMAGE_URL } from "../src/config/brandAssets.js";
@@ -24,6 +25,8 @@ import { ANSWER_TOPICS, ANSWER_FINDER_CONTENT_DATE, ANSWER_FINDER_ENTRY_PAGES, A
 import { resolveYouTubeThumbnail } from "../src/lib/videoThumbnail.js";
 import { getPublicJournalArchive } from "../src/lib/journalIssueIdentity.js";
 import { APPLIANCE_OUTLET_CASE } from "../src/data/applianceOutletCase.js";
+import { getLocalServicePage } from "../src/data/localServicePages.js";
+import { serviceAreaSchema } from "../src/config/serviceArea.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
@@ -761,6 +764,18 @@ function journalStaticBody(pathname) {
   </main>`;
 }
 
+// The homepage FAQ lives as a plain data literal in FAQSection.jsx (the same
+// literal tests/homepage-business-audiences.test.mjs inspects). Read it without
+// executing any imports so crawlers get the same answers visitors can open.
+function readHomepageFaqs() {
+  const source = fs.readFileSync(path.join(root, "src", "components", "home-conversion", "FAQSection.jsx"), "utf8");
+  const literal = source.match(/export const HOMEPAGE_FAQS\s*=\s*(\[[\s\S]*?\n\s*\]);/)?.[1];
+  if (!literal) throw new Error("HOMEPAGE_FAQS literal not found in FAQSection.jsx");
+  const faqs = vm.runInNewContext("(" + literal + ")", {}, { timeout: 1000 });
+  if (!Array.isArray(faqs) || !faqs.length) throw new Error("HOMEPAGE_FAQS must be a nonempty array");
+  return faqs;
+}
+
 function homeStaticBody(pathname) {
   if (pathname !== "/") return "";
 
@@ -784,8 +799,8 @@ function homeStaticBody(pathname) {
 
   return `<main data-prerendered="true" class="seo-shell">
     <article>
-      <p class="seo-kicker">Practical AI and business guidance for small business</p>
-      <h1>What are you trying to figure out in your business?</h1>
+      <h1 class="seo-kicker">Practical AI, websites and local marketing for small businesses in Mason City, North Iowa and Southern Minnesota</h1>
+      <p class="seo-lead">What are you trying to figure out in your business?</p>
       <p class="speakable">Start with the question, frustration, or opportunity already on your mind. You do not need to know which tool, service, or technology to ask for first.</p>
       <p>New Tech Advertising helps small-business owners understand practical AI, improve visibility, connect useful business knowledge, and turn the right ideas into working improvements.</p>
       <nav aria-label="Start a conversation"><a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/contact">Talk with Rick</a></nav>
@@ -803,6 +818,8 @@ function homeStaticBody(pathname) {
       <p><a href="/case-studies">Explore case studies</a> · <a href="/work-with-nta">See how NTA works</a></p>
       <h2>My mission</h2>
       <blockquote><p>My mission is to help everyday people and small-business owners understand AI—to clear up the confusion, make it less intimidating, and help them see where it can be useful in their own lives. I want people to have a place to ask their questions and get explanations they can understand, without pressure, judgment, or hype.</p><footer>— Rick Hesse</footer></blockquote>
+      <h2>Frequently asked questions</h2>
+      ${readHomepageFaqs().map(faq => '<h3>' + escapeHtml(faq.question) + '</h3><p>' + escapeHtml(faq.answer) + '</p>').join("")}
       <h2>Start with the question you have. We’ll go from there.</h2>
       <p>You can explore the site, ask Your Digital Growth Guide™ to help you think something through, or start a conversation with Rick when that feels useful.</p>
       <nav aria-label="Homepage next steps"><a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/contact">Talk with Rick</a> · <a href="/knowledge">Knowledge Library</a></nav>
@@ -1529,6 +1546,53 @@ function servicePageSchemaMarkup(pathname, metadata) {
   return schemas.map((schema) => '<script type="application/ld+json" data-seo-static-service="true">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>').join('\n');
 }
 
+function localServiceStaticBody(pathname) {
+  const page = getLocalServicePage(pathname);
+  if (!page) return '';
+  const links = items => '<ul>' + items.map(item => '<li><a href="' + escapeHtml(item.href) + '"><strong>' + escapeHtml(item.name) + '</strong></a>: ' + escapeHtml(item.text) + '</li>').join('') + '</ul>';
+  return '<main data-prerendered="true" class="seo-shell"><article data-static-local-service="true">' +
+    '<p class="seo-kicker">' + escapeHtml(page.kicker) + '</p>' +
+    '<h1>' + escapeHtml(page.heading) + '</h1>' +
+    page.intro.map((paragraph, index) => '<p' + (index === 0 ? ' class="speakable"' : '') + '>' + escapeHtml(paragraph) + '</p>').join('') +
+    '<nav aria-label="Contact NTA"><a href="/contact">Talk with Rick</a><a href="tel:6414208816">Call or text 641-420-8816</a></nav>' +
+    '<h2>' + escapeHtml(page.servicesHeading) + '</h2>' + links(page.services) +
+    '<h2>' + escapeHtml(page.workHeading) + '</h2>' + links(page.work) +
+    '<h2>' + escapeHtml(page.areaHeading) + '</h2><p>' + escapeHtml(page.areaText) + '</p>' +
+    '<p><a href="' + escapeHtml(page.areaLink.href) + '">' + escapeHtml(page.areaLink.label) + '</a></p>' +
+    '<h2>Common questions</h2>' + page.faqs.map(faq => '<h3>' + escapeHtml(faq.question) + '</h3><p>' + escapeHtml(faq.answer) + '</p>').join('') +
+    '<h2>Start with one business question.</h2><p>A free, 30-minute conversation with Rick focuses on what deserves attention first. If paid work would help, the scope and price are agreed before it begins.</p>' +
+    '<nav aria-label="Next steps"><a href="/contact">Talk with Rick</a><a href="/free-audit">Get the free Business Gap Audit</a></nav>' +
+    '</article></main>';
+}
+
+function localServiceSchemaMarkup(pathname, metadata) {
+  const page = getLocalServicePage(pathname);
+  if (!page || metadata.noIndex) return '';
+  const canonical = metadata.canonical;
+  const schemas = [{
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': canonical + '#service',
+    name: page.heading,
+    serviceType: 'Small-business websites, local marketing and practical AI',
+    description: metadata.description,
+    url: canonical,
+    provider: { '@id': SITE_ORIGIN + '/#organization' },
+    areaServed: serviceAreaSchema(),
+    audience: { '@type': 'Audience', audienceType: 'Small-business owners' },
+  }, {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': canonical + '#faq',
+    mainEntity: page.faqs.map(faq => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  }];
+  return schemas.map((schema) => '<script type="application/ld+json" data-seo-static-local-service="true">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>').join('\n');
+}
+
 function accessibilityStaticBody(pathname) {
   const content = {
     '/accessible-websites': {
@@ -1696,6 +1760,7 @@ function shellMarkup(metadata, pathname) {
     || authorityPageStaticBody(pathname)
     || approvedLessonStaticBody(pathname)
     || aiContentStaticBody(pathname, metadata)
+    || localServiceStaticBody(pathname)
     || servicePageStaticBody(pathname)
     || accessibilityStaticBody(pathname)
     || videoWatchStaticBody(pathname)
@@ -1749,8 +1814,11 @@ function renderHtml(template, metadata, pathname) {
     .seo-shell { box-sizing: border-box; min-height: 100vh; padding: clamp(1rem, 6vw, 4rem) 1.25rem; display: flex; justify-content: center; background: radial-gradient(ellipse at top right, rgb(37 99 235 / 0.25), transparent 52%), linear-gradient(135deg, #0f172a, #020617); color: #e2e8f0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     .seo-shell article { box-sizing: border-box; width: min(100%, 760px); padding: clamp(1.25rem, 4vw, 3rem); border: 1px solid rgb(103 232 249 / 0.2); border-top: 4px solid #22d3ee; border-radius: 1.5rem; background: rgb(15 23 42 / 0.94); box-shadow: 0 20px 50px rgb(2 6 23 / 0.45); }
     .seo-kicker { margin: 0 0 0.75rem; color: #67e8f9; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+    .seo-shell .seo-lead { margin: 0; color: #f8fafc; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
     .seo-shell h1 { margin: 0; color: #f8fafc; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.08; letter-spacing: -0.03em; }
+    .seo-shell h1.seo-kicker { margin: 0 0 0.75rem; color: #67e8f9; font-size: 0.75rem; line-height: 1.5; letter-spacing: 0.14em; }
     .seo-shell h2 { margin: 2rem 0 0.5rem; color: #f1f5f9; font-size: 1.25rem; line-height: 1.2; }
+    .seo-shell h3 { margin: 1.25rem 0 0.25rem; color: #e2e8f0; font-size: 1.05rem; line-height: 1.3; }
     .seo-shell p { margin: 0.85rem 0; color: #cbd5e1; font-size: 1rem; line-height: 1.7; }
     .seo-shell a { color: #67e8f9; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .seo-shell nav { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; margin-top: 0.75rem; }
@@ -1772,7 +1840,8 @@ function renderHtml(template, metadata, pathname) {
   const pageSchemas = pageSchemaMarkup(
     opportunitySchemaMarkup(pathname, metadata) + knowledgeQuestionSchemaMarkup(pathname, metadata) +
     aiContentSchemaMarkup(pathname, metadata) + videoSchemaMarkup(pathname) + bookSchemaMarkup(pathname) +
-    caseStudySchemaMarkup(pathname, metadata) + servicePageSchemaMarkup(pathname, metadata),
+    caseStudySchemaMarkup(pathname, metadata) + servicePageSchemaMarkup(pathname, metadata) +
+    localServiceSchemaMarkup(pathname, metadata),
     metadata.canonical
   );
   html = html.replace("</head>", criticalStyles + pageSchemas + '<meta property="og:image" content="' + NTA_SOCIAL_IMAGE_URL + '" />\n    <meta name="twitter:image" content="' + NTA_SOCIAL_IMAGE_URL + '" />\n    <meta name="twitter:card" content="summary_large_image" />\n    <meta name="robots" content="' + shell.robots + '" />\n    <meta property="og:title" content="' + shell.title + '" />\n    <meta property="og:description" content="' + shell.description + '" />\n    <meta property="og:url" content="' + shell.canonical + '" />\n  </head>');
@@ -2032,7 +2101,9 @@ function syncSearchRecoveryDates() {
   const changed = new Map([
     ...SEARCH_RECOVERY_CHANGED_PAGES.map(pathname => [pathname, SEARCH_RECOVERY_CONTENT_DATE]),
     ...ANSWER_FINDER_CHANGED_PAGES.map(pathname => [pathname, ANSWER_FINDER_CONTENT_DATE]),
-    ...['/', '/about', '/contact', '/growth-guide', '/work-with-nta'].map(pathname => [pathname, '2026-12-06']),
+    ...['/about', '/contact', '/growth-guide', '/work-with-nta'].map(pathname => [pathname, '2026-12-06']),
+    // Homepage heading, FAQ and service-area update.
+    ['/', '2026-12-07'],
   ]);
   const seen = new Set();
   const xml = fs.readFileSync(sourceSitemap, 'utf8').replace(/<url>[\s\S]*?<\/url>/g, block => {

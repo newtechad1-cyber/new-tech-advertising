@@ -169,7 +169,9 @@ test('question-first knowledge resources are in every intentional discovery surf
   assert.match(llms, /How can AI help my small business\?/);
 
   const homepage = readOutputForRoute('/');
-  assert.match(homepage, /<h1>What are you trying to figure out in your business\?<\/h1>/);
+  assert.match(homepage, /<h1 class="seo-kicker">Practical AI, websites and local marketing for small businesses in Mason City, North Iowa and Southern Minnesota<\/h1>/);
+  assert.match(homepage, /<p class="seo-lead">What are you trying to figure out in your business\?<\/p>/);
+  assert.equal((homepage.match(/<h1[\s>]/g) || []).length, 1, 'Homepage has exactly one H1');
   assert.match(homepage, /<a href="\/growth-guide">Your Digital Growth Guide™<\/a>/);
 
   const answerPage = readOutputForRoute('/knowledge/questions/how-can-a-small-business-use-ai');
@@ -400,6 +402,7 @@ import ts from 'typescript';
 import * as schemaManager from '../src/lib/seoSchema.js';
 import { getSeoMetadata } from '../src/config/seoMetadata.js';
 import * as socialLinks from '../src/config/socialLinks.js';
+import * as serviceArea from '../src/config/serviceArea.js';
 import * as brandAssets from '../src/config/brandAssets.js';
 import * as videoPublication from '../src/lib/videoPublication.js';
 import { VIDEO_WATCH_PAGES } from '../src/data/videoSeo.js';
@@ -455,6 +458,7 @@ function headEffects(doc, pathname, componentPath = 'src/components/shared/SEOHe
       if (id === 'react-router-dom') return { useLocation: () => ({ pathname }) };
       if (id === '@/config/seoMetadata') return { getSeoMetadata };
       if (id === '@/config/socialLinks') return socialLinks;
+      if (id === '@/config/serviceArea') return serviceArea;
       if (id === '@/config/brandAssets') return brandAssets;
       if (id === '@/lib/videoPublication') return videoPublication;
       if (id === '@/lib/seoSchema') return schemaManager;

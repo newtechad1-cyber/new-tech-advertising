@@ -1,6 +1,7 @@
 import { getKnowledgeQuestionBySlug } from "../data/knowledgeQuestions.js";
 import { getVideoWatchByPath } from "../data/videoSeo.js";
 import { APPLIANCE_OUTLET_CASE } from "../data/applianceOutletCase.js";
+import { LOCAL_SERVICE_PAGES } from "../data/localServicePages.js";
 import { getCollectionBySlug, getLessonBySlug } from "../data/masterCurriculum.js";
 import { SEED_GROWTH_SHOW_EPISODES } from "../data/growthShowEpisodes.js";
 
@@ -23,8 +24,8 @@ const STATIC_SEO = {
   "/business-planning-guide/questions/start-business-without-running-one-before": { title: "How Do I Start a Business Without Experience Running One? | NTA", description: "Learn the difference between doing the work and running a business, from pricing and bookkeeping to customer service and cash flow." },
   "/": {
     ...DEFAULT_SEO,
-    title: "Practical AI for Small Business | Digital Growth Office | NTA",
-    description: "New Tech Advertising helps small-business owners understand practical AI, preserve business knowledge, improve visibility and follow-up, and connect useful work through a Digital Growth Office.",
+    title: "Practical AI, Websites & Marketing in Mason City, IA | NTA",
+    description: "New Tech Advertising helps small businesses in Mason City, North Iowa and Southern Minnesota with websites, local search, social media, video and practical AI.",
   },
   "/about": {
     title: "Practical AI for Small Business Owners | About Rick Hesse & NTA",
@@ -319,6 +320,14 @@ const STATIC_SEO = {
     title: "HVAC Marketing in North Iowa | NTA",
     description: "Help North Iowa HVAC businesses explain their work, improve local visibility, and build a more dependable path to customer inquiries.",
   },
+  "/mason-city-iowa": {
+    title: LOCAL_SERVICE_PAGES["/mason-city-iowa"].title,
+    description: LOCAL_SERVICE_PAGES["/mason-city-iowa"].description,
+  },
+  "/north-iowa-southern-minnesota": {
+    title: LOCAL_SERVICE_PAGES["/north-iowa-southern-minnesota"].title,
+    description: LOCAL_SERVICE_PAGES["/north-iowa-southern-minnesota"].description,
+  },
   "/small-businesses-nationwide": {
     title: "Practical AI and Digital Growth for Small Businesses Nationwide",
     description: "NTA helps small-business owners across the United States understand practical AI and build clearer, connected growth systems.",
@@ -331,6 +340,14 @@ const STATIC_SEO = {
   "/case-studies/appliance-outlet": {
     title: "Appliance Outlet Supercenter | Published Client Work | NTA",
     description: APPLIANCE_OUTLET_CASE.description,
+  },
+  "/case-studies/monson-plumbing": {
+    title: "Monson Plumbing | Building a Connected Digital Presence | NTA",
+    description: "How Monson Plumbing’s new website began bringing in business even while its Google Business Profile setup remained unresolved.",
+  },
+  "/case-studies/johnson-heating": {
+    title: "Johnson Heating & AC | Long-Term Client Case Study | NTA",
+    description: "An honest look at NTA’s long-term work with Johnson Heating & Air Conditioning: website development, accurate business information, search cleanup, and better reporting.",
   },
   "/case-studies/how-nta-became-a-digital-growth-office": {
     title: "How NTA Became a Digital Growth Office | Case Study",

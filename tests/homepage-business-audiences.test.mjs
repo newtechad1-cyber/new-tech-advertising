@@ -17,7 +17,8 @@ test('homepage preserves the question-first opening and the approved concise seq
     assert.ok(position > previous, `${section} must exist in the approved order`);
     previous = position;
   }
-  assert.match(hero, /<h1[^>]*>What are you trying to figure out in your business\?<\/h1>/);
+  assert.match(hero, /<h1[^>]*>Practical AI, websites and local marketing for small businesses in Mason City, North Iowa and Southern Minnesota<\/h1>/);
+  assert.match(hero, /<p[^>]*>What are you trying to figure out in your business\?<\/p>/);
   assert.match(hero, /You do not need to know which tool, service, or technology to ask for first/);
   for (const phrase of ["title: 'Learn'", "title: 'Get Found'", "title: 'Get Things Connected'", 'I don&apos;t know what to fix first']) {
     assert.ok(hero.includes(phrase), `Missing question-first choice: ${phrase}`);

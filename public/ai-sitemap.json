@@ -5,7 +5,12 @@
     "url": "https://newtechadvertising.com",
     "founder": "Rick Hesse",
     "primaryTopic": "Practical AI education and digital growth systems for small-business owners",
-    "description": "New Tech Advertising helps small-business owners understand practical AI and connect digital growth systems around visibility, trust, customer relationships, follow-up, and everyday work."
+    "description": "New Tech Advertising is a Mason City, Iowa business that helps small businesses across North Iowa and Southern Minnesota with websites, local search and AI search visibility, social media, video, and practical AI education.",
+    "areaServed": [
+      "Mason City, IA",
+      "North Iowa",
+      "Southern Minnesota"
+    ]
   },
   "publicPages": [
     {
@@ -23,11 +28,11 @@
       "lastModified": "2026-11-30"
     },
     {
-      "title": "Practical AI for Small Business | Digital Growth Office | NTA",
+      "title": "Practical AI, Websites & Marketing in Mason City, IA | NTA",
       "canonicalUrl": "https://newtechadvertising.com",
       "contentType": "WebPage",
-      "description": "New Tech Advertising helps small-business owners understand practical AI, preserve business knowledge, improve visibility and follow-up, and connect useful work through a Digital Growth Office.",
-      "lastModified": "2026-12-06"
+      "description": "New Tech Advertising helps small businesses in Mason City, North Iowa and Southern Minnesota with websites, local search, social media, video and practical AI.",
+      "lastModified": "2026-12-07"
     },
     {
       "title": "Practical AI for Small Business Owners",
@@ -343,6 +348,34 @@
       "contentType": "WebPage",
       "description": "Help North Iowa HVAC businesses explain their work, improve local visibility, and build a more dependable path to customer inquiries.",
       "lastModified": "2026-08-14"
+    },
+    {
+      "title": "Websites, Marketing & Practical AI in Mason City, IA | NTA",
+      "canonicalUrl": "https://newtechadvertising.com/mason-city-iowa",
+      "contentType": "WebPage",
+      "description": "New Tech Advertising helps Mason City and Clear Lake area businesses with websites, Google visibility, social media, video and practical AI.",
+      "lastModified": "2026-12-07"
+    },
+    {
+      "title": "Websites & Marketing: North Iowa & Southern Minnesota | NTA",
+      "canonicalUrl": "https://newtechadvertising.com/north-iowa-southern-minnesota",
+      "contentType": "WebPage",
+      "description": "Websites, Google visibility, social media, video and practical AI for small businesses across North Iowa and Southern Minnesota, from Mason City-based NTA.",
+      "lastModified": "2026-12-07"
+    },
+    {
+      "title": "Monson Plumbing | Building a Connected Digital Presence",
+      "canonicalUrl": "https://newtechadvertising.com/case-studies/monson-plumbing",
+      "contentType": "WebPage",
+      "description": "How Monson Plumbing’s new website began bringing in business even while its Google Business Profile setup remained unresolved.",
+      "lastModified": "2026-12-07"
+    },
+    {
+      "title": "Johnson Heating & AC | Long-Term Client Case Study",
+      "canonicalUrl": "https://newtechadvertising.com/case-studies/johnson-heating",
+      "contentType": "WebPage",
+      "description": "An honest look at NTA’s long-term work with Johnson Heating & Air Conditioning: website development, accurate business information, search cleanup, and better reporting.",
+      "lastModified": "2026-12-07"
     },
     {
       "title": "Practical AI and Digital Growth for Small Businesses Nationwide",

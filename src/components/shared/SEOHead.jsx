@@ -5,6 +5,14 @@ import { useLocation } from 'react-router-dom';
 import { getSeoMetadata } from '@/config/seoMetadata';
 import { NTA_SOCIAL_PROFILE_URLS, RICK_SOCIAL_PROFILE_URLS } from '@/config/socialLinks';
 import { NTA_SOCIAL_IMAGE_URL, NTA_LOGO_URL, RICK_HEADSHOT_URL } from '@/config/brandAssets';
+import {
+  NTA_ALTERNATE_NAME,
+  NTA_EMAIL,
+  NTA_GOOGLE_BUSINESS_PROFILE_URL,
+  NTA_PHONE,
+  baseAddressSchema,
+  serviceAreaSchema,
+} from '@/config/serviceArea';
 
 /**
  * SEOHead — Unified SEO & Structured Data management for every page.
@@ -19,7 +27,7 @@ import { NTA_SOCIAL_IMAGE_URL, NTA_LOGO_URL, RICK_HEADSHOT_URL } from '@/config/
  *   - HowTo schema (for discovery tools / processes)
  *   - BreadcrumbList (auto-generated from path)
  *   - FAQPage (page-level or default)
- *   - EducationalOrganization + ProfessionalService (organization — sitewide)
+ *   - Organization + ProfessionalService (service-area business — sitewide)
  *
  * Canonical URL logic (G-002):
  *   1. If `canonical` prop is explicitly passed → use it.
@@ -195,46 +203,38 @@ export default function SEOHead({
     // ── 4. WEBSITE + SEARCH ACTION SCHEMA (sitewide) ──────────────────────
     // Sitewide definitions share the marked graph from index.html.
 
-    // ── 5. EDUCATION PLATFORM + PROFESSIONAL SERVICE SCHEMA ───────────────
+    // ── 5. SERVICE-AREA BUSINESS SCHEMA ───────────────────────────────────
+    // Home-based business: city and areas served only, never a street address.
+    // Keep in step with the static graph in index.html (tests/service-area.test.mjs).
     const localBusinessSchema = {
       "@context": "https://schema.org",
-      "@type": ["Organization", "EducationalOrganization", "ProfessionalService"],
+      "@type": ["Organization", "ProfessionalService"],
       "@id": `${SITE_ORIGIN}/#organization`,
-      "name": "New Tech Advertising (NTA)",
+      "name": SITE_NAME,
+      "alternateName": NTA_ALTERNATE_NAME,
       "founder": {
         "@type": "Person",
         "@id": `${SITE_ORIGIN}/#rick-hesse`
       },
-      "telephone": "+1-641-420-8816",
-      "email": "info@newtechadvertising.com",
-      "url": SITE_ORIGIN,
+      "telephone": NTA_PHONE,
+      "email": NTA_EMAIL,
+      "url": `${SITE_ORIGIN}/`,
+      "logo": NTA_LOGO_URL,
+      "image": NTA_SOCIAL_IMAGE_URL,
       "sameAs": NTA_SOCIAL_PROFILE_URLS,
-      "description": "A practical AI education and business growth platform for small-business owners. NTA helps owners learn to collaborate with AI, preserve human judgment, and turn experience into useful processes, content, customer systems, and software.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Mason City",
-        "addressRegion": "IA",
-        "postalCode": "50401",
-        "addressCountry": "US"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 43.1536,
-        "longitude": -93.2010
-      },
+      "hasMap": NTA_GOOGLE_BUSINESS_PROFILE_URL,
+      "description": "New Tech Advertising helps small businesses in Mason City, North Iowa and Southern Minnesota with websites, local search and AI search visibility, social media, video, and practical AI education.",
+      "address": baseAddressSchema(),
       "priceRange": "$$",
-      "areaServed": [
-        { "@type": "City", "name": "Mason City" },
-        { "@type": "City", "name": "Rochester" },
-        { "@type": "City", "name": "Austin" },
-        { "@type": "City", "name": "Albert Lea" },
-        { "@type": "State", "name": "Iowa" },
-        { "@type": "State", "name": "Minnesota" }
-      ],
+      "areaServed": serviceAreaSchema(),
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Practical AI Education and Business Growth",
+        "name": "Small-business growth services",
         "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website design and rebuilds", "url": `${SITE_ORIGIN}/ai-websites` } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Local search and AI search visibility", "url": `${SITE_ORIGIN}/ai-seo` } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Social media management", "url": `${SITE_ORIGIN}/ai-social-media` } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Video marketing", "url": `${SITE_ORIGIN}/ai-video-marketing` } },
           { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Practical AI Education for Small Business" } },
           { "@type": "Offer", "itemOffered": { "@type": "LearningResource", "name": "NTA Knowledge Library" } },
           { "@type": "Offer", "itemOffered": { "@type": "CreativeWorkSeries", "name": "The NTA Growth Show" } },

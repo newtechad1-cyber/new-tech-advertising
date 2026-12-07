@@ -31,7 +31,7 @@ export const HOMEPAGE_FAQS = [
     },
     {
       question: "Does New Tech Advertising serve businesses outside Iowa?",
-      answer: "Yes. New Tech Advertising is based in Mason City, Iowa and can work with local businesses and organizations in other parts of the United States."
+      answer: "Yes. New Tech Advertising is based in Mason City, Iowa. Locally, NTA works with businesses in Mason City, Clear Lake, Charles City, Garner, Forest City, Hampton, Northwood and Osage. Regionally, NTA serves North Iowa and Southern Minnesota, including Waverly, Albert Lea, Austin and Rochester, and can work with businesses in other parts of the United States."
     },
     {
       question: "What types of businesses does NTA work with?",
@@ -81,7 +81,7 @@ export default function FAQSection() {
                 <AccordionTrigger className="text-left text-slate-200 font-medium hover:text-blue-400 transition-colors py-5 text-lg hover:no-underline">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-slate-400 leading-relaxed pb-5 text-base font-light">
+                <AccordionContent forceMount className="text-slate-400 leading-relaxed pb-5 text-base font-light">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>

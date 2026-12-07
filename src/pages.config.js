@@ -123,6 +123,8 @@ import PublicSeoPage038 from './pages/KnowledgeQuestions';
 import PublicSeoPage039 from './legacy-page-components/LCVideoLibrary';
 import PublicSeoPage040 from './pages/KnowledgeBuildingSmallBusinessWithAiCollection';
 import PublicSeoPage041 from './pages/KnowledgeLifetimeBusinessCollection';
+import PublicSeoPage042 from './pages/MasonCityIowa';
+import PublicSeoPage043 from './pages/NorthIowaSouthernMinnesota';
 import PublicJournalIssue01 from './pages/journal/issue-1-the-system-behind-the-work';
 import PublicJournalIssue02 from './pages/journal/issue-2-what-i-learned-while-rebuilding-nta';
 import PublicJournalIssue03 from './pages/journal/issue-3-what-i-learned-about-making-complicated-things-simple';
@@ -377,6 +379,8 @@ const PAGES = {
   'reputation-is-now-a-growth-engine': PublicSeoPage025,
   'growth-systems-vs-campaigns': PublicSeoPage026,
   'hvac-marketing-north-iowa': PublicSeoPage027,
+  'mason-city-iowa': PublicSeoPage042,
+  'north-iowa-southern-minnesota': PublicSeoPage043,
   'small-businesses-nationwide': PublicSeoPage028,
   'knowledge/business-foundations': PublicSeoPage029,
   'knowledge/truth-about-business-growth': PublicSeoPage030,

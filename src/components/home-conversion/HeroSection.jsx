@@ -56,8 +56,8 @@ export default function HeroSection() {
 
       <div className="container relative z-10 mx-auto max-w-6xl px-4">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-blue-400">Practical AI and business guidance for small business</p>
-          <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">What are you trying to figure out in your business?</h1>
+          <h1 className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-blue-400">Practical AI, websites and local marketing for small businesses in Mason City, North Iowa and Southern Minnesota</h1>
+          <p className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">What are you trying to figure out in your business?</p>
           <div className="mx-auto mt-7 max-w-3xl space-y-4 text-lg leading-relaxed text-slate-300 md:text-xl">
             <p className="speakable font-semibold text-white">Start with the question, frustration, or opportunity already on your mind. You do not need to know which tool, service, or technology to ask for first.</p>
             <p>New Tech Advertising helps small-business owners understand practical AI, improve visibility, connect useful business knowledge, and turn the right ideas into working improvements.</p>
