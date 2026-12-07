@@ -1,3 +1,4 @@
+import GetFoundOffer from '@/components/shared/GetFoundOffer';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Brain, CheckCircle2, Compass, FileQuestion, Search, Users } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
@@ -29,7 +30,7 @@ const AI_SEARCH_SERVICE = {
   name: 'AI Search Visibility and SEO Guidance',
   serviceType: 'AI search visibility, SEO, and digital authority guidance for small business',
   description: 'NTA helps small businesses make their services, knowledge, locations, and trustworthy evidence easier for Google and AI answer engines to understand.',
-  areaServed: 'United States',
+  areaServed: 'North Iowa and Southern Minnesota',
   audience: 'Small-business owners and local service businesses'
 };
 
@@ -46,8 +47,8 @@ export default function AiSeo() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200">
       <SEOHead
-        title="How Can Customers Find My Business Online? | New Tech Advertising"
-        description="Understand SEO, Google visibility and AI search as part of a practical Digital Growth Roadmap for your business."
+        title="Get Found on Google, Maps & AI Search in North Iowa | NTA"
+        description="A one-time setup for North Iowa and Southern Minnesota businesses: Google Business Profile, Maps, Bing, AI search and listings, with a 30-day report."
         faqs={AI_SEARCH_FAQS}
         serviceData={AI_SEARCH_SERVICE}
         learningData={{
@@ -70,9 +71,14 @@ export default function AiSeo() {
               <p className="mt-4 text-base leading-relaxed text-slate-400">SEO is not simply a race for rankings. Sometimes the gap is technical. Sometimes it is content, reviews, Google Business Profile information, website structure, or simply that the business has never captured what its people already know.</p>
               <p className="mt-4 text-base leading-relaxed text-slate-400">You may hear this work called <strong className="text-slate-200">GEO — Generative Engine Optimization</strong>. NTA uses the plainer term <strong className="text-slate-200">AI Search Visibility</strong>: helping search engines and AI answer systems understand what your business does, what it knows, and when its information may be useful to someone asking a question.</p>
             </div>
-            <Link to="/start" className="mt-9 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-7 py-4 font-bold text-white transition hover:bg-emerald-500">Start a Free Growth Conversation <ArrowRight className="h-5 w-5" /></Link>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href="#get-found-setup" className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-7 py-4 font-bold text-white transition hover:bg-emerald-500">See the Get Found setup <ArrowRight className="h-5 w-5" /></a>
+              <Link to="/start" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 px-7 py-4 font-bold text-white transition hover:border-slate-400">Start a Free Growth Conversation</Link>
+            </div>
           </div>
         </section>
+
+        <GetFoundOffer />
 
         <section className="bg-white py-20 text-slate-900">
           <div className="mx-auto max-w-6xl px-6">

@@ -232,3 +232,18 @@ test('the sitewide footer links to the local pages and not to hidden service add
     assert.ok(!footer.includes(`to="${retired}"`), 'footer still links to ' + retired);
   }
 });
+
+test('the AI Search Visibility page leads with the Get Found setup offer', async () => {
+  const { GET_FOUND_OFFER } = await import('../src/data/getFoundOffer.js');
+  const page = read('src/pages/AiSeo.jsx');
+  assert.match(page, /<GetFoundOffer \/>/);
+  assert.match(page, /href="#get-found-setup"/);
+  assert.equal(GET_FOUND_OFFER.id, 'get-found-setup');
+  assert.match(GET_FOUND_OFFER.price, /\$750/);
+  assert.ok(GET_FOUND_OFFER.scope.length >= 4);
+  const metadata = getSeoMetadata('/ai-seo');
+  assert.equal(metadata.noIndex, false);
+  assert.ok(metadata.title.length <= 60 && metadata.description.length <= 160);
+  assert.match(page, new RegExp('title="' + metadata.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"'), 'page and route metadata agree');
+  assert.match(read('scripts/generate-seo-pages.mjs'), /getFoundOfferStaticMarkup\(\)/);
+});

@@ -76,8 +76,8 @@ const STATIC_SEO = {
     description: "Learn practical ways to make a small business easier for search engines and AI answer systems to understand, verify, and cite.",
   },
   "/ai-seo": {
-    title: "AI Search Visibility & GEO for Small Business | NTA",
-    description: "Learn how NTA helps small businesses improve AI Search Visibility and GEO through clear answers, trustworthy evidence, crawler-ready pages, structured data, and repeatable measurement.",
+    title: "Get Found on Google, Maps & AI Search in North Iowa | NTA",
+    description: "A one-time setup for North Iowa and Southern Minnesota businesses: Google Business Profile, Maps, Bing, AI search and listings, with a 30-day report.",
   },
   "/ai-social-media": {
     title: "What Should My Business Post on Social Media? | NTA",
