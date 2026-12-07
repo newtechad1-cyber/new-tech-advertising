@@ -212,3 +212,14 @@ test('merged AI cost questions redirect to the single guide and leave the indexe
   }
   assert.ok(getQuestionExperience('how-do-i-compare-ai-cost-with-business-value').guide.sections.length >= 5);
 });
+
+test('the strongest existing questions carry full guides and link only to live pages', () => {
+  for (const slug of ['how-do-i-market-a-local-service-business', 'why-isnt-my-website-generating-leads', 'how-much-should-a-small-business-spend-on-marketing', 'is-social-media-enough-for-a-small-business', 'how-can-my-business-show-up-in-chatgpt-and-ai-search']) {
+    assert.ok(getQuestionExperience(slug)?.guide?.sections?.length >= 4, slug + ' has a full guide');
+  }
+  for (const question of knowledgeQuestions) {
+    for (const resource of question.resources || []) {
+      assert.ok(!['/services/website-rebuilds', '/services/social-media-management', '/local-business-marketing'].includes(resource.path), question.slug + ' links to a retired address: ' + resource.path);
+    }
+  }
+});
