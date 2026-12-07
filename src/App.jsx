@@ -150,8 +150,20 @@ const LEGACY_PUBLIC_REDIRECTS = {
   '/IWasEarlyAgain': '/i-was-early-again',
   '/aipolicy': '/ai-policy',
   '/CaseStudies': '/case-studies',
-  '/ContractorMarketingNorthIowa': '/contractor-marketing-north-iowa',
-  '/SmallBusinessMarketingNorthIowa': '/small-business-marketing-north-iowa',
+  // Former local landing pages that earned search impressions now continue to
+  // the current service-area pages (Search Console review, Dec 7, 2026).
+  '/ContractorMarketingNorthIowa': '/north-iowa-southern-minnesota',
+  '/SmallBusinessMarketingNorthIowa': '/north-iowa-southern-minnesota',
+  '/contractor-marketing-north-iowa': '/north-iowa-southern-minnesota',
+  '/small-business-marketing-north-iowa': '/north-iowa-southern-minnesota',
+  '/website-rebuilds/mason-city-ia': '/mason-city-iowa',
+  '/website-rebuilds/rochester-mn': '/north-iowa-southern-minnesota',
+  '/website-rebuilds/austin-mn': '/north-iowa-southern-minnesota',
+  '/website-rebuilds/albert-lea-mn': '/north-iowa-southern-minnesota',
+  '/social-media/mason-city-ia': '/mason-city-iowa',
+  '/social-media/rochester-mn': '/north-iowa-southern-minnesota',
+  '/social-media/austin-mn': '/north-iowa-southern-minnesota',
+  '/social-media/albert-lea-mn': '/north-iowa-southern-minnesota',
   // Consolidate the former public duplicate under the canonical service URL.
   '/website-rebuilds': '/services/website-rebuilds',
   // The former Business Journey is now part of the canonical client process.

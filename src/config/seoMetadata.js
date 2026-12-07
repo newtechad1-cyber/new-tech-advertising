@@ -240,28 +240,52 @@ const STATIC_SEO = {
     canonical: "https://newtechadvertising.com/services/website-rebuilds",
     noIndex: true,
   },
+  "/social-media/mason-city-ia": {
+    title: "Social Media Marketing in Mason City, IA | NTA",
+    description: "Social media management for small businesses in Mason City, IA. This page has moved to NTA's Mason City page.",
+    canonical: "https://newtechadvertising.com/mason-city-iowa",
+    noIndex: true,
+  },
+  "/social-media/rochester-mn": {
+    title: "Social Media Marketing in Rochester, MN | NTA",
+    description: "Social media management for small businesses in Rochester, MN. This page has moved to NTA's North Iowa and Southern Minnesota page.",
+    canonical: "https://newtechadvertising.com/north-iowa-southern-minnesota",
+    noIndex: true,
+  },
+  "/social-media/austin-mn": {
+    title: "Social Media Marketing in Austin, MN | NTA",
+    description: "Social media management for small businesses in Austin, MN. This page has moved to NTA's North Iowa and Southern Minnesota page.",
+    canonical: "https://newtechadvertising.com/north-iowa-southern-minnesota",
+    noIndex: true,
+  },
+  "/social-media/albert-lea-mn": {
+    title: "Social Media Marketing in Albert Lea, MN | NTA",
+    description: "Social media management for small businesses in Albert Lea, MN. This page has moved to NTA's North Iowa and Southern Minnesota page.",
+    canonical: "https://newtechadvertising.com/north-iowa-southern-minnesota",
+    noIndex: true,
+  },
   "/website-rebuilds/mason-city-ia": {
     title: "Website Rebuilds in Mason City, IA | NTA",
     description: "Modern, mobile-first website rebuilds for Mason City businesses, built around local SEO, clearer messaging, and customer action.",
-    canonical: "https://newtechadvertising.com/ai-websites",
+    canonical: "https://newtechadvertising.com/mason-city-iowa",
     noIndex: true,
   },
   "/website-rebuilds/rochester-mn": {
     title: "Website Rebuilds in Rochester, MN | NTA",
     description: "Modern website rebuilds for Rochester businesses, built around local SEO, clearer messaging, and Southeast Minnesota customer action.",
-    canonical: "https://newtechadvertising.com/ai-websites",
+    canonical: "https://newtechadvertising.com/north-iowa-southern-minnesota",
     noIndex: true,
   },
   "/website-rebuilds/austin-mn": {
     title: "Website Rebuilds in Austin, MN | NTA",
     description: "Modern website rebuilds for Austin businesses, built around local SEO, clearer messaging, and Southern Minnesota customer action.",
-    canonical: "https://newtechadvertising.com/ai-websites",
+    canonical: "https://newtechadvertising.com/north-iowa-southern-minnesota",
     noIndex: true,
   },
   "/website-rebuilds/albert-lea-mn": {
     title: "Website Rebuilds in Albert Lea, MN | NTA",
     description: "Modern website rebuilds for Albert Lea businesses, built around local SEO, clearer messaging, and Southern Minnesota customer action.",
-    canonical: "https://newtechadvertising.com/ai-websites",
+    canonical: "https://newtechadvertising.com/north-iowa-southern-minnesota",
     noIndex: true,
   },
   "/services/social-media-management": {
@@ -307,13 +331,13 @@ const STATIC_SEO = {
   "/small-business-marketing-north-iowa": {
     title: "Small Business Marketing in Iowa & Southern Minnesota | NTA",
     description: "Practical marketing, AI education, local visibility, and follow-up systems for small businesses across Iowa, North Iowa, and Southern Minnesota.",
-    canonical: "https://newtechadvertising.com/industries",
+    canonical: "https://newtechadvertising.com/north-iowa-southern-minnesota",
     noIndex: true,
   },
   "/contractor-marketing-north-iowa": {
     title: "Contractor Marketing in Iowa & Southern Minnesota | NTA",
     description: "Practical contractor marketing for Iowa, North Iowa, and Southern Minnesota: local SEO, useful content, social media, and follow-up systems.",
-    canonical: "https://newtechadvertising.com/industries",
+    canonical: "https://newtechadvertising.com/north-iowa-southern-minnesota",
     noIndex: true,
   },
   "/hvac-marketing-north-iowa": {
