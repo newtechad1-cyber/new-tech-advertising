@@ -67,6 +67,14 @@ const PAPA_EVERETTS = {
   text: "A Clear Lake restaurant NTA worked with for ten years, until it was sold in May 2026.",
 };
 
+// Monson's own site lists its office in Mason City and a retail location at
+// Brothers Ace Hardware in Clear Lake, and names Clear Lake as a town served.
+const MONSON_CLEAR_LAKE = {
+  name: 'Monson Plumbing, Heating & Excavating',
+  href: '/case-studies/monson-plumbing',
+  text: 'Serves Clear Lake and Mason City, with a retail location at Brothers Ace Hardware in Clear Lake. Owner Jay Monson says the new website NTA built is already bringing him business.',
+};
+
 const CLUB_FITNESS = {
   name: 'Club Fitness, Fort Dodge',
   href: '/our-work',
@@ -147,13 +155,13 @@ export const LOCAL_SERVICE_PAGES = {
     kicker: 'Clear Lake, Iowa',
     heading: 'Websites, local marketing and practical AI for Clear Lake businesses',
     intro: [
-      "New Tech Advertising is based in Mason City, about ten miles from Clear Lake. Rick Hesse has worked with Clear Lake businesses for years, including ten years with Papa Everett's Pizza, until the restaurant was sold in May 2026.",
+      "New Tech Advertising is based in Mason City, about ten miles from Clear Lake. Rick Hesse has worked with Clear Lake businesses for years: ten years with Papa Everett's Pizza, until the restaurant was sold in May 2026, and today with Monson Plumbing, Heating & Excavating, which serves Clear Lake and Mason City.",
       'Clear Lake businesses serve year-round neighbors and summer visitors, and both look you up on their phones, on Google Maps and increasingly in AI search. NTA helps you show up with the right details, explain what you offer, and make it easy to call, order, book, or ask a question.',
     ],
     servicesHeading: 'What NTA helps Clear Lake businesses with',
     services: SERVICES,
     workHeading: 'Work in Clear Lake and Mason City',
-    work: [PAPA_EVERETTS, ...LOCAL_WORK],
+    work: [PAPA_EVERETTS, MONSON_CLEAR_LAKE, ...LOCAL_WORK.filter((item) => item.href !== MONSON_CLEAR_LAKE.href)],
     areaHeading: 'Clear Lake and the towns around it',
     areaText: `Clear Lake is part of NTA's home area. Locally, NTA works with businesses in ${formatAreaList(NTA_LOCAL_SERVICE_AREA)}.`,
     areaLink: { href: '/mason-city-iowa', label: 'More about NTA in Mason City' },
