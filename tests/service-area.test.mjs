@@ -223,3 +223,12 @@ test('the strongest existing questions carry full guides and link only to live p
     }
   }
 });
+
+test('the sitewide footer links to the local pages and not to hidden service addresses', () => {
+  const footer = read('src/components/marketing/SiteFooter.jsx');
+  assert.match(footer, /<Link to="\/mason-city-iowa"/);
+  assert.match(footer, /<Link to="\/north-iowa-southern-minnesota"/);
+  for (const retired of ['/services/website-rebuilds', '/services/social-media-management', '/local-visibility']) {
+    assert.ok(!footer.includes(`to="${retired}"`), 'footer still links to ' + retired);
+  }
+});

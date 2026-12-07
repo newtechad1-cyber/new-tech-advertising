@@ -225,7 +225,7 @@ export default function Services() {
                 Build My Foundation
               </h3>
               <div className="space-y-4">
-                <Link to="/services/website-rebuilds" className="block bg-slate-900 border border-slate-800 p-5 rounded-xl hover:border-slate-700 transition-colors group">
+                <Link to="/ai-websites" className="block bg-slate-900 border border-slate-800 p-5 rounded-xl hover:border-slate-700 transition-colors group">
                   <h4 className="text-lg font-bold text-white mb-1 group-hover:text-blue-400 transition-colors">Website Design & Rebuilds</h4>
                   <p className="text-slate-400 text-sm mb-3">Useful websites shaped around store visits, online purchases, customer questions, or service inquiries.</p>
                   <span className="text-blue-400 text-sm font-medium flex items-center gap-1">Learn More <ArrowRight className="w-4 h-4" /></span>
@@ -259,7 +259,7 @@ export default function Services() {
                 Help Me Reach and Educate Customers
               </h3>
               <div className="space-y-4">
-                <Link to="/services/social-media-management" className="block bg-slate-900 border border-slate-800 p-5 rounded-xl hover:border-slate-700 transition-colors group">
+                <Link to="/ai-social-media" className="block bg-slate-900 border border-slate-800 p-5 rounded-xl hover:border-slate-700 transition-colors group">
                   <h4 className="text-lg font-bold text-white mb-1 group-hover:text-blue-400 transition-colors">Social Media Management</h4>
                   <p className="text-slate-400 text-sm mb-3">Consistent, professional social media content across platforms, supported by AI.</p>
                   <span className="text-blue-400 text-sm font-medium flex items-center gap-1">Learn More <ArrowRight className="w-4 h-4" /></span>
