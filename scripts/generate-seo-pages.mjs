@@ -27,6 +27,7 @@ import { getPublicJournalArchive } from "../src/lib/journalIssueIdentity.js";
 import { APPLIANCE_OUTLET_CASE } from "../src/data/applianceOutletCase.js";
 import { getLocalServicePage } from "../src/data/localServicePages.js";
 import { SERVICE_QUESTION_LINKS } from "../src/data/serviceQuestionLinks.js";
+import { GET_FOUND_OFFER } from "../src/data/getFoundOffer.js";
 import { serviceAreaSchema } from "../src/config/serviceArea.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -1518,11 +1519,22 @@ function aiContentStaticBody(pathname, metadata) {
     '<nav aria-label="Knowledge Library links"><a href="/knowledge">Knowledge Library</a><a href="/growth-system">Digital Growth Office</a></nav></article></main>';
 }
 
+function getFoundOfferStaticMarkup() {
+  const offer = GET_FOUND_OFFER;
+  return '<section id="' + escapeHtml(offer.id) + '" data-static-offer="true"><h2>' + escapeHtml(offer.name) + '</h2><p>' + escapeHtml(offer.summary) + '</p>' +
+    '<h3>' + escapeHtml(offer.scopeHeading) + '</h3><ul>' + offer.scope.map(item => '<li>' + escapeHtml(item) + '</li>').join('') + '</ul>' +
+    '<p><strong>Price: ' + escapeHtml(offer.price) + '.</strong> ' + escapeHtml(offer.priceNote) + '</p>' +
+    '<h3>' + escapeHtml(offer.afterHeading) + '</h3><p>' + escapeHtml(offer.after) + '</p>' +
+    '<h3>' + escapeHtml(offer.proofHeading) + '</h3>' + offer.proof.map(item => '<p>' + escapeHtml(item) + '</p>').join('') +
+    '<nav aria-label="Get Found setup"><a href="' + escapeHtml(offer.cta.href) + '">' + escapeHtml(offer.cta.label) + '</a><a href="' + escapeHtml(offer.phone.href) + '">' + escapeHtml(offer.phone.label) + '</a><a href="' + escapeHtml(offer.proofLink.href) + '">' + escapeHtml(offer.proofLink.label) + '</a></nav></section>';
+}
+
 function servicePageStaticBody(pathname) {
   const item = SERVICE_PAGE_CONTENT[pathname];
   if (!item) return '';
   return '<main data-prerendered="true" class="seo-shell"><article><p class="seo-kicker">New Tech Advertising · Digital Growth Office</p>' +
     '<h1>' + escapeHtml(item.heading) + '</h1><p class="speakable">' + escapeHtml(item.answer) + '</p>' +
+    (pathname === '/ai-seo' ? getFoundOfferStaticMarkup() : '') +
     '<h2>Start with the business need</h2><p>NTA begins by understanding the people, customers, knowledge, systems, goals, and work already inside the business. Technology and advertising are chosen only when they serve that larger need.</p>' +
     '<nav aria-label="Related NTA resources"><a href="/start">Start a Growth Conversation</a><a href="/growth-system">Digital Growth Office</a><a href="/knowledge">Knowledge Library</a></nav></article></main>';
 }
@@ -2128,6 +2140,8 @@ function syncSearchRecoveryDates() {
     ...['/about', '/contact', '/growth-guide', '/work-with-nta'].map(pathname => [pathname, '2026-12-06']),
     // Homepage heading, FAQ and service-area update.
     ['/', '2026-12-07'],
+    // Get Found setup offer added to the AI Search Visibility page.
+    ['/ai-seo', '2026-12-07'],
   ]);
   const seen = new Set();
   const xml = fs.readFileSync(sourceSitemap, 'utf8').replace(/<url>[\s\S]*?<\/url>/g, block => {

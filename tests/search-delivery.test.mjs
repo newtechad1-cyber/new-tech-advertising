@@ -140,6 +140,7 @@ test('missing-page renderer status stays isolated from every valid public page',
     ...SEARCH_RECOVERY_CHANGED_PAGES.map(route => [route, SEARCH_RECOVERY_CONTENT_DATE]),
     ...['/about', '/contact', '/growth-guide', '/work-with-nta'].map(route => [route, '2026-12-06']),
     ['/', '2026-12-07'],
+    ['/ai-seo', '2026-12-07'],
   ]);
   for (const [route, contentDate] of currentContentDates) {
     const canonical = 'https://newtechadvertising.com' + (route === '/' ? '' : route);
