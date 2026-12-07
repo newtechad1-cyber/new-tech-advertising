@@ -44,6 +44,8 @@ export default function SiteFooter() {
             <li><Link to="/ai-social-media" className="hover:text-white transition-colors">Social Media</Link></li>
             <li><Link to="/ai-video-marketing" className="hover:text-white transition-colors">Video Services</Link></li>
             <li><Link to="/mason-city-iowa" className="hover:text-white transition-colors">Mason City, Iowa</Link></li>
+            <li><Link to="/clear-lake-iowa" className="hover:text-white transition-colors">Clear Lake, Iowa</Link></li>
+            <li><Link to="/fort-dodge-iowa" className="hover:text-white transition-colors">Fort Dodge, Iowa</Link></li>
             <li><Link to="/north-iowa-southern-minnesota" className="hover:text-white transition-colors">North Iowa &amp; Southern Minnesota</Link></li>
           </ul>
         </div>

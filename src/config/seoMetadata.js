@@ -352,6 +352,14 @@ const STATIC_SEO = {
     title: LOCAL_SERVICE_PAGES["/north-iowa-southern-minnesota"].title,
     description: LOCAL_SERVICE_PAGES["/north-iowa-southern-minnesota"].description,
   },
+  "/clear-lake-iowa": {
+    title: LOCAL_SERVICE_PAGES["/clear-lake-iowa"].title,
+    description: LOCAL_SERVICE_PAGES["/clear-lake-iowa"].description,
+  },
+  "/fort-dodge-iowa": {
+    title: LOCAL_SERVICE_PAGES["/fort-dodge-iowa"].title,
+    description: LOCAL_SERVICE_PAGES["/fort-dodge-iowa"].description,
+  },
   "/small-businesses-nationwide": {
     title: "Practical AI and Digital Growth for Small Businesses Nationwide",
     description: "NTA helps small-business owners across the United States understand practical AI and build clearer, connected growth systems.",

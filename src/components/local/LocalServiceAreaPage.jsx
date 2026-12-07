@@ -65,12 +65,23 @@ export default function LocalServiceAreaPage({ path }) {
           <div className="mx-auto max-w-6xl px-6">
             <h2 className="text-3xl font-black text-white md:text-4xl">{page.workHeading}</h2>
             <div className="mt-10 grid gap-5 md:grid-cols-3">
-              {page.work.map((item) => (
-                <Link key={item.href} to={item.href} className="rounded-2xl border border-slate-800 bg-slate-950 p-6 transition-colors hover:border-sky-500">
-                  <h3 className="text-xl font-bold text-white">{item.name}</h3>
-                  <p className="mt-2 text-slate-400">{item.text}</p>
-                </Link>
-              ))}
+              {page.work.map((item) => {
+                const body = (
+                  <>
+                    <h3 className="text-xl font-bold text-white">{item.name}</h3>
+                    <p className="mt-2 text-slate-400">{item.text}</p>
+                  </>
+                );
+                return item.href ? (
+                  <Link key={item.name} to={item.href} className="rounded-2xl border border-slate-800 bg-slate-950 p-6 transition-colors hover:border-sky-500">
+                    {body}
+                  </Link>
+                ) : (
+                  <div key={item.name} className="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+                    {body}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -82,6 +93,17 @@ export default function LocalServiceAreaPage({ path }) {
             <Link to={page.areaLink.href} className="mt-5 inline-flex items-center gap-2 font-bold text-sky-700 hover:text-sky-600">
               {page.areaLink.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+            {page.townLinks?.length ? (
+              <ul className="mt-6 flex flex-wrap gap-3">
+                {page.townLinks.map((town) => (
+                  <li key={town.href}>
+                    <Link to={town.href} className="inline-block rounded-full border border-slate-300 px-4 py-2 font-semibold text-slate-700 hover:border-sky-500 hover:text-sky-700">
+                      {town.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         </section>
 

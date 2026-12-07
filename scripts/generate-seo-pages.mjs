@@ -1562,7 +1562,8 @@ function servicePageSchemaMarkup(pathname, metadata) {
 function localServiceStaticBody(pathname) {
   const page = getLocalServicePage(pathname);
   if (!page) return '';
-  const links = items => '<ul>' + items.map(item => '<li><a href="' + escapeHtml(item.href) + '"><strong>' + escapeHtml(item.name) + '</strong></a>: ' + escapeHtml(item.text) + '</li>').join('') + '</ul>';
+  const links = items => '<ul>' + items.map(item => '<li>' + (item.href ? '<a href="' + escapeHtml(item.href) + '"><strong>' + escapeHtml(item.name) + '</strong></a>' : '<strong>' + escapeHtml(item.name) + '</strong>') + ': ' + escapeHtml(item.text) + '</li>').join('') + '</ul>';
+  const townLinks = page.townLinks?.length ? '<ul>' + page.townLinks.map(town => '<li><a href="' + escapeHtml(town.href) + '">' + escapeHtml(town.label) + '</a></li>').join('') + '</ul>' : '';
   return '<main data-prerendered="true" class="seo-shell"><article data-static-local-service="true">' +
     '<p class="seo-kicker">' + escapeHtml(page.kicker) + '</p>' +
     '<h1>' + escapeHtml(page.heading) + '</h1>' +
@@ -1571,7 +1572,7 @@ function localServiceStaticBody(pathname) {
     '<h2>' + escapeHtml(page.servicesHeading) + '</h2>' + links(page.services) +
     '<h2>' + escapeHtml(page.workHeading) + '</h2>' + links(page.work) +
     '<h2>' + escapeHtml(page.areaHeading) + '</h2><p>' + escapeHtml(page.areaText) + '</p>' +
-    '<p><a href="' + escapeHtml(page.areaLink.href) + '">' + escapeHtml(page.areaLink.label) + '</a></p>' +
+    '<p><a href="' + escapeHtml(page.areaLink.href) + '">' + escapeHtml(page.areaLink.label) + '</a></p>' + townLinks +
     '<h2>Common questions</h2>' + page.faqs.map(faq => '<h3>' + escapeHtml(faq.question) + '</h3><p>' + escapeHtml(faq.answer) + '</p>').join('') +
     '<h2>Start with one business question.</h2><p>A free, 30-minute conversation with Rick focuses on what deserves attention first. If paid work would help, the scope and price are agreed before it begins.</p>' +
     '<nav aria-label="Next steps"><a href="/contact">Talk with Rick</a><a href="/free-audit">Get the free Business Gap Audit</a></nav>' +

@@ -36,9 +36,12 @@ export const NTA_LOCAL_SERVICE_AREA = [
   { name: 'Osage', region: 'IA' },
 ];
 
-// Regional: the rest of North Iowa and Southern Minnesota.
+// Regional: the rest of North Iowa, north-central Iowa (Fort Dodge, Webster
+// City) and Southern Minnesota.
 export const NTA_REGIONAL_SERVICE_AREA = [
   { name: 'Waverly', region: 'IA' },
+  { name: 'Fort Dodge', region: 'IA' },
+  { name: 'Webster City', region: 'IA' },
   { name: 'Albert Lea', region: 'MN' },
   { name: 'Austin', region: 'MN' },
   { name: 'Rochester', region: 'MN' },
