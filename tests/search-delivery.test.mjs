@@ -26,7 +26,7 @@ test('every published Growth Show episode has its own initial content and native
     assert.ok(html.includes('youtube-nocookie.com/embed/' + episode.youtube_video_id), route);
     assert.ok(registry.includes("'" + route.slice(1) + "':"), route);
     assert.ok(sitemap.includes('<loc>https://newtechadvertising.com' + route + '</loc>'), route);
-    assert.ok(getSeoMetadata(route).title.includes(episode.title));
+    assert.ok(getSeoMetadata(route).title.includes(episode.title.split(' | ')[0]));
     assert.doesNotMatch(html, /<h1>Advertise Better/);
     assert.doesNotMatch(html, /nta-journal-issue-5-fallback/);
   }

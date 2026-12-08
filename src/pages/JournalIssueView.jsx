@@ -13,7 +13,7 @@ import LessonMediaOptions from '@/components/knowledge/LessonMediaOptions';
 import { VIDEO_READING_CONNECTIONS } from '@/data/videoLearningConnections';
 import { useKnowledgeGraph } from '@/lib/knowledgeGraph';
 import { SEED_JOURNAL_ENTRIES } from '@/data/canonSeed';
-import { resolvePublishedJournalIssue, getPublicJournalArchive, getJournalLessonPath } from '@/lib/journalIssueIdentity';
+import { resolvePublishedJournalIssue, getPublicJournalArchive, getJournalLessonPath, journalSearchTitle } from '@/lib/journalIssueIdentity';
 import {
   Newspaper, ArrowLeft, ArrowRight, BookOpen, Clock, Calendar,
   ChevronRight, Mail, Pen, Hammer, Lightbulb, Target,
@@ -111,7 +111,7 @@ export default function JournalIssueView({ issueSlug, previewIssue }) {
         <SEOHead
           publishedJournal={issue.status === 'Published'}
           noIndex={issue.status !== 'Published'}
-          title={`${issue.title} — NTA Journal #${issue.issue_number}`}
+          title={journalSearchTitle(issue.issue_number, issue.title)}
           description={issue.summary || `Issue #${issue.issue_number} of The NTA Journal by Rick Hesse.`}
         />
       )}

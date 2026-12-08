@@ -343,7 +343,8 @@ test('optional storage retains current-tab state and removal even when persisten
 });
 
 test('blocked storage cannot overturn confirmed popup or footer newsletter subscriptions', async () => {
-  for (const path of [newsletterPath, 'src/components/newsletter/NewsletterFooterSection.jsx']) {
+  // The footer and the end of every lesson share JournalSignupForm.
+  for (const path of [newsletterPath, 'src/components/newsletter/JournalSignupForm.jsx']) {
     const calls = [];
     const h = harness(path, { storageThrows: true, invoke: async (...args) => { calls.push(args); return { data: { success: true } }; } });
     let tree = path === newsletterPath ? openNewsletter(h) : h.render();

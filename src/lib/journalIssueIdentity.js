@@ -1,3 +1,12 @@
+// Journal issue pages share a topic and often a title with the lesson they
+// summarize. Search titles carry the issue number so the lesson stays the page
+// that answers the question and the Journal page reads as the weekly edition.
+export function journalSearchTitle(issueNumber, title) {
+  const clean = String(title || '').replace(/^NTA Journal\s*#\d+\s*[:—–-]\s*/i, '').trim();
+  if (/^Issue\s+\d+/i.test(clean)) return 'NTA Journal ' + clean;
+  return Number.isInteger(issueNumber) ? 'NTA Journal #' + issueNumber + ': ' + clean : clean;
+}
+
 export function isJournalFollowUp(issue) {
   return issue?.series === 'NTA Journal Follow-up';
 }

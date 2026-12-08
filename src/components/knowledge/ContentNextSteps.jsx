@@ -4,6 +4,7 @@ import { useGrowthShow } from '@/hooks/useGrowthShow';
 import { contentContext, followUpPath, followUpFunnel, learningLinks, relatedEpisodeLinks } from '@/lib/contentJourney';
 import { trackJourneyEvent } from '@/lib/journeyAnalytics';
 import { videosForReading } from '@/data/videoLearningConnections';
+import JournalSignupForm, { JOURNAL_PROMISE } from '@/components/newsletter/JournalSignupForm';
 
 export function ContentNextSteps({ title, path, resources = [] }) {
   const context = contentContext({ title, path });
@@ -39,6 +40,17 @@ export function ContentNextSteps({ title, path, resources = [] }) {
           </div>
         </div>
       )}
+      <section className="mb-7 border-b border-slate-700 pb-7" aria-labelledby="journal-signup-heading" data-journal-signup="content-next-steps">
+        <h2 id="journal-signup-heading" className="text-xl font-bold text-white">{JOURNAL_PROMISE.heading}</h2>
+        <p className="mt-2 leading-7 text-slate-300">{JOURNAL_PROMISE.text}</p>
+        <JournalSignupForm
+          idPrefix="next-steps"
+          source="knowledge_page_journal_signup"
+          consentContext={`Subscribed to The NTA Journal from ${path || 'a Knowledge Library page'}.`}
+          tags={['nta-newsletter', 'knowledge-page']}
+          className="mt-4"
+        />
+      </section>
       <h2 className="text-2xl font-bold text-white">What could this help you improve?</h2>
       <p className="mt-3 leading-7 text-slate-300">Ask Your Digital Growth Guide™ how this fits your business. The Guide opens with this topic ready for you to edit and send.</p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -53,7 +65,7 @@ export function ContentNextSteps({ title, path, resources = [] }) {
       <div className="mt-5 flex flex-col gap-3 border-t border-slate-700 pt-5 text-sm sm:flex-row sm:flex-wrap sm:gap-x-6">
         <Link to="/free-audit" className="font-semibold text-blue-300 hover:text-blue-200">Request a Free Business Gap Audit</Link>
         <Link to="/services#first-project" className="font-semibold text-blue-300 hover:text-blue-200">See how a first project works</Link>
-        <Link to="/nta-journal#subscribe" className="font-semibold text-blue-300 hover:text-blue-200">Keep learning with the Tuesday Journal</Link>
+        <Link to="/nta-journal" className="font-semibold text-blue-300 hover:text-blue-200">Read past Journal issues</Link>
       </div>
     </aside>
   );

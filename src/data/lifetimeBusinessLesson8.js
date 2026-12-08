@@ -3,6 +3,7 @@ export const lifetimeBusinessLesson8 = {
   "id": 908,
   "slug": "a-good-conversation-is-only-the-beginning",
   "title": "A Good Conversation Is Only the Beginning",
+  "searchTitle": "How to Get Useful Client Feedback",
   "description": "Rick Hesse reflects on useful client feedback, clear requests, and listening throughout a project. Each response helps determine the next step and carry a conversation into completed work.",
   "searchDescription": "Rick Hesse explains how useful client feedback, clear requests, and continued listening help a good conversation become completed work.",
   "modifiedDate": "2026-12-04",
