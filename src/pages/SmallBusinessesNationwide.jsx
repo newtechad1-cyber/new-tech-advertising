@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle, MapPin, MessageSquare, MonitorSmartphone, Rout
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
+import PageQuestionLinks from '@/components/shared/PageQuestionLinks';
 
 const capabilities = [
   {
@@ -162,6 +163,7 @@ export default function SmallBusinessesNationwide() {
         </section>
       </main>
 
+      <PageQuestionLinks pagePath="/small-businesses-nationwide" />
       <SiteFooter />
     </div>
   );

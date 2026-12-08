@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, CheckCircle, MapPin } from 'lucide-react';
 import MarketingNav from '../components/nav/MarketingNav';
 import SiteFooter from '../components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
+import PageQuestionLinks from '@/components/shared/PageQuestionLinks';
 
 const lessons = [
   {
@@ -213,6 +214,7 @@ export default function CaseStudyDigitalGrowthOffice() {
         </div>
       </main>
 
+      <PageQuestionLinks pagePath="/case-studies/how-nta-became-a-digital-growth-office" />
       <SiteFooter />
     </div>
   );

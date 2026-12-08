@@ -19,6 +19,7 @@ import CaseStudyRoadmapPDF from '@/components/restaurants/case-study/CaseStudyRo
 import CaseStudyTeamCallout from '@/components/restaurants/case-study/CaseStudyTeamCallout';
 import CaseStudyInProgress from '@/components/restaurants/case-study/CaseStudyInProgress';
 import CaseStudyCTA from '@/components/restaurants/case-study/CaseStudyCTA';
+import PageQuestionLinks from '@/components/shared/PageQuestionLinks';
 
 export default function RestaurantSolutions() {
   const location = useLocation();
@@ -56,6 +57,7 @@ export default function RestaurantSolutions() {
         <TechnologyPeopleSection />
         <StartConversationSection />
       </main>
+      <PageQuestionLinks pagePath="/restaurants" />
       <SiteFooter />
     </div>
   );

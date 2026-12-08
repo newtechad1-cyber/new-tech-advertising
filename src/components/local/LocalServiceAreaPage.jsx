@@ -5,6 +5,7 @@ import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
 import { getLocalServicePage } from '@/data/localServicePages';
 import { serviceAreaSchema } from '@/config/serviceArea';
+import PageQuestionLinks from '@/components/shared/PageQuestionLinks';
 
 export default function LocalServiceAreaPage({ path }) {
   const page = getLocalServicePage(path);
@@ -121,6 +122,7 @@ export default function LocalServiceAreaPage({ path }) {
           </div>
         </section>
 
+        <PageQuestionLinks pagePath={path} />
         <section className="bg-sky-950/30 py-20 text-center">
           <div className="mx-auto max-w-4xl px-6">
             <MessageSquareText className="mx-auto h-8 w-8 text-sky-400" aria-hidden="true" />

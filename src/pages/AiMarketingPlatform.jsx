@@ -1,3 +1,4 @@
+import ServiceQuestionLinks from '@/components/shared/ServiceQuestionLinks';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Brain, CheckCircle2, Compass, Database, MessageSquareText, ShieldCheck, Users } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
@@ -101,6 +102,7 @@ export default function AiMarketingPlatform() {
         </section>
         <section className="bg-blue-950/30 py-20 text-center"><div className="mx-auto max-w-4xl px-6"><h2 className="text-3xl font-black text-white md:text-4xl">You do not need an AI shopping list.</h2><p className="mx-auto mt-5 max-w-2xl text-lg text-slate-300">Start with what is happening in the business. We can help identify where AI is useful, where it is unnecessary, and how it fits the larger Roadmap.</p><Link to="/start" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-8 py-4 font-bold text-white transition hover:bg-blue-500">Start a Free Growth Conversation <ArrowRight className="h-5 w-5" /></Link></div></section>
       </main>
+      <ServiceQuestionLinks servicePath="/ai-marketing-platform" />
       <SiteFooter />
     </div>
   );

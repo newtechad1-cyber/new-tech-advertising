@@ -4,6 +4,7 @@ import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
 import { CONTRACTOR_MARKETING_PAGE as page } from '@/data/contractorMarketingPage';
+import PageQuestionLinks from '@/components/shared/PageQuestionLinks';
 
 const TEACH_ICONS = [Users, MessageSquareText, CalendarDays];
 
@@ -117,6 +118,7 @@ export default function HVACMarketingNorthIowa() {
           </div>
         </section>
       </main>
+      <PageQuestionLinks pagePath="/hvac-marketing-north-iowa" />
       <SiteFooter />
     </div>
   );

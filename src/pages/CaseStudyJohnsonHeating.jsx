@@ -5,6 +5,7 @@ import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
 import LCRelatedArticles from '@/components/learning-center/LCRelatedArticles';
+import PageQuestionLinks from '@/components/shared/PageQuestionLinks';
 
 const workAreas = [
   {
@@ -178,6 +179,7 @@ export default function CaseStudyJohnsonHeating() {
           { tag: 'Trust', title: 'Building Digital Trust', description: 'How accurate, consistent information supports trust online.', link: '/building-digital-trust', date: 'Guide' },
         ]} />
       </div>
+      <PageQuestionLinks pagePath="/case-studies/johnson-heating" />
       <SiteFooter />
     </div>
   );
