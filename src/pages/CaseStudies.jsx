@@ -4,6 +4,7 @@ import MarketingNav from '../components/nav/MarketingNav';
 import SiteFooter from '../components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
 import { APPLIANCE_OUTLET_CASE } from '@/data/applianceOutletCase';
+import PageQuestionLinks from '@/components/shared/PageQuestionLinks';
 
 const caseStudies = [
   {
@@ -132,6 +133,7 @@ export default function CaseStudiesPage() {
         </section>
       </main>
 
+      <PageQuestionLinks pagePath="/case-studies" />
       <SiteFooter />
     </div>
   );

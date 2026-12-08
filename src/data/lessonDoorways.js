@@ -3,6 +3,7 @@
  * One lesson can have many useful entrances; each question retains its own answer.
  */
 import { recentLessonQuestions } from './recentLessonQuestions';
+import { knowledgeQuestions } from './knowledgeQuestions.js';
 
 export const lessonDoorways = [
   ...recentLessonQuestions.map((lesson) => ({
@@ -49,6 +50,19 @@ export const lessonDoorways = [
     ]
   }
 ];
+
+const cleanPath = (value = '') => String(value).split(/[?#]/)[0].replace(/\/+$/, '').toLowerCase();
+
+// Questions whose answers name this lesson as a resource, for lessons without a
+// curated doorway (curated lessons render LessonDoorwayQuestions instead).
+export function getQuestionsLeadingToLesson(lessonPath, questions = knowledgeQuestions, limit = 6) {
+  const path = cleanPath(lessonPath);
+  if (!/^\/knowledge\/(?!questions\/)[a-z0-9-]+\/[a-z0-9-]+$/.test(path)) return [];
+  if (lessonDoorways.some((doorway) => cleanPath(doorway.lessonPath) === path)) return [];
+  return questions
+    .filter((question) => (question.resources || []).some((resource) => cleanPath(resource.path) === path))
+    .slice(0, limit);
+}
 
 export function getDoorwayForQuestion(slug) {
   return lessonDoorways.find((doorway) => doorway.questionSlugs.includes(slug)) || null;

@@ -272,6 +272,31 @@ import HowCanMyBusinessShowUpInChatgptAndAiSearchQuestionPage from './pages/know
 import WhatShouldIAutomateInMySmallBusinessQuestionPage from './pages/knowledge/questions/what-should-i-automate-in-my-small-business';
 import IsAiSafeForMySmallBusinessAndCustomerDataQuestionPage from './pages/knowledge/questions/is-ai-safe-for-my-small-business-and-customer-data';
 import IsAiWorthItForASmallBusinessQuestionPage from './pages/knowledge/questions/is-ai-worth-it-for-a-small-business';
+import LessonDoorwayQuestionPage01 from './pages/knowledge/questions/why-isnt-more-advertising-growing-my-business';
+import LessonDoorwayQuestionPage02 from './pages/knowledge/questions/what-is-a-growth-system';
+import LessonDoorwayQuestionPage03 from './pages/knowledge/questions/why-do-we-keep-getting-the-same-results';
+import LessonDoorwayQuestionPage04 from './pages/knowledge/questions/how-do-i-avoid-being-oversold-on-marketing-or-technology';
+import LessonDoorwayQuestionPage05 from './pages/knowledge/questions/what-should-a-good-proposal-include';
+import LessonDoorwayQuestionPage06 from './pages/knowledge/questions/is-it-okay-to-use-ai-to-write-for-my-business';
+import LessonDoorwayQuestionPage07 from './pages/knowledge/questions/what-do-customers-check-before-contacting-a-business';
+import LessonDoorwayQuestionPage08 from './pages/knowledge/questions/why-do-customers-choose-one-business-over-another';
+import LessonDoorwayQuestionPage09 from './pages/knowledge/questions/should-i-tell-a-customer-they-dont-need-what-i-sell';
+import LessonDoorwayQuestionPage10 from './pages/knowledge/questions/what-should-happen-after-a-customer-buys';
+import LessonDoorwayQuestionPage11 from './pages/knowledge/questions/how-do-i-stay-in-touch-with-customers-without-being-pushy';
+import LessonDoorwayQuestionPage12 from './pages/knowledge/questions/what-should-i-do-with-customer-feedback';
+import LessonDoorwayQuestionPage13 from './pages/knowledge/questions/how-do-i-get-more-referrals';
+import LessonDoorwayQuestionPage14 from './pages/knowledge/questions/how-do-i-capture-what-my-business-knows';
+import LessonDoorwayQuestionPage15 from './pages/knowledge/questions/what-content-should-a-small-business-create';
+import LessonDoorwayQuestionPage16 from './pages/knowledge/questions/is-ai-overhyped';
+import LessonDoorwayQuestionPage17 from './pages/knowledge/questions/why-didnt-asking-ai-to-seo-my-website-work';
+import LessonDoorwayQuestionPage18 from './pages/knowledge/questions/do-i-have-to-learn-ai-myself';
+import LessonDoorwayQuestionPage19 from './pages/knowledge/questions/can-ai-help-a-small-business-compete-with-bigger-companies';
+import LessonDoorwayQuestionPage20 from './pages/knowledge/questions/how-do-i-help-my-team-feel-comfortable-with-ai';
+import LessonDoorwayQuestionPage21 from './pages/knowledge/questions/should-i-use-free-tools-or-pay-for-better-ones';
+import LessonDoorwayQuestionPage22 from './pages/knowledge/questions/should-my-business-focus-on-a-niche';
+import LessonDoorwayQuestionPage23 from './pages/knowledge/questions/how-do-i-turn-good-conversations-into-finished-work';
+import LessonDoorwayQuestionPage24 from './pages/knowledge/questions/how-should-i-start-a-conversation-with-a-new-customer';
+import LessonDoorwayQuestionPage25 from './pages/knowledge/questions/should-my-website-and-back-office-be-connected';
 import RestaurantSolutions from './pages/RestaurantSolutions';
 import DigitalGrowthAdvisor from './pages/DigitalGrowthAdvisor';
 import OurStory from './pages/OurStory';
@@ -514,6 +539,31 @@ const PAGES = {
   'knowledge/questions/what-should-i-save-when-i-pause-ai-work': RecentQuestionPage11,
   'knowledge/questions/how-do-i-stay-in-control-when-ai-helps-with-many-projects': RecentQuestionPage12,
   'knowledge/questions/how-do-i-compare-ai-cost-with-business-value': RecentQuestionPage15,
+  'knowledge/questions/why-isnt-more-advertising-growing-my-business': LessonDoorwayQuestionPage01,
+  'knowledge/questions/what-is-a-growth-system': LessonDoorwayQuestionPage02,
+  'knowledge/questions/why-do-we-keep-getting-the-same-results': LessonDoorwayQuestionPage03,
+  'knowledge/questions/how-do-i-avoid-being-oversold-on-marketing-or-technology': LessonDoorwayQuestionPage04,
+  'knowledge/questions/what-should-a-good-proposal-include': LessonDoorwayQuestionPage05,
+  'knowledge/questions/is-it-okay-to-use-ai-to-write-for-my-business': LessonDoorwayQuestionPage06,
+  'knowledge/questions/what-do-customers-check-before-contacting-a-business': LessonDoorwayQuestionPage07,
+  'knowledge/questions/why-do-customers-choose-one-business-over-another': LessonDoorwayQuestionPage08,
+  'knowledge/questions/should-i-tell-a-customer-they-dont-need-what-i-sell': LessonDoorwayQuestionPage09,
+  'knowledge/questions/what-should-happen-after-a-customer-buys': LessonDoorwayQuestionPage10,
+  'knowledge/questions/how-do-i-stay-in-touch-with-customers-without-being-pushy': LessonDoorwayQuestionPage11,
+  'knowledge/questions/what-should-i-do-with-customer-feedback': LessonDoorwayQuestionPage12,
+  'knowledge/questions/how-do-i-get-more-referrals': LessonDoorwayQuestionPage13,
+  'knowledge/questions/how-do-i-capture-what-my-business-knows': LessonDoorwayQuestionPage14,
+  'knowledge/questions/what-content-should-a-small-business-create': LessonDoorwayQuestionPage15,
+  'knowledge/questions/is-ai-overhyped': LessonDoorwayQuestionPage16,
+  'knowledge/questions/why-didnt-asking-ai-to-seo-my-website-work': LessonDoorwayQuestionPage17,
+  'knowledge/questions/do-i-have-to-learn-ai-myself': LessonDoorwayQuestionPage18,
+  'knowledge/questions/can-ai-help-a-small-business-compete-with-bigger-companies': LessonDoorwayQuestionPage19,
+  'knowledge/questions/how-do-i-help-my-team-feel-comfortable-with-ai': LessonDoorwayQuestionPage20,
+  'knowledge/questions/should-i-use-free-tools-or-pay-for-better-ones': LessonDoorwayQuestionPage21,
+  'knowledge/questions/should-my-business-focus-on-a-niche': LessonDoorwayQuestionPage22,
+  'knowledge/questions/how-do-i-turn-good-conversations-into-finished-work': LessonDoorwayQuestionPage23,
+  'knowledge/questions/how-should-i-start-a-conversation-with-a-new-customer': LessonDoorwayQuestionPage24,
+  'knowledge/questions/should-my-website-and-back-office-be-connected': LessonDoorwayQuestionPage25,
   'knowledge/questions/how-can-a-small-business-use-ai': HowCanASmallBusinessUseAI,
   'knowledge/questions/where-should-i-start-with-ai': WhereShouldIStartWithAiQuestionPage,
   'knowledge/questions/what-can-chatgpt-do-for-a-small-business': WhatCanChatgptDoForASmallBusinessQuestionPage,

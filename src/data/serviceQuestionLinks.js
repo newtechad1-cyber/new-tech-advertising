@@ -74,6 +74,50 @@ export const SERVICE_QUESTION_LINKS = {
       'how-can-ai-help-me-keep-track-of-several-projects',
     ],
   },
+  // Added after the original six so existing question pages keep their
+  // current "back to service" link; only questions without one gain it.
+  '/local-lead-systems': {
+    title: 'Finding where leads are lost',
+    description: 'NTA looks at how inquiries arrive, who answers them and what happens next before recommending anything new.',
+    label: 'See lead system help',
+    questionSlugs: [
+      'how-can-ai-help-with-customer-follow-up',
+      'why-isnt-my-website-generating-leads',
+      'how-do-i-market-a-local-service-business',
+      'how-can-ai-help-me-get-more-customers',
+    ],
+  },
+  '/ai-marketing-platform': {
+    title: 'Putting AI to work on your marketing',
+    description: 'NTA helps you use approved business knowledge to create and organize marketing, with people approving what goes out.',
+    label: 'See how AI fits your marketing',
+    questionSlugs: [
+      'how-can-ai-help-market-my-small-business',
+      'how-can-ai-use-knowledge-already-inside-my-company',
+      'how-do-i-know-whether-my-marketing-is-working',
+    ],
+  },
+  '/ai-advertising': {
+    title: 'Deciding where advertising fits',
+    description: 'NTA reviews whether the rest of the customer path is ready before recommending more advertising spend.',
+    label: 'See advertising help',
+    questionSlugs: [
+      'how-much-should-a-small-business-spend-on-marketing',
+      'what-should-i-do-with-my-first-500-marketing-budget',
+      'why-does-marketing-require-ongoing-spending',
+      'how-do-i-know-whether-my-marketing-is-working',
+    ],
+  },
+  '/video-advertising-management': {
+    title: 'Video and TV advertising that fits the business',
+    description: 'NTA helps decide whether video or streaming TV belongs in the plan, then connects it to the website and follow-up.',
+    label: 'See video advertising help',
+    questionSlugs: [
+      'should-a-small-business-still-advertise-on-tv',
+      'how-much-should-a-small-business-spend-on-marketing',
+      'how-do-i-know-whether-my-marketing-is-working',
+    ],
+  },
 };
 
 export function getServiceForQuestion(slug) {

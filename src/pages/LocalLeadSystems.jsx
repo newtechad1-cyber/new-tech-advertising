@@ -1,3 +1,4 @@
+import ServiceQuestionLinks from '@/components/shared/ServiceQuestionLinks';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Compass, Eye, MessageSquareReply, Search, Workflow } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
@@ -16,4 +17,5 @@ export default function LocalLeadSystems(){return <div className="min-h-screen b
 <section className="border-y border-slate-800 bg-slate-900 py-20"><div className="mx-auto max-w-5xl px-6"><p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-400">NTA Point of View</p><h2 className="mt-3 text-3xl font-black text-white md:text-4xl">A lead system is not a bundle of marketing products.</h2><p className="mt-5 text-lg leading-relaxed text-slate-300">It is the connected experience from a person having a need to finding the business, understanding it, making contact, receiving a response and getting the next appropriate step. The Digital Growth Roadmap™ helps identify where that experience is breaking down.</p></div></section>
 <section className="bg-white py-20 text-slate-900"><div className="mx-auto max-w-5xl px-6"><Compass className="h-8 w-8 text-amber-600"/><h2 className="mt-4 text-3xl font-black">The solution depends on the gap.</h2><p className="mt-5 text-lg leading-relaxed text-slate-600">The next step might involve the website, Google, a campaign, reviews, phone handling, forms, text or email follow-up, internal workflow—or simply clearer information. NTA starts with the business before recommending the tool.</p></div></section>
 <section className="bg-amber-950/30 py-20 text-center"><div className="mx-auto max-w-4xl px-6"><h2 className="text-3xl font-black text-white md:text-4xl">Start with the leads you already get—and the ones you may be losing.</h2><p className="mx-auto mt-5 max-w-2xl text-lg text-slate-300">We can trace the path, find the gaps and decide what belongs on the Roadmap.</p><Link to="/start" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-amber-600 px-8 py-4 font-bold text-white hover:bg-amber-500">Start a Free Growth Conversation <ArrowRight className="h-5 w-5"/></Link></div></section>
-</main><SiteFooter/></div>}
+</main><ServiceQuestionLinks servicePath="/local-lead-systems" />
+<SiteFooter/></div>}

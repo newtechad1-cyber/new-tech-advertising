@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
+import LessonQuestionLinks from '@/components/knowledge/LessonQuestionLinks';
 
 const WORD_TARGET = 58;
 const wordCount = (value) => value.trim().split(/\s+/).filter(Boolean).length;
@@ -42,7 +43,7 @@ export function reflowLessonMarkdown(markdown = '') {
   return output.join('\n\n');
 }
 
-export default function LessonArticle({ content, accent = 'blue', className = '', preserveParagraphs = false }) {
+export default function LessonArticle({ content, accent = 'blue', className = '', preserveParagraphs = false, showLessonQuestions = true }) {
   const accentOptions = {
     emerald: 'prose-a:text-emerald-400 hover:prose-a:text-emerald-300 prose-li:marker:text-emerald-400',
     purple: 'prose-a:text-purple-400 hover:prose-a:text-purple-300 prose-li:marker:text-purple-400',
@@ -50,6 +51,7 @@ export default function LessonArticle({ content, accent = 'blue', className = ''
   };
   const accents = accentOptions[accent] || accentOptions.blue;
   return (
+    <>
     <article className={`prose prose-invert prose-lg max-w-none text-[1.075rem] md:text-[1.125rem] ${accents} ${className}`}>
       <ReactMarkdown components={{
         h2: ({ children }) => <h2 className="mt-16 mb-6 text-3xl font-black leading-tight text-white">{children}</h2>,
@@ -68,5 +70,7 @@ export default function LessonArticle({ content, accent = 'blue', className = ''
         ),
       }}>{preserveParagraphs ? content : reflowLessonMarkdown(content)}</ReactMarkdown>
     </article>
+    {showLessonQuestions && <LessonQuestionLinks />}
+    </>
   );
 }

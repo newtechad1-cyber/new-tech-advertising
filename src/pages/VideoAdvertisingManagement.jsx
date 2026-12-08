@@ -1,3 +1,4 @@
+import ServiceQuestionLinks from '@/components/shared/ServiceQuestionLinks';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, ArrowDown, PlayCircle, Video, Package, Tag, HelpCircle,
@@ -438,6 +439,7 @@ export default function VideoAdvertisingManagement() {
         </section>
       </main>
 
+      <ServiceQuestionLinks servicePath="/video-advertising-management" />
       <SiteFooter />
     </div>
   );

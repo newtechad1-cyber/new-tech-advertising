@@ -1,3 +1,4 @@
+import ServiceQuestionLinks from '@/components/shared/ServiceQuestionLinks';
 import { useState } from 'react';
 import Header from '../components/landing/Header';
 import Footer from '../components/landing/Footer';
@@ -176,6 +177,7 @@ export default function AiAdvertising() {
         </section>
       </main>
 
+      <ServiceQuestionLinks servicePath="/ai-advertising" />
       <Footer />
       <SignupModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
       <Chatbot />
