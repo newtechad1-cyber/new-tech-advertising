@@ -783,6 +783,14 @@ export function getLessonSearchMetadata(collectionSlug, lesson) {
   };
 }
 
+// A Growth Show page is the video version of a lesson. Its search title names
+// the format so it does not compete with the lesson for the same title.
+export function growthShowSearchTitle(title) {
+  // Episode titles sometimes carry their own "| Growth Show Ep. 12" style suffix.
+  const clean = String(title || "").split(" | ")[0].trim();
+  return "Video: " + clean + " | NTA Growth Show";
+}
+
 export function getSeoMetadata(pathname, { publishedJournal = false } = {}) {
   const normalized = normalizePath(pathname);
   const legacyCanonical = LEGACY_CANONICALS[normalized];
@@ -790,7 +798,7 @@ export function getSeoMetadata(pathname, { publishedJournal = false } = {}) {
   const episode = SEED_GROWTH_SHOW_EPISODES.find(item => item.status === "Published" && canonicalPath === "/growth-show/" + item.slug);
   if (episode) {
     return {
-      title: episode.title + " | NTA",
+      title: growthShowSearchTitle(episode.title),
       description: clip(episode.summary, 158),
       canonical: canonicalUrl(canonicalPath),
       noIndex: false,

@@ -23,7 +23,7 @@ import { QUESTION_DISCOVERY_PAGES, SEARCH_RECOVERY_CONTENT_DATE, SEARCH_RECOVERY
 import { STREAMING_CAMPAIGN_GUIDE } from "../src/data/streamingCampaignGuide.js";
 import { ANSWER_TOPICS, ANSWER_FINDER_CONTENT_DATE, ANSWER_FINDER_ENTRY_PAGES, ANSWER_FINDER_CHANGED_PAGES } from "../src/lib/businessAnswerSearch.js";
 import { resolveYouTubeThumbnail } from "../src/lib/videoThumbnail.js";
-import { getPublicJournalArchive } from "../src/lib/journalIssueIdentity.js";
+import { getPublicJournalArchive, journalSearchTitle } from "../src/lib/journalIssueIdentity.js";
 import { APPLIANCE_OUTLET_CASE } from "../src/data/applianceOutletCase.js";
 import { getLocalServicePage } from "../src/data/localServicePages.js";
 import { CONTRACTOR_MARKETING_PAGE } from "../src/data/contractorMarketingPage.js";
@@ -66,7 +66,7 @@ const JOURNAL_ISSUES_BY_PATH = new Map(
 );
 const JOURNAL_METADATA_BY_PATH = new Map(
   PUBLISHED_JOURNAL_ISSUES.map(issue => [issue.pathname, {
-    title: issue.title,
+    title: journalSearchTitle(issue.issueNumber, issue.title),
     description: issue.description || "The latest practical update from New Tech Advertising.",
     canonical: issue.canonicalUrl,
     noIndex: false,
