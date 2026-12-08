@@ -52,3 +52,14 @@ test('every service in the question map renders its question section', () => {
     assert.ok(read('src/pages/' + file + '.jsx').includes(`<ServiceQuestionLinks servicePath="${path}" />`), file);
   }
 });
+
+test('the topic map points only to pages in the public sitemap', async () => {
+  const { TOPIC_CLUSTERS } = await import('../src/data/topicClusters.js');
+  const sitemap = read('public/sitemap.xml');
+  assert.equal(new Set(TOPIC_CLUSTERS.map((cluster) => cluster.id)).size, TOPIC_CLUSTERS.length);
+  for (const cluster of TOPIC_CLUSTERS) {
+    for (const page of [cluster.pillar, ...cluster.supporting]) {
+      assert.ok(sitemap.includes(`<loc>https://newtechadvertising.com${page.url}</loc>`), cluster.id + ' links a page outside the sitemap: ' + page.url);
+    }
+  }
+});
