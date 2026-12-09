@@ -267,6 +267,7 @@ export const ROUTE_OVERRIDES = {
   '/hvac-funnel/thank-you':      'noindex',
   '/growth-conversation':        'public',
   '/growth-guide':               'public',
+  '/your-audit':                 'noindex',
   '/growth-roadmap-generator':   'public',
   '/business-score':             'public',
   '/business-journey':           'public',
