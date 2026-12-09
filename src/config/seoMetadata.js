@@ -162,6 +162,12 @@ const STATIC_SEO = {
     title: "The NTA Growth Show: Practical AI and Small Business Growth",
     description: "Listen, watch and learn with Rick Hesse about practical AI, digital growth, customer trust, and the real work of building a stronger small business.",
   },
+  "/your-audit": {
+    title: "Your Business Gap Audit | New Tech Advertising",
+    description: "Questions about the Business Gap Audit Rick Hesse sent you? Ask Rick directly, pick a time to talk, or read the lessons behind it.",
+    canonical: "https://newtechadvertising.com/your-audit",
+    noIndex: true,
+  },
   "/growth-guide": {
     title: "Your Digital Growth Guide™ | Conversational Entry to NTA",
     description: "Ask Your Digital Growth Guide a question about your business, website, customers or practical AI. Begin with your question, read a useful answer, or contact Rick directly.",

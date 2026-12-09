@@ -69,6 +69,7 @@ import GetStarted from '@/pages/Get-Started';
 import FlagshipArticle from '@/legacy-page-components/FlagshipArticle';
 import GettingStarted from '@/pages/GettingStarted';
 import GrowthGuide from '@/pages/GrowthGuide';
+import YourAudit from '@/pages/YourAudit';
 import GrowthShow from '@/pages/GrowthShow';
 import GrowthShowEpisode from '@/pages/GrowthShowEpisode';
 import NativeGrowthEpisode11 from '@/pages/growth-show/show-me-before-you-sell-me';
@@ -348,6 +349,7 @@ export const PUBLIC_ROUTE_ALIASES = [
   alias('/web-accessibility-trust', WebAccessibilityTrust),
   alias('/websites-as-salespeople', WebsitesAsSalespeople),
   alias('/growth-guide', GrowthGuide),
+  alias('/your-audit', YourAudit),
   alias('/business-planning-guide', BusinessPlanningGuide),
   alias('/business-planning-guide/questions/:slug', StartingBusinessQuestion),
   alias('/growth-roadmap-generator', NTAGrowthRoadmapGenerator),
