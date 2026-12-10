@@ -14,6 +14,7 @@ import { NTA_SOCIAL_IMAGE_URL } from "../src/config/brandAssets.js";
 import { collectionsOrder, masterCurriculumMap } from "../src/data/masterCurriculum.js";
 import {
   KNOWLEDGE_QUESTION_LAST_UPDATED,
+  askingNowQuestions,
   knowledgeQuestions,
   getKnowledgeQuestionBySlug,
   getKnowledgeQuestionPath,
@@ -859,6 +860,7 @@ function knowledgeQuestionHubStaticBody(pathname) {
       <h1>Find an answer for your business</h1>
       <p>You do not need to learn everything at once. Begin with the question in front of you, get a clear answer, then follow the connected teaching only as far as it is useful.</p>
       <p>These answers draw on Rick Hesse’s business experience, customer conversations and practical work with AI. Search answers and lessons in your own words, or follow a familiar problem below.</p>
+      ${askingNowQuestions.length ? '<h2>Questions owners are asking right now</h2><ul>' + askingNowQuestions.map(question => '<li><a href="' + escapeHtml(getKnowledgeQuestionPath(question)) + '">' + escapeHtml(question.question) + '</a></li>').join('') + '</ul>' : ''}
       <h2>Or start with a familiar problem</h2>
       <ul>${ANSWER_TOPICS.map(topic => '<li><a href="' + escapeHtml(topic.primaryPaths[0]) + '">' + escapeHtml(topic.label) + '</a></li>').join('')}</ul>
       <h2>Browse the answers</h2>
