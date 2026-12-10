@@ -808,7 +808,8 @@ function homeStaticBody(pathname) {
       <p class="seo-lead">Find the one thing holding your business back, and fix that first.</p>
       <p class="speakable">Customers can’t find you. Inquiries slip through the cracks. Too much of the work depends on you.</p>
       <p>In a free 30-minute conversation, Rick helps you figure out which one matters most and what a practical first step looks like, before you spend anything.</p>
-      <nav aria-label="Start a conversation"><a href="https://calendar.app.google/p6ieYanvwhixXxZ67">Book a free 30-minute conversation with Rick</a> · <a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/contact">Call or text</a></nav>
+      <nav aria-label="Start a conversation"><a href="https://calendar.app.google/p6ieYanvwhixXxZ67">Book a free 30-minute conversation with Rick</a> · <a href="/free-audit">Get my free Business Gap Audit</a> · <a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/contact">Call or text</a></nav>
+      <p>Rather see where you stand first? The Gap Audit is free, with no call required and no obligation.</p>
       <blockquote><p>The brand setup was spot-on from day one. They used what I submitted and the content actually sounded like me.</p><footer>— Jay Monson, Monson Plumbing, Heating &amp; Excavating, Mason City. <a href="/case-studies/monson-plumbing">Read the Monson story</a></footer></blockquote>
       <h2>Or start with what’s slowing you down</h2>
       <ul>${paths.map(item => '<li><a href="' + escapeHtml(item.href) + '"><strong>' + escapeHtml(item.label) + '</strong></a>: ' + escapeHtml(item.description) + '</li>').join("")}</ul>
