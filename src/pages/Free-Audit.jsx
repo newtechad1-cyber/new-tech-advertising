@@ -14,14 +14,16 @@ const PHONE = '6414208816';
 const PHONE_DISPLAY = '641-420-8816';
 const SMS_BODY = encodeURIComponent("Hey, can you help me start a free Business Gap Audit?");
 
+// Copy Chief rewrite approved by Rick on December 10, 2026: describe the report
+// the owner actually receives (a public-information review), not a conversation.
 const AUDIT_ITEMS = [
-  'What you want to change or accomplish',
-  'What is happening in the business now',
-  'Where time, customers, or opportunities are getting stuck',
-  'The tools and processes you already use',
-  'What has worked and what has not',
-  'What appears to need attention first',
-  'A useful first-pass summary and next step',
+  'What your business already does well',
+  'How clearly your website explains what you do and who you serve',
+  'How easy it is for a customer to call, book, or ask a question',
+  'What your public social pages show customers',
+  'Three practical opportunities, explained in plain language',
+  'Quick wins you can act on yourself',
+  'A suggested first step, with no obligation',
 ];
 
 function TextMeButton() {
@@ -108,13 +110,13 @@ export default function FreeAudit() {
       <section className="bg-slate-950 text-white pt-24 pb-20 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
-            Start Your Free Business Gap Audit
+            See what’s holding your business back, in a free written audit.
           </h1>
           <p className="text-slate-300 text-lg md:text-xl leading-relaxed mb-5 max-w-2xl mx-auto">
-            Share your business website to begin. We will review the starting information, identify visible gaps and priorities, and give you a useful first-pass direction. Your team’s and customers’ everyday experience can help us understand the context when we talk through the next step.
+            Share your website and email address. We review what your customers can see publicly, including your website, how easy you are to reach, and your public social pages, and email you a short written Business Gap Audit: what’s working, three practical opportunities, and quick wins you can act on yourself.
           </p>
           <p className="text-slate-400 max-w-2xl mx-auto mb-10">
-            This free audit is designed to help you decide what deserves attention first. A deeper paid diagnostic is available only when more evidence, analysis, or a detailed Growth Roadmap would be useful.
+            It’s free, with no call required and no obligation. It’s based only on public information and prepared with help from AI, so it’s a useful first look, not a full investigation. If deeper work would help, we explain the optional paid diagnostic before anything begins.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -142,7 +144,7 @@ export default function FreeAudit() {
         <div className={step === 2 ? 'max-w-6xl mx-auto' : 'max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start'}>
           {step !== 2 && (
             <div>
-              <h2 className="text-3xl font-black text-slate-900 mb-6">What the Free Audit Covers</h2>
+              <h2 className="text-3xl font-black text-slate-900 mb-6">What your free audit includes</h2>
             <ul className="space-y-4 mb-8">
               {AUDIT_ITEMS.map(item => (
                 <li key={item} className="flex items-start gap-3 text-slate-700 text-lg">
@@ -160,6 +162,11 @@ export default function FreeAudit() {
                 <div><dt className="font-bold text-slate-900">How to check it</dt><dd>Follow that link on a phone and confirm that the call, email or request option is usable.</dd></div>
               </dl>
             </details>
+
+            <figure className="mb-6 rounded-2xl border border-slate-200 bg-white p-6">
+              <blockquote className="text-slate-800 text-lg leading-relaxed">&ldquo;The brand setup was spot-on from day one. They used what I submitted and the content actually sounded like me.&rdquo;</blockquote>
+              <figcaption className="mt-3 text-sm text-slate-600"><span className="font-semibold text-slate-900">Jay Monson</span>, Monson Plumbing, Heating &amp; Excavating, Mason City · <Link to="/case-studies/monson-plumbing" className="font-semibold text-blue-700 hover:underline">Read the Monson story</Link></figcaption>
+            </figure>
 
             <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6 text-slate-700 text-base leading-relaxed">
               <strong className="text-blue-900 block mb-1">Two levels, clearly separated.</strong>
