@@ -15,6 +15,7 @@ const relatedLessonsCatalog = {
   "digital-trust": { title: "What Is Digital Trust?", path: "/knowledge/what-is-digital-trust", kind: "Knowledge Library collection" },
   "truth-about-growth": { title: "The Truth About Business Growth", path: "/knowledge/truth-about-business-growth", kind: "Knowledge Library collection" },
   "ai-foundations": { title: "AI Foundations for Small Business", path: "/knowledge/ai-foundations", kind: "Knowledge Library collection" },
+  "ai-not-a-monster": { title: "AI Does Not Have to Be a Monster", path: "/knowledge/ai-foundations/ai-does-not-have-to-be-a-monster", kind: "Knowledge Library lesson" },
 };
 
 // The site has no Tailwind typography plugin, so `prose` classes do nothing.
@@ -112,6 +113,16 @@ export default function POVArticleView() {
           <div className="py-16 px-6">
             <div className="max-w-3xl mx-auto [&>h2:first-child]:mt-0">
               <ReactMarkdown components={markdownComponents}>{article.content}</ReactMarkdown>
+              {article.fullVersionPath && (
+                <aside className="mt-12 rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+                  <p className="text-slate-300">
+                    This is the Point of View version of a longer essay. If you want the complete story, with more of the examples behind it,{' '}
+                    <Link to={article.fullVersionPath} className="font-medium text-blue-400 underline underline-offset-4 hover:text-blue-300">
+                      read the full-length version
+                    </Link>.
+                  </p>
+                </aside>
+              )}
             </div>
           </div>
         </article>
