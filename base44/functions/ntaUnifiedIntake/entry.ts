@@ -148,6 +148,12 @@ const TRUSTED_PUBLIC_ORIGINS = new Set([
 ]);
 // Only fixed, visitor-safe Core errors may cross the public intake boundary.
 // Never forward upstream response.data, error.message, diagnostic IDs or headers.
+// Fixed public wording, matched by status so no Core text is echoed verbatim.
+const FREE_AUDIT_DUPLICATE_MESSAGES: Record<string, string> = {
+  already_in_progress: 'A Free Business Gap Audit is already being prepared for this email. Please check your inbox in a few minutes.',
+  already_submitted: 'We already sent a Free Business Gap Audit to this email. Please check your inbox (and spam folder) for the report, or call or text Rick at 641-420-8816 if you need help.',
+};
+
 const PUBLIC_CORE_REJECTIONS: Record<number, { code: string; error: string }> = {
   400: { code: 'NTA_INPUT_INVALID', error: 'Please check your information and try again.' },
   409: { code: 'NTA_REQUEST_CONFLICT', error: 'This request could not be completed. Please review your details or contact us for help.' },
@@ -453,6 +459,16 @@ Deno.serve(async (req) => {
     }
     // Preserve only known, intentional visitor actions. Unknown Core errors
     // are connection failures, not public diagnostic or resource details.
+    // Core's duplicate free-audit answers are written for visitors: pass the
+    // exact, known messages through instead of the generic conflict text.
+    const upstreamData = error?.response?.data;
+    if (upstreamStatus === 409 && FREE_AUDIT_DUPLICATE_MESSAGES[upstreamData?.status]) {
+      return Response.json({
+        success: false,
+        status: upstreamData.status,
+        error: FREE_AUDIT_DUPLICATE_MESSAGES[upstreamData.status],
+      }, { status: 409 });
+    }
     if (upstreamStatus === 409 && error?.response?.data?.code === 'NTA_INTAKE_REQUEST_CONFLICT') {
       return Response.json({
         code: 'NTA_INTAKE_REQUEST_CONFLICT',
