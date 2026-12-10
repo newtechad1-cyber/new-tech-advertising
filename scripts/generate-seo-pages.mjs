@@ -32,6 +32,7 @@ import { SERVICE_QUESTION_LINKS } from "../src/data/serviceQuestionLinks.js";
 import { GET_FOUND_OFFER } from "../src/data/getFoundOffer.js";
 import { serviceAreaSchema } from "../src/config/serviceArea.js";
 import { pointOfViewArticles } from "../src/data/povArticles.js";
+import { AI_MIRROR_ARTICLE_CONTENT } from "../src/data/aiMirrorArticle.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
@@ -1745,7 +1746,70 @@ function approvedLessonStaticBody(pathname) {
     '<h1>' + escapeHtml(lesson.title) + '</h1>' +
     '<p>' + escapeHtml(lesson.description) + '</p>' +
     approvedLessonMarkup(lesson.content) +
+    (collection.lessons.length > 1 ? '<h2>More in ' + escapeHtml(collection.title) + '</h2><ul>' + collection.lessons.filter(item => item.slug !== lesson.slug).slice(0, 6).map(item => '<li><a href="/knowledge/' + escapeHtml(collectionSlug) + '/' + escapeHtml(item.slug) + '">' + escapeHtml(item.title) + '</a></li>').join('') + '</ul>' : '') +
     '<nav aria-label="Related NTA resources"><a href="/knowledge/' + escapeHtml(collectionSlug) + '">' + escapeHtml(collection.title) + '</a><a href="/knowledge">Knowledge Library</a></nav>' +
+    '</article></main>';
+}
+
+// Every curriculum lesson: crawlers, AI answer systems and no-JavaScript readers get
+// the complete lesson Rick wrote (from src/data), not a one-line summary. The six
+// lessons above keep their reviewed markup; this covers all the others.
+function curriculumLessonMarkup(markdown) {
+  return String(markdown || "").trim().split(/\n\s*\n/).map(block => {
+    const lines = block.trim().split("\n").map(line => line.trim()).filter(Boolean);
+    if (!lines.length) return "";
+    if (lines.length === 1 && /^#{1,6} /.test(lines[0])) return "<h2>" + approvedLessonInline(lines[0].replace(/^#{1,6} /, "")) + "</h2>";
+    if (lines.every(line => /^> ?/.test(line))) return "<blockquote><p>" + approvedLessonInline(lines.map(line => line.replace(/^> ?/, "")).join(" ")) + "</p></blockquote>";
+    if (lines.every(line => /^[-*•] /.test(line))) return "<ul>" + lines.map(line => "<li>" + approvedLessonInline(line.replace(/^[-*•] /, "")) + "</li>").join("") + "</ul>";
+    if (lines.every(line => /^\d+[.)] /.test(line))) return "<ol>" + lines.map(line => "<li>" + approvedLessonInline(line.replace(/^\d+[.)] /, "")) + "</li>").join("") + "</ol>";
+    if (/^#{1,6} /.test(lines[0])) return "<h2>" + approvedLessonInline(lines[0].replace(/^#{1,6} /, "")) + "</h2>" + curriculumLessonMarkup(lines.slice(1).join("\n"));
+    if (/^---+$/.test(lines.join(""))) return "";
+    return "<p>" + approvedLessonInline(lines.join(" ")) + "</p>";
+  }).join("\n");
+}
+
+// Lessons that live outside the main curriculum but are public Knowledge Library pages.
+const STANDALONE_LESSONS = {
+  "/knowledge/ai-humanity/ai-is-a-mirror-not-a-god": () => ({
+    collection: { slug: "ai-humanity", title: "AI and Humanity", lessons: [] },
+    lesson: {
+      slug: "ai-is-a-mirror-not-a-god", title: "AI Is a Mirror, Not a God", content: AI_MIRROR_ARTICLE_CONTENT,
+      description: "AI did not appear from somewhere outside humanity. We created it from our accumulated knowledge, which means it reflects both our wisdom and our brokenness.",
+    },
+  }),
+};
+
+function curriculumLessonIdentity(pathname) {
+  if (STANDALONE_LESSONS[pathname]) return STANDALONE_LESSONS[pathname]();
+  const match = String(pathname).match(/^\/knowledge\/([^/]+)\/([^/]+)$/);
+  if (!match || match[1] === "questions") return null;
+  const collection = collectionsOrder.find(item => item.slug === match[1]);
+  const lesson = collection?.lessons.find(item => item.slug === match[2]);
+  return lesson && typeof lesson.content === "string" && lesson.content.trim() ? { collection, lesson } : null;
+}
+
+function curriculumLessonStaticBody(pathname, metadata) {
+  const identity = curriculumLessonIdentity(pathname);
+  if (!identity) return "";
+  const { collection, lesson } = identity;
+  const entry = contentByCanonical.get(metadata.canonical) || {};
+  const lessonPath = slug => "/knowledge/" + collection.slug + "/" + slug;
+  const neighbor = slug => collection.lessons.find(item => item.slug === slug);
+  const previous = neighbor(lesson.previousLessonSlug), next = neighbor(lesson.nextLessonSlug);
+  const related = collection.lessons.filter(item => item.slug !== lesson.slug).slice(0, 6);
+  return '<main data-prerendered="true" class="seo-shell"><article>' +
+    '<nav aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/knowledge">Knowledge Library</a> › <a href="/knowledge/' + escapeHtml(collection.slug) + '">' + escapeHtml(collection.title) + '</a></nav>' +
+    '<p class="seo-kicker">NTA Knowledge Library · ' + escapeHtml(collection.title) + '</p>' +
+    '<h1>' + escapeHtml(lesson.title) + '</h1>' +
+    '<p class="speakable">' + escapeHtml(lesson.description || entry.description || metadata.description) + '</p>' +
+    '<p>By ' + escapeHtml(entry.author || "Rick Hesse") + (entry.lastModified ? ' · Updated <time datetime="' + escapeHtml(entry.lastModified) + '">' + escapeHtml(entry.lastModified) + '</time>' : '') + (lesson.readingTime ? ' · ' + escapeHtml(lesson.readingTime) : '') + '</p>' +
+    curriculumLessonMarkup(lesson.content) +
+    (lesson.takeaway ? '<h2>Key takeaway</h2><p>' + approvedLessonInline(lesson.takeaway) + '</p>' : '') +
+    '<nav aria-label="Lesson navigation">' +
+    (previous ? '<a href="' + escapeHtml(lessonPath(previous.slug)) + '">Previous lesson: ' + escapeHtml(previous.title) + '</a>' : '') +
+    (next ? '<a href="' + escapeHtml(lessonPath(next.slug)) + '">Next lesson: ' + escapeHtml(next.title) + '</a>' : '') + '</nav>' +
+    (related.length ? '<h2>More in ' + escapeHtml(collection.title) + '</h2><ul>' + related.map(item => '<li><a href="' + escapeHtml(lessonPath(item.slug)) + '">' + escapeHtml(item.title) + '</a></li>').join('') + '</ul>' : '') +
+    '<nav aria-label="Related NTA resources"><a href="/knowledge/' + escapeHtml(collection.slug) + '">' + escapeHtml(collection.title) + '</a><a href="/knowledge">Knowledge Library</a><a href="/knowledge/questions">Small-business questions</a></nav>' +
     '</article></main>';
 }
 
@@ -1897,6 +1961,7 @@ function shellMarkup(metadata, pathname) {
     || podcastStaticBody(pathname)
     || authorityPageStaticBody(pathname)
     || approvedLessonStaticBody(pathname)
+    || curriculumLessonStaticBody(pathname, metadata)
     || aiContentStaticBody(pathname, metadata)
     || localServiceStaticBody(pathname)
     || contractorPageStaticBody(pathname)
@@ -2188,6 +2253,23 @@ function aiContentSchemaMarkup(pathname, metadata) {
           url: lesson.canonicalUrl,
         }))
       } : {}),
+    });
+  }
+
+  if (pathname.startsWith('/knowledge/') && ['LearningResource', 'LearningCollection'].includes(content.contentType)) {
+    const [, collectionSlug, lessonSlug] = pathname.split('/').slice(1);
+    const collection = collectionsOrder.find(item => item.slug === collectionSlug);
+    const items = [
+      { name: 'Home', item: SITE_ORIGIN + '/' },
+      { name: 'Knowledge Library', item: SITE_ORIGIN + '/knowledge' },
+      ...(collection ? [{ name: collection.title, item: SITE_ORIGIN + '/knowledge/' + collection.slug }]
+        : collectionSlug ? [{ name: (lessonSlug ? contentByCanonical.get(SITE_ORIGIN + '/knowledge/' + collectionSlug)?.title : content.title) || collectionSlug.replace(/-/g, ' '), item: SITE_ORIGIN + '/knowledge/' + collectionSlug }] : []),
+      ...(lessonSlug ? [{ name: content.title || metadata.title, item: canonical }] : []),
+    ];
+    if (items.length > 2) schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: items.map((entry, index) => ({ '@type': 'ListItem', position: index + 1, name: entry.name, item: entry.item })),
     });
   }
 
