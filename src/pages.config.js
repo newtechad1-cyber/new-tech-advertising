@@ -297,6 +297,12 @@ import LessonDoorwayQuestionPage22 from './pages/knowledge/questions/should-my-b
 import LessonDoorwayQuestionPage23 from './pages/knowledge/questions/how-do-i-turn-good-conversations-into-finished-work';
 import LessonDoorwayQuestionPage24 from './pages/knowledge/questions/how-should-i-start-a-conversation-with-a-new-customer';
 import LessonDoorwayQuestionPage25 from './pages/knowledge/questions/should-my-website-and-back-office-be-connected';
+import TrendingQuestionPage01 from './pages/knowledge/questions/why-is-my-website-getting-less-traffic-from-google';
+import TrendingQuestionPage02 from './pages/knowledge/questions/what-if-ai-gets-my-business-information-wrong';
+import TrendingQuestionPage03 from './pages/knowledge/questions/is-seo-dead-now-that-ai-answers-questions';
+import TrendingQuestionPage04 from './pages/knowledge/questions/should-my-business-use-ai-to-answer-the-phone';
+import TrendingQuestionPage05 from './pages/knowledge/questions/should-my-small-business-be-on-reddit';
+import TrendingQuestionPage06 from './pages/knowledge/questions/how-do-i-know-if-customers-found-me-through-ai';
 import RestaurantSolutions from './pages/RestaurantSolutions';
 import DigitalGrowthAdvisor from './pages/DigitalGrowthAdvisor';
 import OurStory from './pages/OurStory';
@@ -564,6 +570,12 @@ const PAGES = {
   'knowledge/questions/how-do-i-turn-good-conversations-into-finished-work': LessonDoorwayQuestionPage23,
   'knowledge/questions/how-should-i-start-a-conversation-with-a-new-customer': LessonDoorwayQuestionPage24,
   'knowledge/questions/should-my-website-and-back-office-be-connected': LessonDoorwayQuestionPage25,
+  'knowledge/questions/why-is-my-website-getting-less-traffic-from-google': TrendingQuestionPage01,
+  'knowledge/questions/what-if-ai-gets-my-business-information-wrong': TrendingQuestionPage02,
+  'knowledge/questions/is-seo-dead-now-that-ai-answers-questions': TrendingQuestionPage03,
+  'knowledge/questions/should-my-business-use-ai-to-answer-the-phone': TrendingQuestionPage04,
+  'knowledge/questions/should-my-small-business-be-on-reddit': TrendingQuestionPage05,
+  'knowledge/questions/how-do-i-know-if-customers-found-me-through-ai': TrendingQuestionPage06,
   'knowledge/questions/how-can-a-small-business-use-ai': HowCanASmallBusinessUseAI,
   'knowledge/questions/where-should-i-start-with-ai': WhereShouldIStartWithAiQuestionPage,
   'knowledge/questions/what-can-chatgpt-do-for-a-small-business': WhatCanChatgptDoForASmallBusinessQuestionPage,
