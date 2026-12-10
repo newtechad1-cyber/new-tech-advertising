@@ -1,4 +1,4 @@
-import { ArrowRight, Calendar, CircleHelp, Inbox, Link2, MessageCircle, Search } from 'lucide-react';
+import { ArrowRight, Calendar, CircleHelp, ClipboardCheck, Inbox, Link2, MessageCircle, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { trackJourneyEvent } from '@/lib/journeyAnalytics';
 import { BOOKING_EXTERNAL_URL } from '@/components/config/bookingConfig';
@@ -76,8 +76,11 @@ export default function HeroSection() {
           </div>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href={BOOKING_EXTERNAL_URL} target="_blank" rel="noopener noreferrer" id="homepage-book-conversation" onClick={() => trackJourneyEvent('booking_opened', { route: '/', step: 'book_conversation', source: 'homepage_hero' })} className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-4 font-bold text-white transition-colors hover:bg-blue-500"><Calendar className="h-5 w-5" aria-hidden="true" /> Book a free 30-minute conversation with Rick</a>
-            <Link to="/growth-guide" id="homepage-growth-guide-launcher" aria-haspopup="dialog" onClick={(event) => { event.preventDefault(); openGrowthGuide(); }} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-900/60 px-7 py-4 font-bold text-white transition-colors hover:border-slate-400 hover:bg-slate-800"><MessageCircle className="h-5 w-5" /> Not ready to talk? Ask Your Digital Growth Guide™</Link>
+            <Link to="/free-audit" id="homepage-free-audit" onClick={() => trackJourneyEvent('free_audit_opened', { route: '/', step: 'free_audit', source: 'homepage_hero' })} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-900/60 px-7 py-4 font-bold text-white transition-colors hover:border-slate-400 hover:bg-slate-800"><ClipboardCheck className="h-5 w-5" aria-hidden="true" /> Get my free Business Gap Audit</Link>
           </div>
+          {/* Rick's give-value-first approach: the audit is useful before any conversation. */}
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">Rather see where you stand first? The Gap Audit is free, with no call required and no obligation.</p>
+          <Link to="/growth-guide" id="homepage-growth-guide-launcher" aria-haspopup="dialog" onClick={(event) => { event.preventDefault(); openGrowthGuide(); }} className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-cyan-300 hover:text-white"><MessageCircle className="h-4 w-4" aria-hidden="true" /> Not ready to talk? Ask Your Digital Growth Guide™</Link>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">The first conversation is free. We’ll confirm what we heard before recommending a next step. You stay in control of important decisions.</p>
           <p className="mt-2 text-sm text-slate-400"><Link to="/contact" className="inline-flex min-h-11 items-center gap-1 font-semibold text-cyan-300 hover:text-white">Prefer to call or text?</Link> · <Link to="/knowledge/questions" className="inline-flex min-h-11 items-center gap-1 font-semibold text-cyan-300 hover:text-white">Prefer to learn first? Understand practical AI and business growth in plain language</Link></p>
 
