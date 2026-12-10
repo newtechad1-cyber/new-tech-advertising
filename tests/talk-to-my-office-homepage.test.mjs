@@ -17,6 +17,8 @@ test('homepage source preserves both visitor-chosen Guide entrances and their co
   assert.match(hero, /to="\/growth-guide" id="homepage-growth-guide-launcher"/);
   assert.match(hero, /Not ready to talk\? Ask Your Digital Growth Guide™/);
   assert.match(hero, /href=\{BOOKING_EXTERNAL_URL\}[^>]*id="homepage-book-conversation"/);
+  assert.match(hero, /to="\/free-audit" id="homepage-free-audit"/);
+  assert.match(hero, /no call required and no obligation/);
   assert.match(hero, /to="\/contact"/);
   assert.match(hero, /openGrowthGuide\('homepage_question_paths', 'I do not know what to fix first\.'\)/);
   assert.match(hero, /dispatchEvent\(new CustomEvent\('nta:open-growth-guide'/);
