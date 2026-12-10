@@ -6,6 +6,7 @@ import { CONTRACTOR_MARKETING_PAGE } from "../data/contractorMarketingPage.js";
 import { getCollectionBySlug, getLessonBySlug } from "../data/masterCurriculum.js";
 import { SEED_GROWTH_SHOW_EPISODES } from "../data/growthShowEpisodes.js";
 import { pointOfViewArticles } from "../data/povArticles.js";
+import { flagshipArticleToolsVsSystem, flagshipArticleDIYToDFY } from "../data/flagshipArticles.js";
 
 const SITE_ORIGIN = "https://newtechadvertising.com";
 
@@ -835,7 +836,7 @@ export function getSeoMetadata(pathname, { publishedJournal = false } = {}) {
   const condensedPov = pointOfViewArticles.find(item => item.fullVersionPath && canonicalPath === item.fullVersionPath);
   if (condensedPov) {
     return {
-      title: condensedPov.title + " (Full Essay) | The NTA Point of View",
+      title: ([flagshipArticleToolsVsSystem, flagshipArticleDIYToDFY].find(item => condensedPov.fullVersionPath === "/knowledge/articles/" + item.slug)?.title || condensedPov.title) + " | Full Essay | NTA",
       description: clip(condensedPov.metaDescription || condensedPov.description, 158),
       canonical: canonicalUrl("/point-of-view/" + condensedPov.slug),
       noIndex: false,
