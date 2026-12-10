@@ -1,6 +1,7 @@
 import { recentKnowledgeQuestions } from './recentLessonQuestions';
 import { localBusinessQuestions } from './localBusinessQuestions.js';
 import { lessonDoorwayQuestions } from './lessonDoorwayQuestions.js';
+import { trendingDoorwayQuestions } from './trendingDoorwayQuestions.js';
 
 export const KNOWLEDGE_QUESTION_LAST_UPDATED = '2026-09-11';
 
@@ -26,6 +27,7 @@ export const knowledgeQuestions = [
   ...localBusinessQuestions,
   ...recentKnowledgeQuestions,
   ...lessonDoorwayQuestions,
+  ...trendingDoorwayQuestions,
   {
     group: 'trust-and-visibility',
     slug: "why-should-a-business-listen-before-selling",
