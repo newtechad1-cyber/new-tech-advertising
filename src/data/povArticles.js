@@ -10,12 +10,76 @@ export const pointOfViewArticles = [
     readingTime: "5 min read",
     seoTitle: "Why I Built NTA | The NTA Point of View",
     metaDescription: "Understand Rick Hesse's personal business journey and why he created the NTA Operating System for small businesses.",
-    content: `When I first started seriously researching artificial intelligence... (Content preserved from previous versions and integrated into the POV journey.)`,
-    relatedLessonIds: ["business-foundations", "digital-trust"]
+    content: `For most of my career, I've had a habit of seeing things early. Sometimes too early.
+
+I started in television sales back in 1989. In television, we used to talk about "sight, sound, motion, and emotion." Then the internet arrived and changed the game forever. Over the years I've owned businesses, sold advertising, built websites, produced television commercials, studied search engines, and now spend my days working alongside artificial intelligence.
+
+Back in 2012, I was working with QR codes long before most businesses even knew what they were. Years later, they became mainstream. That pattern repeated itself many times.
+
+Now it's happening again with AI.
+
+### Business Owners Aren't Lacking Effort
+
+I didn't start NTA because I wanted another agency.
+
+I started it because, after spending most of my life in business, I realized something that bothered me.
+
+Business owners aren't usually lacking effort. They're lacking clarity.
+
+They work long hours. They care about their customers. They invest in advertising. They build websites. They try social media. They buy software.
+
+Yet many still feel like they're guessing.
+
+I've been there. I know what it feels like to spend money on marketing while wondering if it would have been better spent on your family, your employees, or simply left in the bank.
+
+That's not a good feeling. And it shouldn't be the normal way to run a business.
+
+### The Problem Isn't Technology
+
+Most people think small businesses struggle because they don't have enough technology. I don't believe that.
+
+Technology has never been more available. The problem is that technology has become more confusing. Every week there's another platform, another expert, another promise, another tool that's supposed to solve everything.
+
+Business owners don't need more confusion. They need someone who can help them see which pieces actually matter.
+
+### Why AI Changed Everything
+
+For decades I had ideas that were bigger than the team I could build. I needed programmers, designers, writers, researchers, video editors, and developers. Sometimes I found wonderful people. Sometimes I didn't.
+
+Today I still believe people matter most. But now I also have something I never had before: AI.
+
+Not because it replaces people. Because it gives experienced people better tools.
+
+I often describe AI this way: it's the team I've been trying to build for forty years. That doesn't make AI the teacher. It makes it a powerful partner. My responsibility is still to ask good questions, make wise decisions, and help business owners understand what we're building together.
+
+### Teaching Before Selling
+
+This may be the biggest difference between NTA and many marketing companies.
+
+I'm not trying to convince you that you need my services. I'm trying to help you understand your business more clearly.
+
+Sometimes that means you'll become a client. Sometimes it means you'll leave with a better understanding of your business and never spend a dollar with me. I'm okay with either outcome.
+
+Because my mission is bigger than making a sale. My mission is helping business owners make better decisions.
+
+### My Promise
+
+Everything we build at NTA begins with one simple promise:
+
+> "If you can offer me enough trust to begin, I will work to earn enough trust to continue."
+
+I don't expect trust because I have a website, or because I know AI, or because I've been in business a long time. Trust should be earned. One conversation. One recommendation. One project. One lesson at a time.
+
+### Where This Journey Goes Next
+
+The five articles that follow explain what I learned along the way: why tools alone never became a system, what AI is and isn't, why knowing how isn't the same as getting it done, and why your business and your website are experiences your customers feel whether you designed them or not.`,
+    relatedLessonIds: ["why-nta-exists", "business-foundations"]
   },
   {
     id: "tools-without-a-system",
     slug: "tools-without-a-system",
+    // The complete flagship essay this article condenses. It canonicalizes here.
+    fullVersionPath: "/knowledge/articles/they-sold-me-the-tools-they-didnt-give-me-a-system",
     title: "They Sold Me the Tools. They Didn't Give Me a System.",
     subtitle: "Access is not understanding.",
     order: 2,
@@ -76,20 +140,68 @@ The lesson I finally learned is simple: Do not begin with the tool. Begin with t
 
 If you ask an AI tool to write an article about your services without explaining your philosophy, your customers, or your unique approach, it will write a generic, forgettable article. It cannot guess what you believe. It can only synthesize what it has been fed. When business owners say "AI content is garbage," what they usually mean is "AI content produced without deep business context is garbage."
 
+### A Mirror, Not an Authority
+
+AI has been trained on an enormous amount of human language. It can recognize common patterns in how people explain things, solve problems, and think about business.
+
+That can be useful. But it does not make AI the final authority.
+
+A mirror can show me something I have not noticed before, but the mirror does not get to decide what that reflection means. That responsibility remains mine.
+
 ### The Working Assistant
 
 At NTA, we do not view AI as an autonomous manager that runs your company while you sleep. We view it as an exceptionally fast, knowledgeable assistant that requires human oversight. It can organize your notes into structured training. It can draft follow-up emails based on your sales style. It can summarize long client histories before a meeting. It can repurpose a strong piece of content into multiple formats. 
 
 It handles the repetitive, time-consuming parts of communication and organization so the human owner has more energy for relationships, strategy, and final approvals.
 
+### Begin With One Real Problem
+
+A business owner does not need to understand every technical detail behind artificial intelligence before receiving value from it.
+
+The owner may simply need help organizing a confusing list of tasks. An employee may need help turning years of experience into a written procedure. A salesperson may need help preparing questions before a meeting.
+
+Those are not science-fiction problems. They are ordinary human problems, and artificial intelligence can help with them.
+
+So don't begin with:
+
+> How will AI change the entire world?
+
+Begin with:
+
+> What is one useful thing I need help understanding or accomplishing today?
+
+A practical experience changes the conversation. AI stops feeling like a distant force. It becomes a tool sitting on the workbench.
+
+### Productivity Is Not Just Doing More
+
+Artificial intelligence is often promoted as a way to do more work in less time. Sometimes that is valuable. But productivity should mean more than producing a greater volume of activity.
+
+A business does not necessarily need more content. It needs clearer communication. It may not need more leads. It may need better follow-up. It may not need more software. It may need the systems it already owns to work together.
+
+Sometimes the best use of AI is reducing unnecessary work, helping someone make a better decision, or revealing that a task should not be done at all.
+
+Useful productivity creates more clarity, not merely more motion.
+
+### The Wisdom Still Comes From Life
+
+Artificial intelligence can process an enormous amount of information. But information is not the same as wisdom.
+
+Wisdom comes from living. It comes from experience, failure, and responsibility. It comes from making decisions when the answer is unclear, keeping promises, and seeing the consequences of our actions.
+
+AI has not lived your life. It has not served your customers. It has not carried your responsibilities.
+
+That is why it can help you think, but it cannot do your thinking for you.
+
 ### You Are Still Responsible
 
 The business owner remains responsible for the customer experience. AI assists under human direction. It does not replace business judgment, personal relationships, or final approval. When you understand AI as a tool for leverage rather than a replacement for leadership, it becomes incredibly useful.`,
-    relatedLessonIds: ["ai-foundations", "digital-trust"]
+    relatedLessonIds: ["ai-not-a-monster", "ai-foundations"]
   },
   {
     id: "diy-to-dfy",
     slug: "from-diy-to-done-for-you",
+    // The complete flagship essay this article condenses. It canonicalizes here.
+    fullVersionPath: "/knowledge/articles/diy-was-the-idea-done-for-you-became-the-answer",
     title: "From Do-It-Yourself to Done-for-You",
     subtitle: "Why ability doesn't equal execution.",
     order: 4,
@@ -618,3 +730,9 @@ It should become part of the experience your business creates.`,
     relatedLessonIds: ["digital-trust", "truth-about-growth"]
   }
 ];
+// Reading time from the article text itself (about 225 words a minute),
+// so the label stays right when an article is edited.
+export function povReadingTime(article) {
+  const words = String(article?.content || '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 225)) + ' min read';
+}

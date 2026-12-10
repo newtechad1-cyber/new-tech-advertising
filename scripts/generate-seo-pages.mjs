@@ -31,6 +31,7 @@ import { CONTRACTOR_MARKETING_PAGE } from "../src/data/contractorMarketingPage.j
 import { SERVICE_QUESTION_LINKS } from "../src/data/serviceQuestionLinks.js";
 import { GET_FOUND_OFFER } from "../src/data/getFoundOffer.js";
 import { serviceAreaSchema } from "../src/config/serviceArea.js";
+import { pointOfViewArticles } from "../src/data/povArticles.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
@@ -1748,6 +1749,52 @@ function approvedLessonStaticBody(pathname) {
     '</article></main>';
 }
 
+// The Point of View reading journey: crawlers and no-JavaScript readers get the
+// whole article and the path to the next one, not a generic placeholder.
+function povMarkup(markdown) {
+  return String(markdown || "").trim().split(/\n\s*\n/).map(block => {
+    const lines = block.trim().split("\n");
+    if (lines.length === 1 && /^#{1,4} /.test(lines[0])) {
+      return "<h2>" + approvedLessonInline(lines[0].replace(/^#{1,4} /, "")) + "</h2>";
+    }
+    if (lines.every(line => /^> ?/.test(line))) {
+      return "<blockquote><p>" + approvedLessonInline(lines.map(line => line.replace(/^> ?/, "")).join(" ")) + "</p></blockquote>";
+    }
+    if (lines.every(line => /^[-*] /.test(line))) {
+      return "<ul>" + lines.map(line => "<li>" + approvedLessonInline(line.slice(2)) + "</li>").join("") + "</ul>";
+    }
+    return "<p>" + approvedLessonInline(lines.join(" ")) + "</p>";
+  }).join("\n");
+}
+
+function povStaticBody(pathname) {
+  const list = '<ol>' + pointOfViewArticles.map(a => '<li><a href="/point-of-view/' + escapeHtml(a.slug) + '">' + escapeHtml(a.title) + '</a> — ' + escapeHtml(a.questionAnswered) + '</li>').join('') + '</ol>';
+  if (pathname === '/point-of-view') {
+    const item = AUTHORITY_PAGE_CONTENT['/point-of-view'];
+    return '<main data-prerendered="true" class="seo-shell"><article>' +
+      '<p class="seo-kicker">' + escapeHtml(item.kicker) + '</p>' +
+      '<h1>The NTA Point of View</h1>' +
+      '<p class="speakable">' + escapeHtml(item.answer) + '</p>' +
+      '<h2>Six Articles, Best Read in Order</h2>' + list +
+      '<h2>Continue with NTA</h2><nav aria-label="Related NTA resources"><a href="/knowledge">Knowledge Library</a><a href="/business-score">Take the Business Score</a><a href="/growth-conversation">Start a Growth Conversation</a></nav>' +
+      '</article></main>';
+  }
+  const index = pointOfViewArticles.findIndex(a => pathname === '/point-of-view/' + a.slug);
+  if (index < 0) return '';
+  const article = pointOfViewArticles[index];
+  const next = pointOfViewArticles[index + 1];
+  return '<main data-prerendered="true" class="seo-shell"><article>' +
+    '<p class="seo-kicker">The NTA Point of View · Article ' + article.order + ' of ' + pointOfViewArticles.length + '</p>' +
+    '<h1>' + escapeHtml(article.title) + '</h1>' +
+    '<p class="speakable">' + escapeHtml(article.subtitle) + ' ' + escapeHtml(article.questionAnswered) + '</p>' +
+    povMarkup(article.content) +
+    (article.fullVersionPath ? '<p><a href="' + escapeHtml(article.fullVersionPath) + '">Read the full-length version</a></p>' : '') +
+    '<nav aria-label="Point of View articles">' +
+    (next ? '<a href="/point-of-view/' + escapeHtml(next.slug) + '">Up next: ' + escapeHtml(next.title) + '</a>' : '<a href="/knowledge">Keep learning in the Knowledge Library</a>') +
+    '<a href="/point-of-view">All six Point of View articles</a></nav>' +
+    '</article></main>';
+}
+
 function growthShowStaticBody(pathname) {
   const episode = SEED_GROWTH_SHOW_EPISODES.find(e => e.status === 'Published' && pathname === '/growth-show/' + e.slug);
   if (!episode) return '';
@@ -1845,6 +1892,7 @@ function shellMarkup(metadata, pathname) {
   const body = pathname === '/404'
     ? '<main data-prerendered="true" class="seo-shell"><article><h1>Page not found</h1><p>This address is not part of the public NTA website.</p><nav aria-label="Find an NTA page"><a href="/">Return home</a><a href="/knowledge">Browse the Knowledge Library</a><a href="/contact">Contact NTA</a></nav></article></main>'
     : journalArchiveStaticBody(pathname)
+    || povStaticBody(pathname)
     || growthShowStaticBody(pathname)
     || podcastStaticBody(pathname)
     || authorityPageStaticBody(pathname)

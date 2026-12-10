@@ -5,6 +5,8 @@ import { LOCAL_SERVICE_PAGES } from "../data/localServicePages.js";
 import { CONTRACTOR_MARKETING_PAGE } from "../data/contractorMarketingPage.js";
 import { getCollectionBySlug, getLessonBySlug } from "../data/masterCurriculum.js";
 import { SEED_GROWTH_SHOW_EPISODES } from "../data/growthShowEpisodes.js";
+import { pointOfViewArticles } from "../data/povArticles.js";
+import { flagshipArticleToolsVsSystem, flagshipArticleDIYToDFY } from "../data/flagshipArticles.js";
 
 const SITE_ORIGIN = "https://newtechadvertising.com";
 
@@ -809,6 +811,34 @@ export function getSeoMetadata(pathname, { publishedJournal = false } = {}) {
       title: clip(video.title + " | New Tech Advertising", 80),
       description: clip(video.description, 158),
       canonical: canonicalUrl(video.path),
+      noIndex: false,
+      routeSpecific: true,
+    };
+  }
+
+  // The six Point of View articles are public reading, not missing pages.
+  const povArticle = canonicalPath.startsWith("/point-of-view/")
+    ? pointOfViewArticles.find(item => canonicalPath === "/point-of-view/" + item.slug)
+    : null;
+  if (povArticle) {
+    return {
+      title: povArticle.seoTitle || povArticle.title + " | The NTA Point of View",
+      description: clip(povArticle.metaDescription || povArticle.description, 158),
+      canonical: canonicalUrl(canonicalPath),
+      noIndex: false,
+      routeSpecific: true,
+    };
+  }
+
+  // Full-length flagship essays share their opening with a Point of View
+  // article. They stay readable but point search engines to the Point of View
+  // version, so the same text is indexed at one address only.
+  const condensedPov = pointOfViewArticles.find(item => item.fullVersionPath && canonicalPath === item.fullVersionPath);
+  if (condensedPov) {
+    return {
+      title: ([flagshipArticleToolsVsSystem, flagshipArticleDIYToDFY].find(item => condensedPov.fullVersionPath === "/knowledge/articles/" + item.slug)?.title || condensedPov.title) + " | Full Essay | NTA",
+      description: clip(condensedPov.metaDescription || condensedPov.description, 158),
+      canonical: canonicalUrl("/point-of-view/" + condensedPov.slug),
       noIndex: false,
       routeSpecific: true,
     };
