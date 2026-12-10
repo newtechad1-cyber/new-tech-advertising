@@ -1769,22 +1769,40 @@ function snapshotInline(text, links) {
   return html;
 }
 
-function snapshotStaticBody(pathname, metadata) {
-  const blocks = PAGE_SNAPSHOTS[pathname];
-  if (!Array.isArray(blocks) || !blocks.length) return "";
-  let hasH1 = false;
+// Pages with a reviewed, hand-built crawler version keep it; the captured content is
+// added beneath it (see withSnapshotDetail) instead of replacing it.
+const CURATED_STATIC_ROUTES = new Set(["/contact", "/free-audit", "/case-studies/appliance-outlet"]);
+
+function snapshotBlocksHtml(blocks, demoteH1) {
   const parts = [];
   let list = [];
   const flush = () => { if (list.length) { parts.push("<ul>" + list.join("") + "</ul>"); list = []; } };
+  let hasH1 = false;
   for (const [tag, text, links] of blocks) {
     if (tag === "li") { list.push("<li>" + snapshotInline(text, links) + "</li>"); continue; }
     flush();
     let level = tag;
-    if (tag === "h1") { if (hasH1) level = "h2"; hasH1 = true; }
+    if (tag === "h1") { if (hasH1 || demoteH1) level = "h2"; hasH1 = true; }
     if (tag === "dt" || tag === "dd" || tag === "figcaption") level = "p";
     parts.push("<" + level + ">" + snapshotInline(text, links) + "</" + level + ">");
   }
   flush();
+  return { html: parts.join("\n"), hasH1: hasH1 && !demoteH1 };
+}
+
+function withSnapshotDetail(pathname, body) {
+  const blocks = PAGE_SNAPSHOTS[pathname];
+  if (!CURATED_STATIC_ROUTES.has(pathname) || !Array.isArray(blocks) || !blocks.length || !body) return body;
+  const at = body.lastIndexOf("</article>");
+  if (at < 0) return body;
+  return body.slice(0, at) + '<section aria-label="More on this page">' + snapshotBlocksHtml(blocks, true).html + "</section>" + body.slice(at);
+}
+
+function snapshotStaticBody(pathname, metadata) {
+  const blocks = PAGE_SNAPSHOTS[pathname];
+  if (CURATED_STATIC_ROUTES.has(pathname) || !Array.isArray(blocks) || !blocks.length) return "";
+  const { html, hasH1 } = snapshotBlocksHtml(blocks, false);
+  const parts = [html];
   const heading = hasH1 ? "" : "<h1>" + escapeHtml(String(metadata.title || "").replace(/\s+\|\s+.*$/, "")) + "</h1>";
   return '<main data-prerendered="true" class="seo-shell"><article>' + heading + parts.join("\n") +
     '<nav aria-label="Related NTA resources"><a href="/">Home</a><a href="/knowledge">Knowledge Library</a><a href="/free-audit">Free Business Gap Audit</a><a href="/contact">Contact NTA</a></nav>' +
