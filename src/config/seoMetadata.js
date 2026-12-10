@@ -829,6 +829,20 @@ export function getSeoMetadata(pathname, { publishedJournal = false } = {}) {
     };
   }
 
+  // Full-length flagship essays share their opening with a Point of View
+  // article. They stay readable but point search engines to the Point of View
+  // version, so the same text is indexed at one address only.
+  const condensedPov = pointOfViewArticles.find(item => item.fullVersionPath && canonicalPath === item.fullVersionPath);
+  if (condensedPov) {
+    return {
+      title: condensedPov.title + " (Full Essay) | The NTA Point of View",
+      description: clip(condensedPov.metaDescription || condensedPov.description, 158),
+      canonical: canonicalUrl("/point-of-view/" + condensedPov.slug),
+      noIndex: false,
+      routeSpecific: true,
+    };
+  }
+
   if (STATIC_SEO[canonicalPath]) {
     return {
       ...DEFAULT_SEO,
