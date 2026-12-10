@@ -1432,8 +1432,8 @@ const AUTHORITY_PAGE_CONTENT = {
   },
   '/free-audit': {
     kicker: 'Free Business Gap Audit',
-    heading: 'What deserves attention first in your business?',
-    answer: 'The free Business Gap Audit starts with the business website you provide and looks for visible gaps, priorities and a useful next step. Email is required for a reply; phone is optional. A deeper paid diagnostic is separate, with scope and price agreed before paid work begins.',
+    heading: 'See what’s holding your business back, in a free written audit.',
+    answer: 'Share your website and email address. NTA reviews what customers can see publicly (your website, how easy you are to reach, and your public social pages) and emails a short written Business Gap Audit: what is working, three practical opportunities, and quick wins you can act on yourself. It is free, with no call required and no obligation. It is based only on public information and prepared with help from AI, so it is a first look, not a full investigation. A deeper paid diagnostic is separate, with scope and price agreed before paid work begins.',
   },
   '/why-nta': {
     kicker: 'Why NTA',
