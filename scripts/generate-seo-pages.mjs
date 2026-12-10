@@ -2057,7 +2057,7 @@ function shellMarkup(metadata, pathname) {
     description,
     canonical,
     robots: metadata.noIndex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-    body: appendDiscoveryContent(body, pathname),
+    body: appendDiscoveryContent(withSnapshotDetail(pathname, body), pathname),
     pathname,
   };
 }
