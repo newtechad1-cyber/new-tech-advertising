@@ -1942,7 +1942,7 @@ function contactStaticBody(pathname) {
   return `<main id="main-content" data-prerendered="true" class="seo-shell">
     <article>
       <p class="seo-kicker">Contact NTA</p>
-      <h1>Talk to My Office™</h1>
+      <h1>Talk with Rick: call, text, email, or book 30 minutes.</h1>
       <p class="speakable">Tell Rick what you are trying to improve. Choose the easiest way to continue the conversation.</p>
       <h2>Call or text Rick</h2>
       <p><a href="tel:6414208816">641-420-8816</a> · <a href="sms:16414208816">Open a text to this number</a></p>

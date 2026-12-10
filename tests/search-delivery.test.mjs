@@ -49,7 +49,7 @@ test('Contact initial HTML identifies the inquiry page and offers usable call an
   assert.equal(html, dir);
   assert.ok(html.includes('<title>' + metadata.title + '</title>'));
   assert.ok(html.includes('<link rel="canonical" href="' + metadata.canonical + '"'));
-  assert.match(html, /<h1>Talk to My Office™<\/h1>/);
+  assert.match(html, /<h1>Talk with Rick: call, text, email, or book 30 minutes\.<\/h1>/);
   assert.match(html, /<h2>Ask Rick to follow up<\/h2>/);
   assert.match(html, /href="tel:6414208816"/);
   assert.match(html, /href="sms:16414208816"/);
