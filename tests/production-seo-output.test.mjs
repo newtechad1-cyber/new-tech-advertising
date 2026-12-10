@@ -750,7 +750,7 @@ test('homepage and client case initial HTML carry the same dated public work and
 test('audit search copy and saved editorial dates match the email-first request and updated case', () => {
   const html = readOutputForRoute('/free-audit');
   assert.match(html, /Email is required for a reply; phone is optional/);
-  assert.match(html, /starts with the business website you provide/);
+  assert.match(html, /reviews what customers can see publicly/);
   const sitemap = fs.readFileSync(path.join(root, 'public/sitemap.xml'), 'utf8');
   const blocks = sitemap.match(/<url>[\s\S]*?<\/url>/g) || [];
   for (const route of ['/free-audit', '/case-studies', APPLIANCE_OUTLET_CASE.path]) {

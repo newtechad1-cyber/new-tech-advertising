@@ -175,10 +175,10 @@ export default function Contact() {
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-12">
             <h1 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-              Talk to My Office™
+              Talk with Rick: call, text, email, or book 30 minutes.
             </h1>
             <p className="text-xl text-slate-600">
-              Tell Rick what you are trying to improve. Choose the easiest way to continue the conversation.
+              Tell Rick what you are trying to improve. Choose whichever way is easiest for you; every option reaches Rick’s office (Talk to My Office™).
             </p>
           </div>
 
