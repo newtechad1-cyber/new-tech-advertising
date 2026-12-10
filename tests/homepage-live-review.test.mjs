@@ -34,7 +34,7 @@ test('public Guide retains its current identity and assets with both approved na
   const hero = await read('src/components/home-conversion/HeroSection.jsx');
   const guide = await read('src/components/nta-guide/YourDigitalGrowthGuide.jsx');
   const nav = await read('src/components/nav/MarketingNav.jsx');
-  assert.match(hero, /What would you like to talk through\?/);
+  assert.match(hero, /Not ready to talk\? Ask Your Digital Growth Guide™/);
   assert.match(hero, /Your Digital Growth Guide™/);
   assert.match(guide, /const RICK_WELCOME_VIDEO_URL = '\/brand\/rick-digital-growth-guide-welcome\.webm'/);
   assert.match(guide, /video\.src = RICK_WELCOME_VIDEO_URL/);

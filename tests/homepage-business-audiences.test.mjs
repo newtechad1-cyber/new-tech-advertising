@@ -18,9 +18,9 @@ test('homepage preserves the question-first opening and the approved concise seq
     previous = position;
   }
   assert.match(hero, /<h1[^>]*>Practical AI, websites and local marketing for small businesses in Mason City, North Iowa and Southern Minnesota<\/h1>/);
-  assert.match(hero, /<p[^>]*>What are you trying to figure out in your business\?<\/p>/);
-  assert.match(hero, /You do not need to know which tool, service, or technology to ask for first/);
-  for (const phrase of ["title: 'Learn'", "title: 'Get Found'", "title: 'Get Things Connected'", 'I don&apos;t know what to fix first']) {
+  assert.match(hero, /<p[^>]*>Find the one thing holding your business back, and fix that first\.<\/p>/);
+  assert.match(hero, /Customers can’t find you\. Inquiries slip through the cracks\. Too much of the work depends on you\./);
+  for (const phrase of ["title: 'Get found by more local customers'", "title: 'Stop losing inquiries'", "title: 'Get work off your plate'", 'I don&apos;t know what to fix first']) {
     assert.ok(hero.includes(phrase), `Missing question-first choice: ${phrase}`);
   }
 });
@@ -106,7 +106,7 @@ test('page descriptions agree with central route metadata', async () => {
 
 test('real built homepage retains the current question-first message and public next steps', async () => {
   const html = await read('dist/index.html');
-  for (const phrase of ['What are you trying to figure out in your business?', 'You do not need to know which tool, service, or technology to ask for first', 'Teach before selling. Keep people in control.', 'href="/knowledge"', 'href="/ai-seo"', 'href="/operating-system"', 'href="/growth-guide"', 'href="/contact"', 'href="/case-studies"', 'what is finished, what is still being built']) {
+  for (const phrase of ['Find the one thing holding your business back, and fix that first.', 'Customers can’t find you. Inquiries slip through the cracks.', 'Book a free 30-minute conversation with Rick', 'Jay Monson', 'href="/case-studies/monson-plumbing"', 'Teach before selling. Keep people in control.', 'href="/knowledge"', 'href="/ai-seo"', 'href="/operating-system"', 'href="/growth-guide"', 'href="/contact"', 'href="/case-studies"', 'what is finished, what is still being built']) {
     assert.ok(html.includes(phrase), `Built homepage missing: ${phrase}`);
   }
 });

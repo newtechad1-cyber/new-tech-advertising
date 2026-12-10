@@ -184,7 +184,7 @@ test('homepage H1 names the services and area while keeping the question-first o
   assert.ok(h1);
   for (const phrase of ['websites', 'Mason City', 'North Iowa']) assert.ok(h1.includes(phrase), phrase);
   assert.equal((hero.match(/<h1[\s>]/g) || []).length, 1);
-  assert.match(hero, />What are you trying to figure out in your business\?</);
+  assert.match(hero, />Find the one thing holding your business back, and fix that first\.</);
 });
 
 test('homepage FAQ answers stay in the HTML while collapsed', () => {

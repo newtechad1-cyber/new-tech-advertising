@@ -10,7 +10,7 @@ import { ArrowRight, HelpCircle } from 'lucide-react';
 
 export const HOMEPAGE_FAQS = [
   {
-    question: "What is New Tech Advertising now?",
+    question: "What does New Tech Advertising do?",
     answer: "New Tech Advertising is a practical AI education and Digital Growth Office partner for small-business owners. NTA starts with what the business actually needs, then helps connect people, business knowledge, visibility, customer follow-up, websites, marketing, and useful AI into one understandable growth system."
   },
     {

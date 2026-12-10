@@ -170,7 +170,7 @@ test('question-first knowledge resources are in every intentional discovery surf
 
   const homepage = readOutputForRoute('/');
   assert.match(homepage, /<h1 class="seo-kicker">Practical AI, websites and local marketing for small businesses in Mason City, North Iowa and Southern Minnesota<\/h1>/);
-  assert.match(homepage, /<p class="seo-lead">What are you trying to figure out in your business\?<\/p>/);
+  assert.match(homepage, /<p class="seo-lead">Find the one thing holding your business back, and fix that first\.<\/p>/);
   assert.equal((homepage.match(/<h1[\s>]/g) || []).length, 1, 'Homepage has exactly one H1');
   assert.match(homepage, /<a href="\/growth-guide">Your Digital Growth Guide™<\/a>/);
 
