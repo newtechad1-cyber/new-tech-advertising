@@ -78,6 +78,8 @@ The five articles that follow explain what I learned along the way: why tools al
   {
     id: "tools-without-a-system",
     slug: "tools-without-a-system",
+    // The complete flagship essay this article condenses. It canonicalizes here.
+    fullVersionPath: "/knowledge/articles/they-sold-me-the-tools-they-didnt-give-me-a-system",
     title: "They Sold Me the Tools. They Didn't Give Me a System.",
     subtitle: "Access is not understanding.",
     order: 2,
@@ -198,6 +200,8 @@ The business owner remains responsible for the customer experience. AI assists u
   {
     id: "diy-to-dfy",
     slug: "from-diy-to-done-for-you",
+    // The complete flagship essay this article condenses. It canonicalizes here.
+    fullVersionPath: "/knowledge/articles/diy-was-the-idea-done-for-you-became-the-answer",
     title: "From Do-It-Yourself to Done-for-You",
     subtitle: "Why ability doesn't equal execution.",
     order: 4,
