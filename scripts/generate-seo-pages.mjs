@@ -32,6 +32,7 @@ import { SERVICE_QUESTION_LINKS } from "../src/data/serviceQuestionLinks.js";
 import { GET_FOUND_OFFER } from "../src/data/getFoundOffer.js";
 import { serviceAreaSchema } from "../src/config/serviceArea.js";
 import { pointOfViewArticles } from "../src/data/povArticles.js";
+import { AI_MIRROR_ARTICLE_CONTENT } from "../src/data/aiMirrorArticle.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
@@ -1745,6 +1746,7 @@ function approvedLessonStaticBody(pathname) {
     '<h1>' + escapeHtml(lesson.title) + '</h1>' +
     '<p>' + escapeHtml(lesson.description) + '</p>' +
     approvedLessonMarkup(lesson.content) +
+    (collection.lessons.length > 1 ? '<h2>More in ' + escapeHtml(collection.title) + '</h2><ul>' + collection.lessons.filter(item => item.slug !== lesson.slug).slice(0, 6).map(item => '<li><a href="/knowledge/' + escapeHtml(collectionSlug) + '/' + escapeHtml(item.slug) + '">' + escapeHtml(item.title) + '</a></li>').join('') + '</ul>' : '') +
     '<nav aria-label="Related NTA resources"><a href="/knowledge/' + escapeHtml(collectionSlug) + '">' + escapeHtml(collection.title) + '</a><a href="/knowledge">Knowledge Library</a></nav>' +
     '</article></main>';
 }
@@ -1766,7 +1768,19 @@ function curriculumLessonMarkup(markdown) {
   }).join("\n");
 }
 
+// Lessons that live outside the main curriculum but are public Knowledge Library pages.
+const STANDALONE_LESSONS = {
+  "/knowledge/ai-humanity/ai-is-a-mirror-not-a-god": () => ({
+    collection: { slug: "ai-humanity", title: "AI and Humanity", lessons: [] },
+    lesson: {
+      slug: "ai-is-a-mirror-not-a-god", title: "AI Is a Mirror, Not a God", content: AI_MIRROR_ARTICLE_CONTENT,
+      description: "AI did not appear from somewhere outside humanity. We created it from our accumulated knowledge, which means it reflects both our wisdom and our brokenness.",
+    },
+  }),
+};
+
 function curriculumLessonIdentity(pathname) {
+  if (STANDALONE_LESSONS[pathname]) return STANDALONE_LESSONS[pathname]();
   const match = String(pathname).match(/^\/knowledge\/([^/]+)\/([^/]+)$/);
   if (!match || match[1] === "questions") return null;
   const collection = collectionsOrder.find(item => item.slug === match[1]);
@@ -2248,7 +2262,8 @@ function aiContentSchemaMarkup(pathname, metadata) {
     const items = [
       { name: 'Home', item: SITE_ORIGIN + '/' },
       { name: 'Knowledge Library', item: SITE_ORIGIN + '/knowledge' },
-      ...(collection ? [{ name: collection.title, item: SITE_ORIGIN + '/knowledge/' + collection.slug }] : []),
+      ...(collection ? [{ name: collection.title, item: SITE_ORIGIN + '/knowledge/' + collection.slug }]
+        : collectionSlug ? [{ name: (lessonSlug ? contentByCanonical.get(SITE_ORIGIN + '/knowledge/' + collectionSlug)?.title : content.title) || collectionSlug.replace(/-/g, ' '), item: SITE_ORIGIN + '/knowledge/' + collectionSlug }] : []),
       ...(lessonSlug ? [{ name: content.title || metadata.title, item: canonical }] : []),
     ];
     if (items.length > 2) schemas.push({
