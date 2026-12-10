@@ -10,6 +10,7 @@ import RickMissionStatement from '../components/home-conversion/RickMissionState
 import FAQSection, { HOMEPAGE_FAQS } from '../components/home-conversion/FAQSection';
 import { trackJourneyEvent } from '@/lib/journeyAnalytics';
 import { APPLIANCE_OUTLET_CASE } from '@/data/applianceOutletCase';
+import { BOOKING_EXTERNAL_URL } from '@/components/config/bookingConfig';
 
 export default function Home() {
   useEffect(() => {
@@ -86,12 +87,13 @@ export default function Home() {
         <section className="px-6 py-16 text-center">
           <div className="mx-auto max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-400">A simple place to begin</p>
-            <h2 className="mt-3 text-3xl font-black text-white md:text-4xl">Start with the question you have. We’ll go from there.</h2>
-            <p className="mt-4 text-lg leading-8 text-slate-300">You can explore the site, ask Your Digital Growth Guide™ to help you think something through, or start a conversation with Rick when that feels useful.</p>
+            <h2 className="mt-3 text-3xl font-black text-white md:text-4xl">Find out what to fix first, in one free conversation.</h2>
+            <p className="mt-4 text-lg leading-8 text-slate-300">Bring the problem that’s on your mind. In 30 minutes, you’ll leave with a clearer picture of what matters most and a practical next step, whether or not you ever work with NTA.</p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link to="/growth-guide" className="rounded-xl bg-blue-600 px-6 py-3.5 font-bold text-white hover:bg-blue-500">Your Digital Growth Guide™</Link>
-              <Link to="/contact" className="rounded-xl border border-slate-600 px-6 py-3.5 font-bold text-white hover:border-slate-400">Talk with Rick</Link>
+              <a href={BOOKING_EXTERNAL_URL} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-blue-600 px-6 py-3.5 font-bold text-white hover:bg-blue-500">Book a free 30-minute conversation with Rick</a>
+              <Link to="/growth-guide" className="rounded-xl border border-slate-600 px-6 py-3.5 font-bold text-white hover:border-slate-400">Ask Your Digital Growth Guide™</Link>
             </div>
+            <p className="mt-4 text-sm text-slate-400"><Link to="/contact" className="font-semibold text-cyan-300 hover:text-white">Prefer to call or text?</Link></p>
           </div>
         </section>
 
