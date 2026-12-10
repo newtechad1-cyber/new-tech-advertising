@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, Brain, Compass, Layers, MessageSquare } from 'luc
 import SEOHead from '@/components/shared/SEOHead';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
-import { pointOfViewArticles } from '@/data/povArticles';
+import { pointOfViewArticles, povReadingTime } from '@/data/povArticles';
 
 export default function POVCollection() {
   return (
@@ -28,26 +28,45 @@ export default function POVCollection() {
           <p className="text-xl text-slate-300 max-w-3xl mx-auto mb-8 leading-relaxed">
             New Tech Advertising grew out of a lifetime of learning how businesses, customers, technology, and relationships actually work together. These six articles explain what I have learned, why I built NTA the way I did, and what it means for small business owners trying to navigate AI and the changing business world.
           </p>
-          <p className="text-lg text-blue-400 font-medium">
+          <p className="text-lg text-blue-400 font-medium mb-10">
             Start here to understand the experience, principles, and business philosophy behind New Tech Advertising.
           </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              to={`/point-of-view/${pointOfViewArticles[0].slug}`}
+              className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-colors text-lg"
+            >
+              Start with Article 1 <ArrowRight className="w-5 h-5" />
+            </Link>
+            <a href="#pov-articles" className="text-slate-400 hover:text-white font-medium transition-colors">
+              Or choose an article below
+            </a>
+          </div>
         </div>
       </section>
 
       {/* Articles List */}
-      <section className="py-12 px-6">
-        <div className="max-w-4xl mx-auto space-y-6">
-          {pointOfViewArticles.map((article, _idx) => (
-            <div key={article.id} className="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row gap-8 items-start hover:border-slate-700 transition-colors">
-              <div className="w-16 h-16 shrink-0 rounded-full bg-slate-950 border-4 border-slate-800 flex items-center justify-center text-xl font-bold text-blue-400 shadow-xl">
+      <section id="pov-articles" aria-labelledby="pov-articles-heading" className="py-12 px-6 scroll-mt-24">
+        <div className="max-w-4xl mx-auto mb-10 text-center">
+          <h2 id="pov-articles-heading" className="text-3xl md:text-4xl font-bold text-white mb-3">Six Articles, Best Read in Order</h2>
+          <p className="text-slate-400">Each one answers a single question. Together they take about {pointOfViewArticles.reduce((sum, a) => sum + parseInt(povReadingTime(a), 10), 0)} minutes.</p>
+        </div>
+        <ol className="max-w-4xl mx-auto space-y-6">
+          {pointOfViewArticles.map((article) => (
+            <li key={article.id} className="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row gap-8 items-start hover:border-slate-700 transition-colors">
+              <div aria-hidden="true" className="w-16 h-16 shrink-0 rounded-full bg-slate-950 border-4 border-slate-800 flex items-center justify-center text-xl font-bold text-blue-400 shadow-xl">
                 {article.order}
               </div>
               
               <div className="flex-1">
                 <div className="mb-4">
-                  <h3 className="text-2xl font-bold text-white mb-2">{article.title}</h3>
-                  <p className="text-slate-400 text-sm flex items-center gap-2">
-                    <span className="font-bold text-slate-300">Estimated reading time:</span> {article.readingTime}
+                  <h3 className="text-2xl font-bold text-white mb-2">
+                    <Link to={`/point-of-view/${article.slug}`} className="hover:text-blue-400 transition-colors">
+                      <span className="sr-only">Article {article.order}: </span>{article.title}
+                    </Link>
+                  </h3>
+                  <p className="text-slate-400 text-sm">
+                    Article {article.order} of {pointOfViewArticles.length} · {povReadingTime(article)}
                   </p>
                 </div>
                 
@@ -59,7 +78,7 @@ export default function POVCollection() {
                   </div>
                 </div>
 
-                <p className="text-slate-300 mb-6 line-clamp-2">
+                <p className="text-slate-300 mb-6">
                   {article.description}
                 </p>
 
@@ -67,12 +86,13 @@ export default function POVCollection() {
                   to={`/point-of-view/${article.slug}`} 
                   className="inline-flex items-center gap-2 px-6 py-2.5 bg-slate-800 hover:bg-blue-600 text-white font-medium rounded-lg transition-colors border border-slate-700 hover:border-blue-500"
                 >
-                  Read Article <ArrowRight className="w-4 h-4" />
+                  {article.order === 1 ? 'Start Here' : 'Read Article'} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <span className="sr-only">: {article.title}</span>
                 </Link>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       {/* Where Do You Go From Here? */}
@@ -117,11 +137,11 @@ export default function POVCollection() {
               </p>
               <div className="space-y-3">
                 <Link to="/business-score" className="flex flex-col items-center justify-center w-full px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl transition-colors border border-slate-700">
-                  <span>Take the Business Score</span>
+                  <span>Take the Business Score</span>{' '}
                   <span className="text-xs text-slate-400 mt-1 font-normal">Evaluate six connected areas of the business</span>
                 </Link>
                 <Link to="/growth-roadmap-generator" className="flex flex-col items-center justify-center w-full px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl transition-colors border border-slate-700">
-                  <span>Build Your Growth Roadmap</span>
+                  <span>Build Your Growth Roadmap</span>{' '}
                   <span className="text-xs text-slate-400 mt-1 font-normal">Turn what you learn into a practical sequence</span>
                 </Link>
               </div>
