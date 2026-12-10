@@ -34,6 +34,13 @@ import { serviceAreaSchema } from "../src/config/serviceArea.js";
 import { pointOfViewArticles } from "../src/data/povArticles.js";
 import { AI_MIRROR_ARTICLE_CONTENT } from "../src/data/aiMirrorArticle.js";
 
+// What visitors actually see on key sales, proof and service pages, captured from the
+// rendered site by scripts/capture-page-snapshots.mjs. Crawlers get the same content.
+const PAGE_SNAPSHOTS = (() => {
+  try { return JSON.parse(fs.readFileSync(new URL("../src/data/pageSnapshots.json", import.meta.url), "utf8")); }
+  catch { return {}; }
+})();
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
 const sourceSitemap = path.join(root, "public", "sitemap.xml");
@@ -1751,6 +1758,39 @@ function approvedLessonStaticBody(pathname) {
     '</article></main>';
 }
 
+function snapshotInline(text, links) {
+  let html = escapeHtml(text);
+  for (const [href, label] of links || []) {
+    const safeLabel = escapeHtml(label);
+    const at = html.indexOf(safeLabel);
+    if (at < 0 || !/^(\/|https:\/\/)/.test(href)) continue;
+    html = html.slice(0, at) + '<a href="' + escapeHtml(href) + '">' + safeLabel + '</a>' + html.slice(at + safeLabel.length);
+  }
+  return html;
+}
+
+function snapshotStaticBody(pathname, metadata) {
+  const blocks = PAGE_SNAPSHOTS[pathname];
+  if (!Array.isArray(blocks) || !blocks.length) return "";
+  let hasH1 = false;
+  const parts = [];
+  let list = [];
+  const flush = () => { if (list.length) { parts.push("<ul>" + list.join("") + "</ul>"); list = []; } };
+  for (const [tag, text, links] of blocks) {
+    if (tag === "li") { list.push("<li>" + snapshotInline(text, links) + "</li>"); continue; }
+    flush();
+    let level = tag;
+    if (tag === "h1") { if (hasH1) level = "h2"; hasH1 = true; }
+    if (tag === "dt" || tag === "dd" || tag === "figcaption") level = "p";
+    parts.push("<" + level + ">" + snapshotInline(text, links) + "</" + level + ">");
+  }
+  flush();
+  const heading = hasH1 ? "" : "<h1>" + escapeHtml(String(metadata.title || "").replace(/\s+\|\s+.*$/, "")) + "</h1>";
+  return '<main data-prerendered="true" class="seo-shell"><article>' + heading + parts.join("\n") +
+    '<nav aria-label="Related NTA resources"><a href="/">Home</a><a href="/knowledge">Knowledge Library</a><a href="/free-audit">Free Business Gap Audit</a><a href="/contact">Contact NTA</a></nav>' +
+    '</article></main>';
+}
+
 // Every curriculum lesson: crawlers, AI answer systems and no-JavaScript readers get
 // the complete lesson Rick wrote (from src/data), not a one-line summary. The six
 // lessons above keep their reviewed markup; this covers all the others.
@@ -1955,7 +1995,8 @@ function shellMarkup(metadata, pathname) {
   const heading = escapeHtml(metadata.title.replace(/\s+\|\s+.*$/, ""));
   const body = pathname === '/404'
     ? '<main data-prerendered="true" class="seo-shell"><article><h1>Page not found</h1><p>This address is not part of the public NTA website.</p><nav aria-label="Find an NTA page"><a href="/">Return home</a><a href="/knowledge">Browse the Knowledge Library</a><a href="/contact">Contact NTA</a></nav></article></main>'
-    : journalArchiveStaticBody(pathname)
+    : snapshotStaticBody(pathname, metadata)
+    || journalArchiveStaticBody(pathname)
     || povStaticBody(pathname)
     || growthShowStaticBody(pathname)
     || podcastStaticBody(pathname)
