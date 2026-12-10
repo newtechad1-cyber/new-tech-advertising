@@ -15,7 +15,8 @@ test('homepage source preserves both visitor-chosen Guide entrances and their co
   const guide = await read('src/components/nta-guide/YourDigitalGrowthGuide.jsx');
   assert.match(home, /<HeroSection\s*\/>/);
   assert.match(hero, /to="\/growth-guide" id="homepage-growth-guide-launcher"/);
-  assert.match(hero, /What would you like to talk through\?/);
+  assert.match(hero, /Not ready to talk\? Ask Your Digital Growth Guide™/);
+  assert.match(hero, /href=\{BOOKING_EXTERNAL_URL\}[^>]*id="homepage-book-conversation"/);
   assert.match(hero, /to="\/contact"/);
   assert.match(hero, /openGrowthGuide\('homepage_question_paths', 'I do not know what to fix first\.'\)/);
   assert.match(hero, /dispatchEvent\(new CustomEvent\('nta:open-growth-guide'/);
@@ -110,7 +111,7 @@ test('the approved confirmation reminder appears beside the primary Guide entran
   const reminder = 'We’ll confirm what we heard before recommending a next step. You stay in control of important decisions.';
   const position = hero.indexOf(reminder);
   assert.ok(position > hero.indexOf('id="homepage-growth-guide-launcher"'));
-  assert.ok(position >= 0 && position < hero.indexOf('Or choose a simple direction.'));
+  assert.ok(position >= 0 && position < hero.indexOf('Or start with what’s slowing you down.'));
   assert.equal(hero.split(reminder).length - 1, 1);
   assert.match(home, /Owners and responsible people still approve important decisions and promises/);
   assert.match(faq, /We confirm what we heard before recommending a next step/);
@@ -272,6 +273,9 @@ test('homepage question control opens the Guide immediately and human contact by
   assert.equal(h.events[0].detail.source, 'homepage_hero');
   assert.equal(h.events[0].detail.question, undefined, 'Do not invent the visitor question');
   assert.ok(entranceFind(tree, n => n.type === 'a' && n.props.to === '/contact'));
+  const booking = entranceFind(tree, n => n.props?.id === 'homepage-book-conversation');
+  assert.equal(booking.props.href, 'https://calendar.app.google/p6ieYanvwhixXxZ67');
+  assert.equal(booking.props.rel, 'noopener noreferrer');
 });
 
 test('question page accepts the actual draft without identity fields or an automatic request', async () => {
