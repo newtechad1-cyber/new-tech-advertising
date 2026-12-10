@@ -175,6 +175,18 @@ Plainspoken answers to common questions about AI, marketing, customer trust, web
 
 - [Should my website and back-office systems be connected?](https://newtechadvertising.com/knowledge/questions/should-my-website-and-back-office-be-connected): Connected, yes. Confused, no. Your public front office helps people find, understand, and trust your business. Your private back office organizes and delivers the work. They should share what they need to, but each should do its own job.
 
+- [Why is my website getting fewer visits from Google?](https://newtechadvertising.com/knowledge/questions/why-is-my-website-getting-less-traffic-from-google): More people now receive a summarized answer before they ever click a link, from AI in search results or from tools like ChatGPT. Fewer visits do not automatically mean fewer customers. The job has shifted from only being visible to being clearly understood.
+
+- [What should I do if ChatGPT or Google’s AI gets my business wrong?](https://newtechadvertising.com/knowledge/questions/what-if-ai-gets-my-business-information-wrong): You cannot control every answer an AI system gives, but you can become the most dependable source of truth about your own business. Correct the basic facts where they live, make sure your website clearly states what you do today, and remove old or conflicting information.
+
+- [Is SEO dead now that AI answers people’s questions?](https://newtechadvertising.com/knowledge/questions/is-seo-dead-now-that-ai-answers-questions): No. The basics still matter: accurate business details, pages that search systems can find and read, and information that agrees everywhere it appears. What is fading is writing pages mainly to catch keywords. AI-assisted search gives more weight to clear answers to real customer questions.
+
+- [Should my small business use AI to answer the phone?](https://newtechadvertising.com/knowledge/questions/should-my-business-use-ai-to-answer-the-phone): It can help when missed calls are a real, repeated problem and you have decided exactly what it may say and do. Automation repeats whatever it is given, so settle the answers, the hand-off to a person, and the promises it must not make before it takes a single customer call.
+
+- [Should my small business be on Reddit?](https://newtechadvertising.com/knowledge/questions/should-my-small-business-be-on-reddit): It can be worth your time as a place to listen and, when it fits, to help. It is a poor place to advertise. People ask honest questions there in their own words. Read first, answer without a pitch, and be open about who you are.
+
+- [How do I know whether customers are finding me through AI?](https://newtechadvertising.com/knowledge/questions/how-do-i-know-if-customers-found-me-through-ai): Start by asking them. Add AI tools such as ChatGPT as a choice when you ask how someone heard about you, and check whether your website reports show visits arriving from those tools. Watch the pattern over months instead of trusting any single AI answer.
+
 - [Why should a business listen before trying to sell?](https://newtechadvertising.com/knowledge/questions/why-should-a-business-listen-before-selling): Listening helps you understand what someone is trying to do, what worries them, and what they need to know before deciding. An explanation that begins there is more useful than a pitch prepared before the conversation.
 
 - [What can customer questions teach my business?](https://newtechadvertising.com/knowledge/questions/what-can-customer-questions-teach-my-business): A repeated customer question points to something your business may not have explained clearly enough. It can teach you what people value, what makes them hesitate, and where the experience needs a better answer.
