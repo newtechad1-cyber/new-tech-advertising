@@ -551,6 +551,11 @@ export const knowledgeQuestions = [
   }
 ];
 
+// Shown in the "Questions owners are asking right now" strip at the top of the
+// Find an Answer page (/knowledge/questions). Replace this list when the topics
+// owners are discussing change; the questions themselves stay in the library.
+export const askingNowQuestions = trendingDoorwayQuestions;
+
 export const firstQuestionDoorwaySlugs = [
   'how-can-a-small-business-use-ai',
   'where-should-i-start-with-ai',
