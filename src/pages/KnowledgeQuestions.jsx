@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import BusinessAnswerFinder from '@/components/knowledge/BusinessAnswerFinder';
-import { ArrowRight, BookOpen, MessageCircleQuestion, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, MessageCircleQuestion, Sparkles, TrendingUp } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
 import {
+  askingNowQuestions,
   firstQuestionDoorwaySlugs,
   knowledgeQuestionGroups,
   knowledgeQuestions,
@@ -59,6 +60,30 @@ export default function KnowledgeQuestions() {
             </p>
           </div>
         </header>
+
+        {askingNowQuestions.length > 0 && (
+          <section aria-labelledby="asking-now-heading" className="border-b border-slate-800 bg-slate-950 px-6 py-8">
+            <div className="max-w-5xl mx-auto">
+              <div className="mb-4 flex items-center gap-2">
+                <TrendingUp className="h-4 w-4 text-blue-400" aria-hidden="true" />
+                <h2 id="asking-now-heading" className="text-xs font-bold uppercase tracking-widest text-blue-300">Questions owners are asking right now</h2>
+              </div>
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {askingNowQuestions.map((question) => (
+                  <li key={question.slug}>
+                    <Link
+                      to={getKnowledgeQuestionPath(question)}
+                      className="flex h-full min-h-12 items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3 text-sm font-semibold leading-snug text-slate-100 transition-colors hover:border-blue-500/60 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400"
+                    >
+                      <span>{question.question}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-blue-400" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <BusinessAnswerFinder query={query} setQuery={setQuery} topic={topic} setTopic={setTopic} />
 
