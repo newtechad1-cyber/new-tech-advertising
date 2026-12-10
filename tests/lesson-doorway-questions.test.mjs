@@ -5,7 +5,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-import { lessonDoorwayQuestions } from '../src/data/lessonDoorwayQuestions.js';
+import { lessonDoorwayQuestions as lessonOnly } from '../src/data/lessonDoorwayQuestions.js';
+import { trendingDoorwayQuestions } from '../src/data/trendingDoorwayQuestions.js';
+
+// Trending doorways follow the same rules as lesson doorways.
+const lessonDoorwayQuestions = [...lessonOnly, ...trendingDoorwayQuestions];
 import { knowledgeQuestions, getKnowledgeQuestionBySlug } from '../src/data/knowledgeQuestions.js';
 import { getQuestionsLeadingToLesson, lessonDoorways } from '../src/data/lessonDoorways.js';
 
