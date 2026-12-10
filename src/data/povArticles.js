@@ -680,3 +680,9 @@ It should become part of the experience your business creates.`,
     relatedLessonIds: ["digital-trust", "truth-about-growth"]
   }
 ];
+// Reading time from the article text itself (about 225 words a minute),
+// so the label stays right when an article is edited.
+export function povReadingTime(article) {
+  const words = String(article?.content || '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 225)) + ' min read';
+}
