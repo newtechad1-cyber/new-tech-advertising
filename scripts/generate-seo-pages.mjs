@@ -783,20 +783,21 @@ function readHomepageFaqs() {
 function homeStaticBody(pathname) {
   if (pathname !== "/") return "";
 
+  // Keep in step with src/components/home-conversion/HeroSection.jsx.
   const paths = [
     {
-      label: "Learn",
-      description: "Understand practical AI and business growth in plain language before deciding what to change.",
-      href: "/knowledge",
-    },
-    {
-      label: "Get Found",
-      description: "See how your business can become easier for Google and AI answer systems to understand and find.",
+      label: "Get found by more local customers",
+      description: "Show up when people nearby search Google or ask AI tools like ChatGPT for what you offer.",
       href: "/ai-seo",
     },
     {
-      label: "Get Things Connected",
-      description: "Bring business knowledge, customers, follow-up, projects, approvals, tracking, and practical AI into one working system.",
+      label: "Stop losing inquiries",
+      description: "Make sure every call, form, and message gets a quick, helpful reply, with AI handling the routine parts.",
+      href: "/knowledge/questions/how-can-ai-help-with-customer-follow-up",
+    },
+    {
+      label: "Get work off your plate",
+      description: "Turn repeated questions, follow-ups, and busywork into a system your team can run without you.",
       href: "/operating-system",
     },
   ];
@@ -804,11 +805,12 @@ function homeStaticBody(pathname) {
   return `<main data-prerendered="true" class="seo-shell">
     <article>
       <h1 class="seo-kicker">Practical AI, websites and local marketing for small businesses in Mason City, North Iowa and Southern Minnesota</h1>
-      <p class="seo-lead">What are you trying to figure out in your business?</p>
-      <p class="speakable">Start with the question, frustration, or opportunity already on your mind. You do not need to know which tool, service, or technology to ask for first.</p>
-      <p>New Tech Advertising helps small-business owners understand practical AI, improve visibility, connect useful business knowledge, and turn the right ideas into working improvements.</p>
-      <nav aria-label="Start a conversation"><a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/contact">Talk with Rick</a></nav>
-      <h2>Choose a simple direction</h2>
+      <p class="seo-lead">Find the one thing holding your business back, and fix that first.</p>
+      <p class="speakable">Customers can’t find you. Inquiries slip through the cracks. Too much of the work depends on you.</p>
+      <p>In a free 30-minute conversation, Rick helps you figure out which one matters most and what a practical first step looks like, before you spend anything.</p>
+      <nav aria-label="Start a conversation"><a href="https://calendar.app.google/p6ieYanvwhixXxZ67">Book a free 30-minute conversation with Rick</a> · <a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/contact">Call or text</a></nav>
+      <blockquote><p>The brand setup was spot-on from day one. They used what I submitted and the content actually sounded like me.</p><footer>— Jay Monson, Monson Plumbing, Heating &amp; Excavating, Mason City. <a href="/case-studies/monson-plumbing">Read the Monson story</a></footer></blockquote>
+      <h2>Or start with what’s slowing you down</h2>
       <ul>${paths.map(item => '<li><a href="' + escapeHtml(item.href) + '"><strong>' + escapeHtml(item.label) + '</strong></a>: ' + escapeHtml(item.description) + '</li>').join("")}</ul>
       <h2>A free, 30-minute conversation with Rick.</h2>
       <p>Start with one business problem. We will focus on what deserves attention first and a useful next step. If paid work would help, we agree on the scope, responsibilities and price before it begins.</p>
@@ -824,9 +826,9 @@ function homeStaticBody(pathname) {
       <blockquote><p>My mission is to help everyday people and small-business owners understand AI—to clear up the confusion, make it less intimidating, and help them see where it can be useful in their own lives. I want people to have a place to ask their questions and get explanations they can understand, without pressure, judgment, or hype.</p><footer>— Rick Hesse</footer></blockquote>
       <h2>Frequently asked questions</h2>
       ${readHomepageFaqs().map(faq => '<h3>' + escapeHtml(faq.question) + '</h3><p>' + escapeHtml(faq.answer) + '</p>').join("")}
-      <h2>Start with the question you have. We’ll go from there.</h2>
-      <p>You can explore the site, ask Your Digital Growth Guide™ to help you think something through, or start a conversation with Rick when that feels useful.</p>
-      <nav aria-label="Homepage next steps"><a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/contact">Talk with Rick</a> · <a href="/knowledge">Knowledge Library</a></nav>
+      <h2>Find out what to fix first, in one free conversation.</h2>
+      <p>Bring the problem that’s on your mind. In 30 minutes, you’ll leave with a clearer picture of what matters most and a practical next step, whether or not you ever work with NTA.</p>
+      <nav aria-label="Homepage next steps"><a href="https://calendar.app.google/p6ieYanvwhixXxZ67">Book a free 30-minute conversation with Rick</a> · <a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/contact">Call or text</a> · <a href="/knowledge">Knowledge Library</a></nav>
     </article>
   </main>`;
 }
