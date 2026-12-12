@@ -11,6 +11,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { getSeoMetadata } from "../src/config/seoMetadata.js";
 import { NTA_SOCIAL_IMAGE_URL } from "../src/config/brandAssets.js";
+import { NTA_GOOGLE_BUSINESS_PROFILE_URL, NTA_GOOGLE_REVIEWS } from "../src/config/serviceArea.js";
 import { collectionsOrder, masterCurriculumMap } from "../src/data/masterCurriculum.js";
 import {
   KNOWLEDGE_QUESTION_LAST_UPDATED,
@@ -818,6 +819,7 @@ function homeStaticBody(pathname) {
       <p class="seo-lead">Find the one thing holding your business back, and fix that first.</p>
       <p class="speakable">Customers can’t find you. Inquiries slip through the cracks. Too much of the work depends on you. A free written Business Gap Audit shows where you stand and which fix matters most, with no call required and no obligation.</p>
       <nav aria-label="Start here"><a href="/free-audit">Get my free Business Gap Audit</a> · <a href="tel:+16414208816">Call or text Rick: 641-420-8816</a></nav>
+      <p><a href="${NTA_GOOGLE_BUSINESS_PROFILE_URL}">${NTA_GOOGLE_REVIEWS.rating} from ${NTA_GOOGLE_REVIEWS.count} Google reviews</a></p>
       <p><a href="https://calendar.app.google/p6ieYanvwhixXxZ67">Book a free 30-minute conversation with Rick</a> · <a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/contact">Other ways to reach Rick</a></p>
       <blockquote><p>The brand setup was spot-on from day one. They used what I submitted and the content actually sounded like me.</p><footer>— Jay Monson, Monson Plumbing, Heating &amp; Excavating, Mason City. <a href="/case-studies/monson-plumbing">Read the Monson story</a></footer></blockquote>
       <h2>Or start with what’s slowing you down</h2>

@@ -74,3 +74,9 @@ export function formatAreaList(areas) {
   if (names.length < 2) return names.join('');
   return `${names.slice(0, -1).join('; ')}; and ${names[names.length - 1]}`;
 }
+
+// Google reviews as shown on the public profile. Update both numbers when the
+// profile changes; never round up or estimate. Checked on Google Maps by
+// Claude on 2026-12-12 (six 5-star reviews). Do NOT add AggregateRating
+// schema for these: Google does not allow self-serving review markup.
+export const NTA_GOOGLE_REVIEWS = { rating: '5.0', count: 6, checkedOn: '2026-12-12' };

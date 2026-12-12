@@ -2,6 +2,7 @@ import { ArrowRight, CircleHelp, ClipboardCheck, Inbox, Link2, Phone, Search } f
 import { Link } from 'react-router-dom';
 import { trackJourneyEvent } from '@/lib/journeyAnalytics';
 import { BOOKING_EXTERNAL_URL } from '@/components/config/bookingConfig';
+import { NTA_GOOGLE_BUSINESS_PROFILE_URL, NTA_GOOGLE_REVIEWS } from '@/config/serviceArea';
 
 // December 10, 2026 Copy Chief rewrite, updated December 12, 2026 with Rick's
 // approval (Money Maker plan, move 3): lead with getting found, keep "fix that
@@ -80,6 +81,12 @@ export default function HeroSection() {
             <Link to="/free-audit" id="homepage-free-audit" onClick={() => trackJourneyEvent('free_audit_opened', { route: '/', step: 'free_audit', source: 'homepage_hero' })} className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-4 font-bold text-white transition-colors hover:bg-blue-500"><ClipboardCheck className="h-5 w-5" aria-hidden="true" /> Get my free Business Gap Audit</Link>
             <a href="tel:+16414208816" id="homepage-call-rick" onClick={() => trackJourneyEvent('call_opened', { route: '/', step: 'call_or_text', source: 'homepage_hero' })} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-900/60 px-7 py-4 font-bold text-white transition-colors hover:border-slate-400 hover:bg-slate-800"><Phone className="h-5 w-5" aria-hidden="true" /> Call or text Rick: 641-420-8816</a>
           </div>
+          <p className="mt-5 text-sm font-semibold text-slate-200">
+            <a href={NTA_GOOGLE_BUSINESS_PROFILE_URL} target="_blank" rel="noopener noreferrer" id="homepage-google-reviews" className="inline-flex min-h-11 items-center gap-2 hover:text-white">
+              <span className="text-amber-300" aria-hidden="true">★★★★★</span>
+              <span>{NTA_GOOGLE_REVIEWS.rating} from {NTA_GOOGLE_REVIEWS.count} Google reviews</span>
+            </a>
+          </p>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400">
             <a href={BOOKING_EXTERNAL_URL} target="_blank" rel="noopener noreferrer" id="homepage-book-conversation" onClick={() => trackJourneyEvent('booking_opened', { route: '/', step: 'book_conversation', source: 'homepage_hero' })} className="inline-flex min-h-11 items-center font-semibold text-cyan-300 hover:text-white">Book a free 30-minute conversation with Rick</a>
             {' · '}
