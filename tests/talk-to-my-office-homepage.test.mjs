@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import test from 'node:test';
 import ts from 'typescript';
+import * as serviceAreaConfig from '../src/config/serviceArea.js';
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -250,6 +251,7 @@ function customerEntrance(path) {
         vm.runInNewContext(ts.transpileModule(bookingSource, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { exports });
         return exports;
       }
+      if (name === '@/config/serviceArea') return serviceAreaConfig;
       if (name === 'lucide-react') return new Proxy({}, { get: (_, name) => name });
       if (name.startsWith('@/components/')) return { default: () => null };
       throw new Error('Unexpected dependency: ' + name);
@@ -324,3 +326,12 @@ test('About offers contact and scheduling without private trial or fabricated li
   assert.doesNotMatch(about, /calendly\.com\/bulldog-tv-sales|start-trial|AI Video Engine — Live|Video ready in ~4 minutes|without manual intervention|I can show you who saw it|cheap client/);
 });
 
+
+test('homepage shows the checked Google review count, linked to the profile, without review schema', async () => {
+  const hero = await read('src/components/home-conversion/HeroSection.jsx');
+  assert.match(hero, /href=\{NTA_GOOGLE_BUSINESS_PROFILE_URL\}[^>]*id="homepage-google-reviews"/);
+  assert.match(hero, /\{NTA_GOOGLE_REVIEWS\.rating\} from \{NTA_GOOGLE_REVIEWS\.count\} Google reviews/);
+  assert.ok(Number.isInteger(serviceAreaConfig.NTA_GOOGLE_REVIEWS.count) && serviceAreaConfig.NTA_GOOGLE_REVIEWS.count > 0);
+  assert.match(serviceAreaConfig.NTA_GOOGLE_REVIEWS.checkedOn, /^\d{4}-\d{2}-\d{2}$/);
+  assert.doesNotMatch(await read('src/components/shared/SEOHead.jsx'), /AggregateRating/);
+});
