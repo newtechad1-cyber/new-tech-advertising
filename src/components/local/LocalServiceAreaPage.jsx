@@ -38,8 +38,8 @@ export default function LocalServiceAreaPage({ path }) {
               {page.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link to="/contact" className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-7 py-4 font-bold text-white hover:bg-sky-500">
-                Talk with Rick <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              <Link to="/free-audit" className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-7 py-4 font-bold text-white hover:bg-sky-500">
+                Get my free Business Gap Audit <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
               <a href="tel:6414208816" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-900/60 px-7 py-4 font-bold text-white hover:border-slate-400">
                 <Phone className="h-5 w-5" aria-hidden="true" /> Call or text 641-420-8816
@@ -126,11 +126,11 @@ export default function LocalServiceAreaPage({ path }) {
         <section className="bg-sky-950/30 py-20 text-center">
           <div className="mx-auto max-w-4xl px-6">
             <MessageSquareText className="mx-auto h-8 w-8 text-sky-400" aria-hidden="true" />
-            <h2 className="mt-4 text-3xl font-black text-white md:text-4xl">Start with one business question.</h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-300">A free, 30-minute conversation with Rick focuses on what deserves attention first. If paid work would help, the scope and price are agreed before it begins.</p>
+            <h2 className="mt-4 text-3xl font-black text-white md:text-4xl">Start with a free written audit.</h2>
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-300">Share your website and email. You’ll get a short written Business Gap Audit: what’s working, three practical opportunities, and quick wins you can act on yourself. No call required. If paid work would help later, the scope and price are agreed before it begins.</p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link to="/contact" className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-8 py-4 font-bold text-white hover:bg-sky-500">Talk with Rick <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
-              <Link to="/free-audit" className="inline-flex items-center gap-2 rounded-xl border border-slate-600 px-8 py-4 font-bold text-white hover:border-slate-400">Get the free Business Gap Audit</Link>
+              <Link to="/free-audit" className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-8 py-4 font-bold text-white hover:bg-sky-500">Get my free Business Gap Audit <ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
+              <Link to="/contact" className="inline-flex items-center gap-2 rounded-xl border border-slate-600 px-8 py-4 font-bold text-white hover:border-slate-400">Talk with Rick</Link>
             </div>
           </div>
         </section>

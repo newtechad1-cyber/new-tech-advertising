@@ -1595,14 +1595,14 @@ function localServiceStaticBody(pathname) {
     '<p class="seo-kicker">' + escapeHtml(page.kicker) + '</p>' +
     '<h1>' + escapeHtml(page.heading) + '</h1>' +
     page.intro.map((paragraph, index) => '<p' + (index === 0 ? ' class="speakable"' : '') + '>' + escapeHtml(paragraph) + '</p>').join('') +
-    '<nav aria-label="Contact NTA"><a href="/contact">Talk with Rick</a><a href="tel:6414208816">Call or text 641-420-8816</a></nav>' +
+    '<nav aria-label="Contact NTA"><a href="/free-audit">Get my free Business Gap Audit</a><a href="tel:6414208816">Call or text 641-420-8816</a></nav>' +
     '<h2>' + escapeHtml(page.servicesHeading) + '</h2>' + links(page.services) +
     '<h2>' + escapeHtml(page.workHeading) + '</h2>' + links(page.work) +
     '<h2>' + escapeHtml(page.areaHeading) + '</h2><p>' + escapeHtml(page.areaText) + '</p>' +
     '<p><a href="' + escapeHtml(page.areaLink.href) + '">' + escapeHtml(page.areaLink.label) + '</a></p>' + townLinks +
     '<h2>Common questions</h2>' + page.faqs.map(faq => '<h3>' + escapeHtml(faq.question) + '</h3><p>' + escapeHtml(faq.answer) + '</p>').join('') +
-    '<h2>Start with one business question.</h2><p>A free, 30-minute conversation with Rick focuses on what deserves attention first. If paid work would help, the scope and price are agreed before it begins.</p>' +
-    '<nav aria-label="Next steps"><a href="/contact">Talk with Rick</a><a href="/free-audit">Get the free Business Gap Audit</a></nav>' +
+    '<h2>Start with a free written audit.</h2><p>Share your website and email. You’ll get a short written Business Gap Audit: what’s working, three practical opportunities, and quick wins you can act on yourself. No call required. If paid work would help later, the scope and price are agreed before it begins.</p>' +
+    '<nav aria-label="Next steps"><a href="/free-audit">Get my free Business Gap Audit</a><a href="/contact">Talk with Rick</a></nav>' +
     '</article></main>';
 }
 
@@ -1615,13 +1615,13 @@ function contractorPageStaticBody(pathname) {
     '<h1>' + escapeHtml(page.heading) + '</h1>' +
     '<p>' + escapeHtml(page.question) + '</p>' +
     page.intro.map((paragraph, index) => '<p' + (index === 0 ? ' class="speakable"' : '') + '>' + escapeHtml(paragraph) + '</p>').join('') +
-    '<nav aria-label="Contact NTA"><a href="/contact">Talk with Rick</a><a href="tel:6414208816">Call or text 641-420-8816</a></nav>' +
+    '<nav aria-label="Contact NTA"><a href="/free-audit">Get my free Business Gap Audit</a><a href="tel:6414208816">Call or text 641-420-8816</a></nav>' +
     '<h2>' + escapeHtml(page.proofHeading) + '</h2>' + links(page.proof) +
     '<h2>' + escapeHtml(page.checksHeading) + '</h2><ul>' + page.checks.map(check => '<li>' + escapeHtml(check) + '</li>').join('') + '</ul>' +
     '<h2>' + escapeHtml(page.servicesHeading) + '</h2>' + links(page.services) +
     '<h2>' + escapeHtml(page.teachHeading) + '</h2>' + page.teach.map(item => '<h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.text) + '</p>').join('') +
     '<h2>Common questions</h2>' + page.faqs.map(faq => '<h3>' + escapeHtml(faq.question) + '</h3><p>' + escapeHtml(faq.answer) + '</p>').join('') +
-    '<nav aria-label="Next steps"><a href="/contact">Talk with Rick</a><a href="/free-audit">Get the free Business Gap Audit</a></nav>' +
+    '<nav aria-label="Next steps"><a href="/free-audit">Get my free Business Gap Audit</a><a href="/contact">Talk with Rick</a></nav>' +
     '</article></main>';
 }
 
