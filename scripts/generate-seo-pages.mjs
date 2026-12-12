@@ -814,11 +814,11 @@ function homeStaticBody(pathname) {
   return `<main data-prerendered="true" class="seo-shell">
     <article>
       <h1 class="seo-kicker">Practical AI, websites and local marketing for small businesses in Mason City, North Iowa and Southern Minnesota</h1>
+      <p class="seo-headline"><strong>Get found on Google and in AI answers. One fix at a time.</strong></p>
       <p class="seo-lead">Find the one thing holding your business back, and fix that first.</p>
-      <p class="speakable">Customers can’t find you. Inquiries slip through the cracks. Too much of the work depends on you.</p>
-      <p>In a free 30-minute conversation, Rick helps you figure out which one matters most and what a practical first step looks like, before you spend anything.</p>
-      <nav aria-label="Start a conversation"><a href="https://calendar.app.google/p6ieYanvwhixXxZ67">Book a free 30-minute conversation with Rick</a> · <a href="/free-audit">Get my free Business Gap Audit</a> · <a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/contact">Call or text</a></nav>
-      <p>Rather see where you stand first? The Gap Audit is free, with no call required and no obligation.</p>
+      <p class="speakable">Customers can’t find you. Inquiries slip through the cracks. Too much of the work depends on you. A free written Business Gap Audit shows where you stand and which fix matters most, with no call required and no obligation.</p>
+      <nav aria-label="Start here"><a href="/free-audit">Get my free Business Gap Audit</a> · <a href="tel:+16414208816">Call or text Rick: 641-420-8816</a></nav>
+      <p><a href="https://calendar.app.google/p6ieYanvwhixXxZ67">Book a free 30-minute conversation with Rick</a> · <a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/contact">Other ways to reach Rick</a></p>
       <blockquote><p>The brand setup was spot-on from day one. They used what I submitted and the content actually sounded like me.</p><footer>— Jay Monson, Monson Plumbing, Heating &amp; Excavating, Mason City. <a href="/case-studies/monson-plumbing">Read the Monson story</a></footer></blockquote>
       <h2>Or start with what’s slowing you down</h2>
       <ul>${paths.map(item => '<li><a href="' + escapeHtml(item.href) + '"><strong>' + escapeHtml(item.label) + '</strong></a>: ' + escapeHtml(item.description) + '</li>').join("")}</ul>
@@ -836,9 +836,9 @@ function homeStaticBody(pathname) {
       <blockquote><p>My mission is to help everyday people and small-business owners understand AI—to clear up the confusion, make it less intimidating, and help them see where it can be useful in their own lives. I want people to have a place to ask their questions and get explanations they can understand, without pressure, judgment, or hype.</p><footer>— Rick Hesse</footer></blockquote>
       <h2>Frequently asked questions</h2>
       ${readHomepageFaqs().map(faq => '<h3>' + escapeHtml(faq.question) + '</h3><p>' + escapeHtml(faq.answer) + '</p>').join("")}
-      <h2>Find out what to fix first, in one free conversation.</h2>
-      <p>Bring the problem that’s on your mind. In 30 minutes, you’ll leave with a clearer picture of what matters most and a practical next step, whether or not you ever work with NTA.</p>
-      <nav aria-label="Homepage next steps"><a href="https://calendar.app.google/p6ieYanvwhixXxZ67">Book a free 30-minute conversation with Rick</a> · <a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/contact">Call or text</a> · <a href="/knowledge">Knowledge Library</a></nav>
+      <h2>Find out what to fix first, with a free written audit.</h2>
+      <p>Share your website and email. You’ll get a short written Business Gap Audit: what’s working, three practical opportunities, and quick wins you can act on yourself. No call required, and no obligation.</p>
+      <nav aria-label="Homepage next steps"><a href="/free-audit">Get my free Business Gap Audit</a> · <a href="tel:+16414208816">Call or text Rick: 641-420-8816</a> · <a href="https://calendar.app.google/p6ieYanvwhixXxZ67">Book a free 30-minute conversation with Rick</a> · <a href="/growth-guide">Your Digital Growth Guide™</a> · <a href="/knowledge">Knowledge Library</a></nav>
     </article>
   </main>`;
 }

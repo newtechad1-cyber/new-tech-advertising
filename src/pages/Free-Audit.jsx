@@ -45,10 +45,15 @@ export default function FreeAudit() {
   const [confirmationStatus, setConfirmationStatus] = useState('submitted');
   const [submittedBusinessName, setSubmittedBusinessName] = useState('');
   const [form, setForm] = useState({
-    name: '', email: '', phone: '', business_name: '',
-    website: '', industry: '',
+    name: '', email: '', phone: '', business_name: '', website: '',
   });
   const [_hp, setHp] = useState('');
+
+  // Owners usually type "smithplumbing.com"; accept that and add the scheme.
+  const normalizeWebsite = (value) => {
+    const v = String(value || '').trim();
+    return v && !/^https?:\/\//i.test(v) ? `https://${v}` : v;
+  };
 
   const set = (field, value) => setForm(prev => ({ ...prev, [field]: value }));
 
@@ -66,8 +71,9 @@ export default function FreeAudit() {
         business_name: form.business_name,
         email: form.email,
         phone: form.phone,
-        website: form.website,
-        industry: form.industry,
+        website: normalizeWebsite(form.website),
+        // Industry is no longer asked on the form; the audit infers it from the website.
+        industry: '',
         notes: 'Requested a free Business Gap Audit',
         skip_webhook: true,
         anti_spam: {
@@ -81,7 +87,7 @@ export default function FreeAudit() {
       setSubmittedBusinessName(form.business_name.trim());
 
       setStep(2);
-      setForm({ name: '', email: '', phone: '', business_name: '', website: '', industry: '' });
+      setForm({ name: '', email: '', phone: '', business_name: '', website: '' });
     } catch (err) {
       const message = err?.response?.data?.error || err?.data?.error || err?.message || 'Something went wrong. Please call or text instead.';
       setFormError(message);
@@ -316,12 +322,7 @@ export default function FreeAudit() {
 
                 <div className="space-y-1.5">
                   <Label htmlFor="audit-website" className="text-slate-700 text-sm font-semibold">Business Website <span className="text-red-500">*</span></Label>
-                  <Input required type="url" id="audit-website" name="url" autoComplete="url" value={form.website} onChange={e => set('website', e.target.value)} placeholder="https://yourbusiness.com" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
-                </div>
-
-                <div className="space-y-1.5">
-                  <Label htmlFor="audit-industry" className="text-slate-700 text-sm font-semibold">Industry (Optional)</Label>
-                  <Input id="audit-industry" value={form.industry} onChange={e => set('industry', e.target.value)} placeholder="e.g. HVAC, Restaurant, Law Firm" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
+                  <Input required type="text" inputMode="url" id="audit-website" name="url" autoComplete="url" value={form.website} onChange={e => set('website', e.target.value)} placeholder="yourbusiness.com" className="bg-slate-50 border-slate-200 px-4 py-3 h-auto" />
                 </div>
 
                 <div className="pt-4">

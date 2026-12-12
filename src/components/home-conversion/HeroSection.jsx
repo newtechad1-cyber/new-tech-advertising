@@ -1,10 +1,12 @@
-import { ArrowRight, Calendar, CircleHelp, ClipboardCheck, Inbox, Link2, MessageCircle, Search } from 'lucide-react';
+import { ArrowRight, CircleHelp, ClipboardCheck, Inbox, Link2, Phone, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { trackJourneyEvent } from '@/lib/journeyAnalytics';
 import { BOOKING_EXTERNAL_URL } from '@/components/config/bookingConfig';
 
-// Copy Chief rewrite approved by Rick on December 10, 2026: lead with the
-// owner's three common problems and one primary action (the free conversation).
+// December 10, 2026 Copy Chief rewrite, updated December 12, 2026 with Rick's
+// approval (Money Maker plan, move 3): lead with getting found, keep "fix that
+// first", and make the free written Gap Audit the one primary action. Calling
+// or texting Rick is the only other button; booking and the Guide stay as quiet links.
 const BUSINESS_PATHS = [
   {
     title: 'Get found by more local customers',
@@ -69,20 +71,23 @@ export default function HeroSection() {
       <div className="container relative z-10 mx-auto max-w-6xl px-4">
         <div className="mx-auto max-w-4xl text-center">
           <h1 className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-blue-400">Practical AI, websites and local marketing for small businesses in Mason City, North Iowa and Southern Minnesota</h1>
-          <p className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">Find the one thing holding your business back, and fix that first.</p>
+          <p className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">Get found on Google and in AI answers. One fix at a time.</p>
           <div className="mx-auto mt-7 max-w-3xl space-y-4 text-lg leading-relaxed text-slate-300 md:text-xl">
-            <p className="speakable font-semibold text-white">Customers can’t find you. Inquiries slip through the cracks. Too much of the work depends on you.</p>
-            <p>In a free 30-minute conversation, Rick helps you figure out which one matters most and what a practical first step looks like, before you spend anything.</p>
+            <p className="speakable font-semibold text-white">Find the one thing holding your business back, and fix that first.</p>
+            <p>Customers can’t find you. Inquiries slip through the cracks. Too much of the work depends on you. A free written Business Gap Audit shows where you stand and which fix matters most, with no call required and no obligation.</p>
           </div>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href={BOOKING_EXTERNAL_URL} target="_blank" rel="noopener noreferrer" id="homepage-book-conversation" onClick={() => trackJourneyEvent('booking_opened', { route: '/', step: 'book_conversation', source: 'homepage_hero' })} className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-4 font-bold text-white transition-colors hover:bg-blue-500"><Calendar className="h-5 w-5" aria-hidden="true" /> Book a free 30-minute conversation with Rick</a>
-            <Link to="/free-audit" id="homepage-free-audit" onClick={() => trackJourneyEvent('free_audit_opened', { route: '/', step: 'free_audit', source: 'homepage_hero' })} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-900/60 px-7 py-4 font-bold text-white transition-colors hover:border-slate-400 hover:bg-slate-800"><ClipboardCheck className="h-5 w-5" aria-hidden="true" /> Get my free Business Gap Audit</Link>
+            <Link to="/free-audit" id="homepage-free-audit" onClick={() => trackJourneyEvent('free_audit_opened', { route: '/', step: 'free_audit', source: 'homepage_hero' })} className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-4 font-bold text-white transition-colors hover:bg-blue-500"><ClipboardCheck className="h-5 w-5" aria-hidden="true" /> Get my free Business Gap Audit</Link>
+            <a href="tel:+16414208816" id="homepage-call-rick" onClick={() => trackJourneyEvent('call_opened', { route: '/', step: 'call_or_text', source: 'homepage_hero' })} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-900/60 px-7 py-4 font-bold text-white transition-colors hover:border-slate-400 hover:bg-slate-800"><Phone className="h-5 w-5" aria-hidden="true" /> Call or text Rick: 641-420-8816</a>
           </div>
-          {/* Rick's give-value-first approach: the audit is useful before any conversation. */}
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">Rather see where you stand first? The Gap Audit is free, with no call required and no obligation.</p>
-          <Link to="/growth-guide" id="homepage-growth-guide-launcher" aria-haspopup="dialog" onClick={(event) => { event.preventDefault(); openGrowthGuide(); }} className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-cyan-300 hover:text-white"><MessageCircle className="h-4 w-4" aria-hidden="true" /> Not ready to talk? Ask Your Digital Growth Guide™</Link>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">The first conversation is free. We’ll confirm what we heard before recommending a next step. You stay in control of important decisions.</p>
-          <p className="mt-2 text-sm text-slate-400"><Link to="/contact" className="inline-flex min-h-11 items-center gap-1 font-semibold text-cyan-300 hover:text-white">Prefer to call or text?</Link> · <Link to="/knowledge/questions" className="inline-flex min-h-11 items-center gap-1 font-semibold text-cyan-300 hover:text-white">Prefer to learn first? Understand practical AI and business growth in plain language</Link></p>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400">
+            <a href={BOOKING_EXTERNAL_URL} target="_blank" rel="noopener noreferrer" id="homepage-book-conversation" onClick={() => trackJourneyEvent('booking_opened', { route: '/', step: 'book_conversation', source: 'homepage_hero' })} className="inline-flex min-h-11 items-center font-semibold text-cyan-300 hover:text-white">Book a free 30-minute conversation with Rick</a>
+            {' · '}
+            <Link to="/growth-guide" id="homepage-growth-guide-launcher" aria-haspopup="dialog" onClick={(event) => { event.preventDefault(); openGrowthGuide(); }} className="inline-flex min-h-11 items-center font-semibold text-cyan-300 hover:text-white">Not ready to talk? Ask Your Digital Growth Guide™</Link>
+            {' · '}
+            <Link to="/contact" className="inline-flex min-h-11 items-center font-semibold text-cyan-300 hover:text-white">Other ways to reach Rick</Link>
+          </p>
+          <p className="mx-auto mt-1 max-w-2xl text-sm leading-relaxed text-slate-400">We’ll confirm what we heard before recommending a next step. You stay in control of important decisions. <Link to="/knowledge/questions" className="inline-flex min-h-11 items-center font-semibold text-cyan-300 hover:text-white">Prefer to learn first? Understand practical AI and business growth in plain language</Link></p>
 
           <figure className="mx-auto mt-8 max-w-2xl rounded-2xl border border-slate-800 bg-slate-900/60 px-6 py-5 text-left">
             <blockquote className="text-base leading-7 text-white md:text-lg">&ldquo;{CLIENT_QUOTE.text}&rdquo;</blockquote>
