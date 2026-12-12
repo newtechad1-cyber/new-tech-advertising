@@ -53,7 +53,7 @@ export default function About() {
             <p className="font-semibold text-white">Here is what I’ve learned: You shouldn't have to understand all this marketing stuff to benefit from it.</p>
             <p>You didn’t start your business to become a software engineer, an AI prompt manager, or a data analyst. You started it to serve your customers and build a legacy.</p>
             <p>I didn't build New Tech Advertising to sell you another piece of software you don't have time to learn. I built it to help you understand what deserves attention and put useful improvements to work. I’ve put in the decades of learning, testing, and connecting the dots so that you don't have to. We agree on what NTA will handle, what your team contributes, and how we will review the work together.</p>
-            <p className="text-blue-300 font-semibold text-xl pt-4">Let’s stop wasting your time on the noise. Let me put 46 years of experience to work for you.</p>
+            <p className="text-blue-300 font-semibold text-xl pt-4">Let’s stop wasting your time on the noise. Let me put more than 45 years of experience to work for you.</p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

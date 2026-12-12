@@ -87,13 +87,13 @@ export default function Home() {
         <section className="px-6 py-16 text-center">
           <div className="mx-auto max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-400">A simple place to begin</p>
-            <h2 className="mt-3 text-3xl font-black text-white md:text-4xl">Find out what to fix first, in one free conversation.</h2>
-            <p className="mt-4 text-lg leading-8 text-slate-300">Bring the problem that’s on your mind. In 30 minutes, you’ll leave with a clearer picture of what matters most and a practical next step, whether or not you ever work with NTA.</p>
+            <h2 className="mt-3 text-3xl font-black text-white md:text-4xl">Find out what to fix first, with a free written audit.</h2>
+            <p className="mt-4 text-lg leading-8 text-slate-300">Share your website and email. You’ll get a short written Business Gap Audit: what’s working, three practical opportunities, and quick wins you can act on yourself. No call required, and no obligation.</p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href={BOOKING_EXTERNAL_URL} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-blue-600 px-6 py-3.5 font-bold text-white hover:bg-blue-500">Book a free 30-minute conversation with Rick</a>
-              <Link to="/growth-guide" className="rounded-xl border border-slate-600 px-6 py-3.5 font-bold text-white hover:border-slate-400">Ask Your Digital Growth Guide™</Link>
+              <Link to="/free-audit" onClick={() => trackJourneyEvent('free_audit_opened', { route: '/', step: 'free_audit', source: 'homepage_closing' })} className="rounded-xl bg-blue-600 px-6 py-3.5 font-bold text-white hover:bg-blue-500">Get my free Business Gap Audit</Link>
+              <a href="tel:+16414208816" className="rounded-xl border border-slate-600 px-6 py-3.5 font-bold text-white hover:border-slate-400">Call or text Rick: 641-420-8816</a>
             </div>
-            <p className="mt-4 text-sm text-slate-400"><Link to="/contact" className="font-semibold text-cyan-300 hover:text-white">Prefer to call or text?</Link></p>
+            <p className="mt-4 text-sm text-slate-400"><a href={BOOKING_EXTERNAL_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-300 hover:text-white">Book a free 30-minute conversation with Rick</a> · <Link to="/growth-guide" className="font-semibold text-cyan-300 hover:text-white">Ask Your Digital Growth Guide™</Link></p>
           </div>
         </section>
 
