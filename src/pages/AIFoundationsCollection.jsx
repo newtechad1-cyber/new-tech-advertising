@@ -7,8 +7,10 @@ import SEOHead from '@/components/shared/SEOHead';
 import { getCollectionBySlug } from '@/data/masterCurriculum';
 import { getJourneyMemory } from '@/lib/journeyMemory';
 import { lesson22 as personBehindAiLesson } from '@/data/aiFoundationsLesson22';
+import { lesson23 as didTheWorkLesson } from '@/data/aiFoundationsLesson23';
 
 const personBehindAiPath = '/knowledge/ai-foundations/' + personBehindAiLesson.slug;
+const didTheWorkPath = '/knowledge/ai-foundations/' + didTheWorkLesson.slug;
 
 const learningSections = {
   0: {
@@ -115,8 +117,14 @@ export default function AIFoundationsCollection() {
               </Link>
             </div>
           </div>
-          <Link to={personBehindAiPath} className="mx-auto mt-8 block max-w-3xl rounded-2xl border border-cyan-500/40 bg-cyan-950/20 p-6 text-left hover:border-cyan-300">
-            <span className="text-xs font-bold uppercase tracking-widest text-cyan-300">Latest lesson — Experience and judgment</span>
+          <Link to={didTheWorkPath} className="mx-auto mt-8 block max-w-3xl rounded-2xl border border-cyan-500/40 bg-cyan-950/20 p-6 text-left hover:border-cyan-300">
+            <span className="text-xs font-bold uppercase tracking-widest text-cyan-300">Latest lesson — Getting found</span>
+            <span className="mt-3 block text-xl font-bold text-white">{didTheWorkLesson.title}</span>
+            <span className="mt-3 block leading-7 text-slate-300">{didTheWorkLesson.description}</span>
+            <span className="mt-4 inline-flex items-center gap-2 font-semibold text-cyan-200">Read the lesson <ChevronRight className="h-4 w-4" aria-hidden="true" /></span>
+          </Link>
+          <Link to={personBehindAiPath} className="mx-auto mt-4 block max-w-3xl rounded-2xl border border-slate-700 bg-slate-900 p-6 text-left hover:border-cyan-300">
+            <span className="text-xs font-bold uppercase tracking-widest text-cyan-300">Previous lesson — Experience and judgment</span>
             <span className="mt-3 block text-xl font-bold text-white">{personBehindAiLesson.title}</span>
             <span className="mt-3 block leading-7 text-slate-300">{personBehindAiLesson.description}</span>
             <span className="mt-4 inline-flex items-center gap-2 font-semibold text-cyan-200">Read the lesson <ChevronRight className="h-4 w-4" aria-hidden="true" /></span>

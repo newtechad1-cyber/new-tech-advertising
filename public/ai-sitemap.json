@@ -1895,7 +1895,7 @@
       "description": "A practical, hype-free introduction to using artificial intelligence in a local business.",
       "author": "Rick Hesse",
       "publisher": "New Tech Advertising",
-      "lastModified": "2026-11-20",
+      "lastModified": "2026-12-13",
       "lessons": [
         {
           "title": "AI Isn't Magic Either",
@@ -2116,6 +2116,16 @@
           "publisher": "New Tech Advertising",
           "publicStatus": "published",
           "lastModified": "2026-11-20"
+        },
+        {
+          "title": "Why Isn’t My Website Getting Traffic? What I Found on My Own Site",
+          "canonicalUrl": "https://newtechadvertising.com/knowledge/ai-foundations/i-did-the-work-why-wasnt-anyone-finding-me",
+          "contentType": "LearningResource",
+          "description": "Why isn’t my website getting traffic? Rick Hesse shares what an outside look at his own site found: the wrong map location, words customers don’t search, too many pages too fast, and too little proof.",
+          "author": "Rick Hesse",
+          "publisher": "New Tech Advertising",
+          "publicStatus": "published",
+          "lastModified": "2026-12-13"
         }
       ]
     },
