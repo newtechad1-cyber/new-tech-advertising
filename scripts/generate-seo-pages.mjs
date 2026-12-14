@@ -28,6 +28,8 @@ import { resolveYouTubeThumbnail } from "../src/lib/videoThumbnail.js";
 import { getPublicJournalArchive } from "../src/lib/journalIssueIdentity.js";
 import { APPLIANCE_OUTLET_CASE } from "../src/data/applianceOutletCase.js";
 import { getLocalServicePage } from "../src/data/localServicePages.js";
+import { ADA_PAGE } from "../src/data/adaPageContent.js";
+import { GBP_PAGE } from "../src/data/googleBusinessProfilePage.js";
 import { CONTRACTOR_MARKETING_PAGE } from "../src/data/contractorMarketingPage.js";
 import { SERVICE_QUESTION_LINKS } from "../src/data/serviceQuestionLinks.js";
 import { GET_FOUND_OFFER } from "../src/data/getFoundOffer.js";
@@ -1588,6 +1590,53 @@ function servicePageSchemaMarkup(pathname, metadata) {
   return schemas.map((schema) => '<script type="application/ld+json" data-seo-static-service="true">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>').join('\n');
 }
 
+// Service pages whose visible wording lives in a src/data file (Dec 14, 2026).
+// Service + FAQPage schema use the same FAQ text the page shows.
+const DATA_SERVICE_PAGES = {
+  "/ada-website-compliance": {
+    page: ADA_PAGE,
+    serviceName: "Website Accessibility Review and Improvements",
+    serviceType: "Website accessibility (ADA / WCAG) review, repair, and retesting for small business",
+    areaServed: () => "United States",
+    audience: "Small-business owners and organizations with public websites",
+  },
+  "/google-business-profile": {
+    page: GBP_PAGE,
+    serviceName: "Google Business Profile Setup and Cleanup",
+    serviceType: "Google Business Profile setup, verification help, cleanup, and local listing consistency for small business",
+    areaServed: () => serviceAreaSchema(),
+    audience: "Small-business owners and local service businesses",
+  },
+};
+
+function dataServicePageSchemaMarkup(pathname, metadata) {
+  const item = DATA_SERVICE_PAGES[pathname];
+  if (!item || metadata.noIndex) return '';
+  const canonical = metadata.canonical;
+  const schemas = [{
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': canonical + '#service',
+    name: item.serviceName,
+    serviceType: item.serviceType,
+    description: metadata.description,
+    url: canonical,
+    provider: { '@id': SITE_ORIGIN + '/#organization' },
+    areaServed: item.areaServed(),
+    audience: { '@type': 'Audience', audienceType: item.audience },
+  }, {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': canonical + '#faq',
+    mainEntity: item.page.faqs.map(faq => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  }];
+  return schemas.map((schema) => '<script type="application/ld+json" data-seo-static-service="true">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>').join('\n');
+}
+
 function localServiceStaticBody(pathname) {
   const page = getLocalServicePage(pathname);
   if (!page) return '';
@@ -2107,7 +2156,8 @@ function renderHtml(template, metadata, pathname) {
     opportunitySchemaMarkup(pathname, metadata) + knowledgeQuestionSchemaMarkup(pathname, metadata) +
     aiContentSchemaMarkup(pathname, metadata) + videoSchemaMarkup(pathname) + bookSchemaMarkup(pathname) +
     caseStudySchemaMarkup(pathname, metadata) + servicePageSchemaMarkup(pathname, metadata) +
-    localServiceSchemaMarkup(pathname, metadata) + contractorPageSchemaMarkup(pathname, metadata),
+    localServiceSchemaMarkup(pathname, metadata) + contractorPageSchemaMarkup(pathname, metadata) +
+    dataServicePageSchemaMarkup(pathname, metadata),
     metadata.canonical
   );
   html = html.replace("</head>", criticalStyles + pageSchemas + '<meta property="og:image" content="' + NTA_SOCIAL_IMAGE_URL + '" />\n    <meta name="twitter:image" content="' + NTA_SOCIAL_IMAGE_URL + '" />\n    <meta name="twitter:card" content="summary_large_image" />\n    <meta name="robots" content="' + shell.robots + '" />\n    <meta property="og:title" content="' + shell.title + '" />\n    <meta property="og:description" content="' + shell.description + '" />\n    <meta property="og:url" content="' + shell.canonical + '" />\n  </head>');
