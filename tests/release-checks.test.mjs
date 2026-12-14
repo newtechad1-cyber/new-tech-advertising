@@ -41,8 +41,8 @@ test('F3 discovery batch runs all three existing suites without suppressing fail
   assert.equal(scripts['test:discovery'], 'node --test tests/discovery-input-mode.test.mjs tests/discovery-question-selection.test.mjs tests/discovery-trigger-routing.test.mjs');
 });
 
-test('F3 content follow-up batch runs both existing suites without suppressing failures', () => {
-  assert.equal(scripts['test:content-follow-up'], 'node --test tests/content-journey.test.mjs tests/content-follow-up-form.test.mjs');
+test('F3 content follow-up batch runs its four suites without suppressing failures', () => {
+  assert.equal(scripts['test:content-follow-up'], 'node --experimental-loader=./scripts/resolve-extensionless-modules.mjs --test tests/content-journey.test.mjs tests/content-follow-up-form.test.mjs tests/your-audit-page.test.mjs tests/free-audit-form.test.mjs');
 });
 
 test('F3 video library batch runs all three existing suites without suppressing failures', () => {
@@ -53,8 +53,8 @@ test('F3 podcast batch runs the existing suite without suppressing failures', ()
   assert.equal(scripts['test:podcast'], 'node --test tests/growth-show-podcast.test.mjs');
 });
 
-test('F3 lesson batch runs all three reviewed suites without suppressing failures', () => {
-  assert.equal(scripts['test:lesson-content'], 'node --experimental-loader=./scripts/resolve-extensionless-modules.mjs --test tests/ai-confusion-lesson.test.mjs tests/ai-foundations-conversation-lesson.test.mjs tests/ai-foundations-editorial.test.mjs');
+test('F3 lesson batch runs all four reviewed suites without suppressing failures', () => {
+  assert.equal(scripts['test:lesson-content'], 'node --experimental-loader=./scripts/resolve-extensionless-modules.mjs --test tests/ai-confusion-lesson.test.mjs tests/ai-foundations-conversation-lesson.test.mjs tests/ai-foundations-editorial.test.mjs tests/lesson-doorway-questions.test.mjs');
 });
 
 test('public permissions and Journal regressions are wired into CI without dropping existing coverage', () => {
