@@ -165,7 +165,7 @@ export const SEED_JOURNAL_ENTRIES = [
   "what_it_means_for_your_business": "If your website isn’t bringing anyone in, more content may not be the answer. Start with the basics. Is your name, location and service area right, and the same everywhere? Does your website say what you do and where, in the words your customers would use?\n\nThose fixes are usually smaller than writing another page, and they can matter more.",
   "this_weeks_challenge": "Search for your business name and your town.\n\n- Does your website show up?\n- Where does Google place you on the map?\n- Would a customer recognize the words in your page titles?\n\nWrite down the one thing that surprised you. That is your first fix.\n\nOne fix at a time.",
   "summary": "After months of work on my own website and almost no traffic, I took an honest look from the outside. Here is what I found and what I’m changing.",
-  "featured_image_url": null,
+  "featured_image_url": "https://i.ytimg.com/vi/wUTqx24Be38/hqdefault.jpg",
   "category": "Founder Reflections",
   "series": null,
   "tags": [
@@ -174,9 +174,11 @@ export const SEED_JOURNAL_ENTRIES = [
     "small business websites"
   ],
   "related_article_ids": [],
-  "related_video_ids": [],
-  "related_video_url": null,
-  "related_video_title": null,
+  "related_video_ids": [
+    "6b2021caae017e1662af4bd6"
+  ],
+  "related_video_url": "https://www.youtube.com/watch?v=wUTqx24Be38",
+  "related_video_title": "I Did the Work. Why Wasn't Anyone Finding Me? | NTA Growth Show 21",
   "related_learning_lesson_ids": [
     "23"
   ],

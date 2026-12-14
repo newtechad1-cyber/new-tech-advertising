@@ -8,6 +8,15 @@ export const NTA_YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@RickHesse';
 // Two additional Growth Show uploads verified from the official feed on 2026-09-29.
 export const VERIFIED_VIDEO_SELECTION = [
 {
+  "youtubeId": "wUTqx24Be38",
+  "title": "I Did the Work. Why Wasn't Anyone Finding Me? | NTA Growth Show 21",
+  "publishedAt": "2026-12-14T17:01:00Z",
+  "galleryCategory": "Growth Show",
+  "relatedUrl": "/growth-show/i-did-the-work-why-wasnt-anyone-finding-me",
+  "summary": "Rick Hesse and the Free AI Guy talk through what an honest outside look at Rick's own website found after months of work and almost no traffic, what he changed, and what he is still waiting to learn.",
+  "thumbnailUrl": "https://i.ytimg.com/vi/wUTqx24Be38/hqdefault.jpg"
+},
+{
   "youtubeId": "whO2mGd4pss",
   "title": "A Good Conversation Is Only the Beginning | NTA Growth Show 20",
   "publishedAt": "2026-12-05T13:32:38Z",

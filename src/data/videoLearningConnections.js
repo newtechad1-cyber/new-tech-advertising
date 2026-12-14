@@ -7,6 +7,13 @@ export const VIDEO_GALLERY_PATH = '/learning-center/videos';
 // recording of the lesson. Add only verified public videos and existing pages.
 export const VIDEO_READING_CONNECTIONS = [
 {
+  "videoId": "wUTqx24Be38",
+  "title": "I Did the Work. Why Wasn't Anyone Finding Me? | NTA Growth Show 21",
+  "href": "/knowledge/ai-foundations/i-did-the-work-why-wasnt-anyone-finding-me",
+  "journalHref": "/journal/issue-21-i-did-the-work-why-wasnt-anyone-finding-me",
+  "journalTitle": "Read Journal Issue 21"
+},
+{
   "videoId": "whO2mGd4pss",
   "title": "A Good Conversation Is Only the Beginning | NTA Growth Show 20",
   "href": "/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning"
