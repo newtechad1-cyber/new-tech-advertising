@@ -1945,4 +1945,17 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://newtechadvertising.com/growth-show/i-did-the-work-why-wasnt-anyone-finding-me</loc>
+    <lastmod>2026-12-14T17:01:00Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/wUTqx24Be38/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>I Did the Work. Why Wasn&#39;t Anyone Finding Me? | NTA Growth Show 21</video:title>
+      <video:description>Rick Hesse and the Free AI Guy talk through what an honest outside look at Rick&#39;s own website found after months of work and almost no traffic, what he changed, and what he is still waiting to learn.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/wUTqx24Be38</video:player_loc>
+      <video:publication_date>2026-12-14T17:01:00Z</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
