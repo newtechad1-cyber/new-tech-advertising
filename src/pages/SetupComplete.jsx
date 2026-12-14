@@ -85,7 +85,7 @@ export default function SetupComplete() {
                   <span className="text-purple-600 font-bold">2</span>
                 </div>
                 <div>
-                  <p className="font-semibold text-slate-900">Setup & Optimization (48 hours)</p>
+                  <p className="font-semibold text-slate-900">Setup & Optimization (about 48 hours once we have your information)</p>
                   <p className="text-sm text-slate-600">We'll set up your website, SEO, and content strategy</p>
                 </div>
               </div>
