@@ -1,19 +1,5 @@
 // Verified audio metadata keyed by existing episode identity.
 export const GROWTH_SHOW_AUDIO = {
-  "wUTqx24Be38": {
-  "audio_status": "Review",
-  "audio_url": "https://media.base44.com/files/public/691f41a18de4a7f498c8f884/48a7a89a90b789c28b75bbb0cd36ac28_NTA_Growth_Show_21_I_Did_the_Work_Why_Wasnt_Anyone_Finding_Me.mp3",
-  "audio_content_type": "audio/mpeg",
-  "audio_byte_length": 5880102,
-  "audio_duration_seconds": 244.947302,
-  "audio_complete": true,
-  "audio_sound_checked": true,
-  "audio_seek_checked": true,
-  "audio_sha256": "83a93e8f0c0f30b0bae3438ec8b9888fadac8ae3906e96b3d194917c7e69bb1a",
-  "audio_source_url": "https://www.youtube.com/watch?v=wUTqx24Be38",
-  "audio_verified_at": "2026-12-14T17:20:00Z",
-  "audio_verification_method": "Full-program MP3 of the approved episode audio uploaded to Base44 public media; byte length and SHA-256 computed from the hosted file; duration 244.947 s from file metadata; HTTP 206 byte-range request succeeded. Human whole-program listening is not claimed."
-},
   "whO2mGd4pss": {
   "audio_status": "Ready",
   "audio_url": "https://media.base44.com/files/public/691f41a18de4a7f498c8f884/e8575fa9ad3648eaebaf9e468d90e5a5_NTA_Growth_Show_20_A_Good_Conversation_Is_Only_the_Beginning.mp3",
@@ -210,5 +196,19 @@ export const GROWTH_SHOW_AUDIO = {
     "audio_seek_checked": true,
     "audio_verified_at": "2026-10-26T14:42:55.724740+00:00",
     "audio_verification_method": "Full original owner-uploaded From Ideas to Finished Work.mp4 (SHA256 cf64b2119c24b7fca1d5dd6c035ec89b8ff9e0cbca286a6af063dcb9d096cb07), no regenerated audio. Master 312.820 sec; MP3 312.869 sec. Complete FFmpeg decode passed; first/last 12 sec non-silent. Base44 app audio asset returned audio/mpeg and HTTP 206, correct byte range and matching bytes. Browser playback/seeking checked separately. Human whole-program listening not claimed."
-  }
+  },
+  "wUTqx24Be38": {
+  "audio_status": "Review",
+  "audio_url": "https://media.base44.com/files/public/691f41a18de4a7f498c8f884/48a7a89a90b789c28b75bbb0cd36ac28_NTA_Growth_Show_21_I_Did_the_Work_Why_Wasnt_Anyone_Finding_Me.mp3",
+  "audio_content_type": "audio/mpeg",
+  "audio_byte_length": 5880102,
+  "audio_duration_seconds": 244.947302,
+  "audio_complete": true,
+  "audio_sound_checked": true,
+  "audio_seek_checked": true,
+  "audio_sha256": "83a93e8f0c0f30b0bae3438ec8b9888fadac8ae3906e96b3d194917c7e69bb1a",
+  "audio_source_url": "https://www.youtube.com/watch?v=wUTqx24Be38",
+  "audio_verified_at": "2026-12-14T17:20:00Z",
+  "audio_verification_method": "Full-program MP3 of the approved episode audio uploaded to Base44 public media; byte length and SHA-256 computed from the hosted file; duration 244.947 s from file metadata; HTTP 206 byte-range request succeeded. Human whole-program listening is not claimed."
+}
 };
