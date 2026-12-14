@@ -175,6 +175,7 @@ import WhatIsDigitalTrustCollection from '@/pages/WhatIsDigitalTrustCollection';
 import AiAdvertising from '@/pages/AiAdvertising';
 import VideoAdvertisingManagement from '@/pages/VideoAdvertisingManagement';
 import AiSeo from '@/pages/AiSeo';
+import GoogleBusinessProfile from '@/pages/GoogleBusinessProfile';
 import AiSocialMedia from '@/pages/AiSocialMedia';
 import AiWebsites from '@/pages/AiWebsites';
 import AiVisibilityBasics from '@/pages/AIVisibilityBasics';
@@ -303,6 +304,7 @@ export const PUBLIC_ROUTE_ALIASES = [
   alias('/services/social-media-management', AiSocialMedia),
   alias('/social-media-content-system', AiSocialMedia),
   alias('/ai-seo', AiSeo),
+  alias('/google-business-profile', GoogleBusinessProfile),
   alias('/ai-social-media', AiSocialMedia),
   alias('/ai-websites', AiWebsites),
   alias('/ai-advertising', AiAdvertising),

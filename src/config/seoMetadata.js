@@ -82,6 +82,10 @@ const STATIC_SEO = {
     title: "Get Found on Google, Maps & AI Search in North Iowa | NTA",
     description: "A one-time setup for North Iowa and Southern Minnesota businesses: Google Business Profile, Maps, Bing, AI search and listings, with a 30-day report.",
   },
+  "/google-business-profile": {
+    title: "Google Business Profile Setup in North Iowa | NTA",
+    description: "Get your Google Business Profile claimed, corrected and complete so nearby customers find the right hours, phone, service area and reviews on Google and Maps.",
+  },
   "/ai-social-media": {
     title: "What Should My Business Post on Social Media? | NTA",
     description: "Build useful small-business social content from customer questions, employee knowledge, approved offers, and the work already happening.",
