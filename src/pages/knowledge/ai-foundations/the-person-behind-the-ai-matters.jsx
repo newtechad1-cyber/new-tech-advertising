@@ -99,6 +99,7 @@ export default function PersonBehindAiLesson() {
           </div>
           <nav aria-label="Lesson navigation" className="mt-10 flex flex-col justify-between gap-6 border-t border-slate-700 pt-7 sm:flex-row">
             <Link to={PREVIOUS_PATH} className="inline-flex items-center gap-2 text-blue-200 underline underline-offset-4"><ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />Previous lesson: The AI Bubble Isn't What You Think</Link>
+            <Link to={COLLECTION_PATH + '/i-did-the-work-why-wasnt-anyone-finding-me'} className="inline-flex items-center gap-2 text-blue-200 underline underline-offset-4">Next lesson: I Did the Work. Why Wasn’t Anyone Finding Me?<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
             <Link to={COLLECTION_PATH} className="inline-flex items-center gap-2 text-blue-200 underline underline-offset-4">Back to Learning to Work With AI<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
           </nav>
         </div>

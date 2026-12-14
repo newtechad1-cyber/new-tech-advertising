@@ -16,6 +16,7 @@ import { lesson19 as aiFoundationsLesson19 } from './aiFoundationsLesson19';
 import { lesson20 as aiFoundationsLesson20 } from './aiFoundationsLesson20';
 import { lesson21 as aiFoundationsLesson21 } from './aiFoundationsLesson21';
 import { lesson22 as aiFoundationsLesson22 } from './aiFoundationsLesson22';
+import { lesson23 as aiFoundationsLesson23 } from './aiFoundationsLesson23';
 import { whatIsDigitalTrustLessons } from './whatIsDigitalTrust';
 import { buildingSmallBusinessAiSeriesLessons } from './buildingSmallBusinessAiSeries';
 import { lifetimeBusinessLessons } from './lifetimeBusiness';
@@ -40,7 +41,8 @@ const completeAiFoundationsLessons = [
   aiFoundationsLesson19,
   aiFoundationsLesson20,
   aiFoundationsLesson21,
-  aiFoundationsLesson22
+  aiFoundationsLesson22,
+  aiFoundationsLesson23
 ];
 
 
