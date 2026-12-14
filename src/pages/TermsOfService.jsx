@@ -37,7 +37,7 @@ export default function TermsOfService() {
 
           <section>
             <h2 className="text-xl font-semibold mb-3">3. Payment Terms</h2>
-            <p>Services are billed monthly. Payment is due at the beginning of each billing cycle. We accept major credit cards and electronic payments. All fees are non-refundable except as expressly set forth in these Terms.</p>
+            <p>Services are billed monthly. Payment is due at the beginning of each billing cycle. Some services may also include a one-time setup fee. Any setup fee is stated in your proposal or quote and agreed with you before work begins. We accept major credit cards and electronic payments. All fees are non-refundable except as expressly set forth in these Terms.</p>
           </section>
 
           <section>
@@ -83,7 +83,7 @@ export default function TermsOfService() {
 
           <section>
             <h2 className="text-xl font-semibold mb-3">10. Service Delivery</h2>
-            <p>The services, timeline, and fees for each engagement are discussed with you and confirmed before work begins. We will keep you informed of progress and of anything that affects the agreed timeline. Ongoing monthly services continue throughout your subscription.</p>
+            <p>The services, timeline, and fees for each engagement are discussed with you and confirmed before work begins. For most services, we can complete initial setup within 48 hours after we receive the information and account access we need from you. Larger projects, such as website builds, follow the timeline agreed in your proposal. We will keep you informed of progress and of anything that affects the agreed timeline. Ongoing monthly services continue throughout your subscription.</p>
           </section>
 
           <section>
