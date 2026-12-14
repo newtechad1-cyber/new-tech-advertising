@@ -12,17 +12,18 @@ export default function TermsOfService() {
       <MarketingNav />
       <main id="main-content" tabIndex={-1} className="flex-1 max-w-3xl mx-auto px-6 py-12 w-full scroll-mt-16 focus:outline-none">
         <h1 className="text-3xl font-bold mb-2">Terms of Service</h1>
-        <p className="text-slate-500 mb-8">Last updated: December 6, 2026</p>
+        <p className="text-slate-500 mb-8">Last updated: December 14, 2026</p>
 
         <div className="space-y-8 text-slate-700 leading-relaxed">
           <section>
             <h2 className="text-xl font-semibold mb-3">1. Acceptance of Terms</h2>
-            <p>By accessing and using the services provided by NewTech Advertising ("Company", "we", "us", or "our"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, you may not access or use our services.</p>
+            <p>By accessing and using the services provided by New Tech Advertising ("Company", "we", "us", or "our"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, you may not access or use our services.</p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">2. Description of Services</h2>
-            <p>NewTech Advertising provides AI-powered marketing services including website design, local SEO optimization, content creation, social media management, video production, and advertising management across platforms such as TikTok, Facebook, Instagram, YouTube, Google My Business, and LinkedIn.</p>
+            <p className="mb-3">New Tech Advertising ("NTA") is a Digital Growth Office and AI education platform based in Mason City, Iowa. We help local business owners understand how to grow by combining education, discovery, and connected digital systems, with human judgment and approval at each step.</p>
+            <p>Depending on the scope you approve, our services may include website design and rebuilds, website accessibility work, local search and AI search visibility, content creation, video production, social media management, advertising management, and business systems setup across platforms such as Facebook, Instagram, YouTube, Google Business Profile, LinkedIn, and TikTok.</p>
           </section>
 
           <section>
@@ -68,7 +69,7 @@ export default function TermsOfService() {
 
           <section>
             <h2 className="text-xl font-semibold mb-3">8. Social Media Integrations (TikTok, Meta, Google, LinkedIn)</h2>
-            <p className="mb-3">The Service allows you to connect and manage your social media accounts, including TikTok, Facebook, Instagram, YouTube, Google My Business, and LinkedIn. By connecting these accounts, you grant NewTech Advertising permission to access, manage, and publish content on your behalf in accordance with your instructions.</p>
+            <p className="mb-3">The Service allows you to connect and manage your social media accounts, including TikTok, Facebook, Instagram, YouTube, Google My Business, and LinkedIn. By connecting these accounts, you grant New Tech Advertising permission to access, manage, and publish content on your behalf in accordance with your instructions.</p>
             <p className="mb-3"><strong>TikTok:</strong> By connecting your TikTok account, you authorize us to access your account information, post content, and retrieve analytics data on your behalf using TikTok's official API. We comply with <a href="https://www.tiktok.com/legal/terms-of-service" target="_blank" className="text-blue-600 hover:underline">TikTok's Terms of Service</a> and <a href="https://www.tiktok.com/legal/privacy-policy" target="_blank" className="text-blue-600 hover:underline">TikTok's Privacy Policy</a>. You may revoke our access at any time from your TikTok account settings or from your dashboard.</p>
             <p className="mb-3"><strong>Meta (Facebook & Instagram):</strong> By connecting your Meta accounts, you authorize us to manage your Pages, post content, and access analytics in compliance with <a href="https://www.facebook.com/terms.php" target="_blank" className="text-blue-600 hover:underline">Meta's Terms of Service</a>.</p>
             <p className="mb-3"><strong>Google (YouTube & Google My Business):</strong> By connecting your Google account, you authorize us to manage your YouTube channel or Google Business Profile in compliance with <a href="https://policies.google.com/terms" target="_blank" className="text-blue-600 hover:underline">Google's Terms of Service</a>.</p>
@@ -77,22 +78,22 @@ export default function TermsOfService() {
 
           <section>
             <h2 className="text-xl font-semibold mb-3">9. Intellectual Property</h2>
-            <p>All content, websites, and materials created specifically for your business remain your property. NewTech Advertising retains rights to its proprietary tools, processes, AI systems, and platform technology.</p>
+            <p>All content, websites, and materials created specifically for your business remain your property. New Tech Advertising retains rights to its proprietary tools, processes, AI systems, and platform technology.</p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">10. Service Delivery</h2>
-            <p>We aim to complete initial setup within 48 hours of onboarding. Ongoing services including content creation and SEO optimization are provided continuously throughout your subscription.</p>
+            <p>The services, timeline, and fees for each engagement are discussed with you and confirmed before work begins. We will keep you informed of progress and of anything that affects the agreed timeline. Ongoing monthly services continue throughout your subscription.</p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">11. Disclaimers</h2>
-            <p>The Service is provided on an "AS IS" and "AS AVAILABLE" basis. NewTech Advertising makes no warranties, expressed or implied, regarding the operation or availability of the Service, or the accuracy, completeness, or reliability of any information obtained through the Service. Marketing outcomes can vary based on market conditions beyond our control.</p>
+            <p>The Service is provided on an "AS IS" and "AS AVAILABLE" basis. New Tech Advertising makes no warranties, expressed or implied, regarding the operation or availability of the Service, or the accuracy, completeness, or reliability of any information obtained through the Service. Marketing outcomes can vary based on market conditions beyond our control.</p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">12. Limitation of Liability</h2>
-            <p>In no event shall NewTech Advertising be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or goodwill, resulting from your use of or inability to use the Service.</p>
+            <p>In no event shall New Tech Advertising be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or goodwill, resulting from your use of or inability to use the Service.</p>
           </section>
 
           <section>
