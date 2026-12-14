@@ -11,7 +11,7 @@ export default function Footer() {
             <div className="lg:col-span-1">
               <h3 className="font-bold text-xl mb-4">New Tech Advertising</h3>
               <p className="text-slate-400 text-sm">
-                AI-powered marketing solutions for local businesses
+                A Digital Growth Office helping local businesses understand how to grow
               </p>
             </div>
 
@@ -23,7 +23,8 @@ export default function Footer() {
                 <li><Link to={createPageUrl('AiSeo')} className="hover:text-blue-400 transition-colors">AI SEO</Link></li>
                 <li><Link to={createPageUrl('AiAdvertising')} className="hover:text-blue-400 transition-colors">AI Advertising</Link></li>
                 <li><Link to={createPageUrl('AiSocialMedia')} className="hover:text-blue-400 transition-colors">AI Social Media</Link></li>
-                <li><Link to={createPageUrl('AdaAccessibility')} className="hover:text-blue-400 transition-colors">ADA Accessibility</Link></li>
+                <li><Link to="/ada-website-compliance" className="hover:text-blue-400 transition-colors">Website Accessibility (ADA)</Link></li>
+                <li><Link to="/google-business-profile" className="hover:text-blue-400 transition-colors">Google Business Profile</Link></li>
               </ul>
             </div>
 

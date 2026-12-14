@@ -171,6 +171,8 @@ const LEGACY_PUBLIC_REDIRECTS = {
   '/social-media/austin-mn': '/north-iowa-southern-minnesota',
   '/social-media/albert-lea-mn': '/north-iowa-southern-minnesota',
   // Consolidate the former public duplicate under the canonical service URL.
+  // The accessibility service pages were merged into one (Dec 14, 2026).
+  '/accessible-websites': '/ada-website-compliance',
   '/website-rebuilds': '/services/website-rebuilds',
   // The former Business Journey is now part of the canonical client process.
   '/business-journey': '/work-with-nta',

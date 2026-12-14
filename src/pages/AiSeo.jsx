@@ -80,6 +80,12 @@ export default function AiSeo() {
 
         <GetFoundOffer />
 
+        <section className="border-b border-slate-800 bg-slate-950 py-10">
+          <div className="mx-auto max-w-5xl px-6">
+            <p className="text-lg leading-relaxed text-slate-300">Your Google Business Profile is often the first thing nearby customers see. <Link to="/google-business-profile" className="font-semibold text-emerald-400 underline hover:text-emerald-300">See what a complete, accurate profile includes</Link>.</p>
+          </div>
+        </section>
+
         <section className="bg-white py-20 text-slate-900">
           <div className="mx-auto max-w-6xl px-6">
             <div className="max-w-3xl"><p className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">Questions before tactics</p><h2 className="mt-3 text-3xl font-black md:text-4xl">Being found starts with being clear.</h2><p className="mt-5 text-lg leading-relaxed text-slate-600">Before adding pages or chasing keywords, understand the questions customers ask, the services that matter, the areas you actually serve, and the knowledge that makes your business useful.</p></div>

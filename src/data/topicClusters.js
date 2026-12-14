@@ -50,7 +50,7 @@ export const TOPIC_CLUSTERS = [
       { title: 'How Customers Decide Who to Trust', url: '/knowledge/how-customers-decide-who-to-trust', type: 'collection', relationship: 'deep-dive' },
       { title: 'Reputation Is Now a Growth Engine', url: '/reputation-is-now-a-growth-engine', type: 'article', relationship: 'extension' },
       { title: 'Web Accessibility Builds Trust', url: '/web-accessibility-trust', type: 'article', relationship: 'extension' },
-      { title: 'Accessible Websites', url: '/accessible-websites', type: 'service', relationship: 'solution' },
+      { title: 'Accessible Websites', url: '/ada-website-compliance', type: 'service', relationship: 'solution' },
     ],
     buyer_stages: ['Awareness', 'Consideration'],
     keywords: ['digital trust', 'online reputation', 'web accessibility', 'customer trust', 'review management', 'ADA compliance'],

@@ -12,7 +12,7 @@ import http from 'node:http';
 import path from 'node:path';
 
 export const SNAPSHOT_ROUTES = [
-  '/about', '/services', '/growth-system', '/industries', '/ai-marketing-platform', '/restaurants', '/ada-website-compliance',
+  '/about', '/services', '/growth-system', '/industries', '/ai-marketing-platform', '/restaurants', '/ada-website-compliance', '/google-business-profile',
   '/contact', '/pricing', '/ai-visibility-basics', '/ai-social-media', '/ai-websites', '/ai-advertising', '/operating-system',
   '/work-with-nta', '/free-audit', '/book-call', '/why-nta', '/our-story', '/our-work', '/community-partner', '/account-manager',
   '/digital-growth-advisor', '/local-lead-systems', '/ai-video-marketing', '/back-office-solutions', '/accessibility',

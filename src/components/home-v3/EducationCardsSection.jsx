@@ -48,7 +48,7 @@ const TOPICS = [
     icon: '🛡️',
     title: 'Website Accessibility & ADA',
     desc: 'Modern websites must be accessible to build trust and meet ADA standards. Accessible sites also feed AI search engines the structured data they need.',
-    href: '/accessible-websites',
+    href: '/ada-website-compliance',
   },
 ];
 

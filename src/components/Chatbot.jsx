@@ -11,7 +11,7 @@ export default function Chatbot() {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: "Hi! I'm here to help answer any questions about New Tech Advertising's AI-powered marketing services. What would you like to know?"
+      content: "Hi! I'm here to help answer any questions about New Tech Advertising and how we help local businesses grow. What would you like to know?"
     }
   ]);
   const [input, setInput] = useState('');
