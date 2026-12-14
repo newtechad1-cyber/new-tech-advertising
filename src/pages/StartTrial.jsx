@@ -119,7 +119,7 @@ export default function StartTrial() {
           </div>
           <h1 className="text-2xl font-extrabold text-white mb-3">You're In!</h1>
           <p className="text-slate-400 mb-2">We'll reach out within <strong className="text-white">2 business hours</strong> to schedule your setup call.</p>
-          <p className="text-slate-500 text-sm mb-8">Setup typically takes 48 hours. Then your marketing system runs automatically.</p>
+          <p className="text-slate-500 text-sm mb-8">Setup can be done in as little as 48 hours once we have the information and access we need from you.</p>
           <Link to={createPageUrl('Book-Call')} className="w-full flex items-center justify-center gap-2 bg-violet-600 hover:bg-violet-500 text-white font-bold py-3 rounded-xl transition-all text-sm mb-3">
             Book your onboarding call <ArrowRight className="w-4 h-4" />
           </Link>
@@ -144,7 +144,7 @@ export default function StartTrial() {
             <Zap className="w-3.5 h-3.5" /> Start Your Free Trial
           </div>
           <h1 className="text-3xl font-extrabold mb-2">Let's Get Your Marketing Running</h1>
-          <p className="text-slate-400">Fill in the basics. We'll handle the rest. Setup takes 48 hours.</p>
+          <p className="text-slate-400">Fill in the basics. We'll handle the rest. Setup can be done in as little as 48 hours once we have what we need.</p>
         </div>
 
         {/* Trust line */}
@@ -192,7 +192,7 @@ export default function StartTrial() {
           <Button type="submit" disabled={submitting} className="w-full bg-violet-600 hover:bg-violet-500 text-white font-bold py-3 h-auto text-base rounded-xl shadow-lg shadow-violet-600/20">
             {submitting ? 'Submitting…' : <>Start My Trial <ArrowRight className="w-5 h-5 ml-2" /></>}
           </Button>
-          <p className="text-center text-slate-600 text-xs">No credit card required for trial · Setup in 48 hours</p>
+          <p className="text-center text-slate-600 text-xs">No credit card required for trial · Setup in as little as 48 hours</p>
         </form>
       </div>
     </div>
