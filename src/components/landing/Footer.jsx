@@ -1,13 +1,8 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../../utils';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Mail, Phone } from 'lucide-react';
 
 export default function Footer() {
-  const [showTerms, setShowTerms] = useState(false);
-  const [showPrivacy, setShowPrivacy] = useState(false);
-
   return (
     <>
       <footer className="bg-slate-900 text-white py-12">
@@ -60,18 +55,12 @@ export default function Footer() {
             <div>
               <h4 className="font-semibold mb-4">Legal</h4>
               <div className="space-y-2 text-sm">
-                <button
-                  onClick={() => setShowTerms(true)}
-                  className="text-slate-400 hover:text-blue-400 transition-colors block"
-                >
-                  Terms and Conditions
-                </button>
-                <button
-                  onClick={() => setShowPrivacy(true)}
-                  className="text-slate-400 hover:text-blue-400 transition-colors block"
-                >
+                <Link to="/terms-of-service" className="text-slate-400 hover:text-blue-400 transition-colors block">
+                  Terms of Service
+                </Link>
+                <Link to="/privacy-policy" className="text-slate-400 hover:text-blue-400 transition-colors block">
                   Privacy Policy
-                </button>
+                </Link>
               </div>
             </div>
           </div>
