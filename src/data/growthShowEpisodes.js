@@ -32,7 +32,7 @@ export const SEED_GROWTH_SHOW_EPISODES = [
   "podcast_url": "https://media.base44.com/files/public/691f41a18de4a7f498c8f884/48a7a89a90b789c28b75bbb0cd36ac28_NTA_Growth_Show_21_I_Did_the_Work_Why_Wasnt_Anyone_Finding_Me.mp3",
   "cta_text": "Read the full lesson",
   "cta_url": "https://newtechadvertising.com/knowledge/ai-foundations/i-did-the-work-why-wasnt-anyone-finding-me",
-  "audio_status": "Ready",
+  "audio_status": "Review",
   "audio_url": "https://media.base44.com/files/public/691f41a18de4a7f498c8f884/48a7a89a90b789c28b75bbb0cd36ac28_NTA_Growth_Show_21_I_Did_the_Work_Why_Wasnt_Anyone_Finding_Me.mp3",
   "audio_content_type": "audio/mpeg",
   "audio_byte_length": 5880102,
