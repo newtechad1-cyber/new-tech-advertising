@@ -241,7 +241,7 @@ export default function Services() {
                   <p className="text-slate-400 text-sm mb-3">Get found in Google, Bing, and AI search engines by optimizing local visibility.</p>
                   <span className="text-blue-400 text-sm font-medium flex items-center gap-1">Explore <ArrowRight className="w-4 h-4" /></span>
                 </Link>
-                <Link to="/accessible-websites" className="block bg-slate-900 border border-slate-800 p-5 rounded-xl hover:border-slate-700 transition-colors group">
+                <Link to="/ada-website-compliance" className="block bg-slate-900 border border-slate-800 p-5 rounded-xl hover:border-slate-700 transition-colors group">
                   <h4 className="text-lg font-bold text-white mb-1 group-hover:text-blue-400 transition-colors">Website Accessibility (ADA)</h4>
                   <p className="text-slate-400 text-sm mb-3">Make your website easier for people with different access needs to use.</p>
                   <span className="text-blue-400 text-sm font-medium flex items-center gap-1">Learn More <ArrowRight className="w-4 h-4" /></span>

@@ -318,8 +318,10 @@ const STATIC_SEO = {
     description: "Connect the information, follow-up, tasks, and processes behind a small business so the owner does not have to carry everything in memory.",
   },
   "/accessible-websites": {
-    title: "Accessible Websites for Small Business | NTA",
-    description: "Build a more accessible, understandable website that serves customers better and supports long-term digital trust.",
+    title: "Website Accessibility (ADA) Reviews for Small Business | NTA",
+    description: "Find and fix website accessibility barriers with hands-on testing, repairs, and retesting. WCAG 2.2 AA as a practical benchmark, no overlays.",
+    canonical: "https://newtechadvertising.com/ada-website-compliance",
+    noIndex: true,
   },
   "/web-accessibility-trust": {
     title: "Website Accessibility and Digital Trust for Small Business",
@@ -462,8 +464,8 @@ const STATIC_SEO = {
     noIndex: true,
   },
   "/ada-website-compliance": {
-    title: "Website Accessibility Review and Improvements | NTA",
-    description: "A practical approach to improving small business website accessibility through testing, repairs, and retesting.",
+    title: "Website Accessibility (ADA) Reviews for Small Business | NTA",
+    description: "Find and fix website accessibility barriers with hands-on testing, repairs, and retesting. WCAG 2.2 AA as a practical benchmark, no overlays.",
   },
   "/accessibility": {
     title: "Accessibility at New Tech Advertising | NTA",

@@ -1711,7 +1711,7 @@ function accessibilityStaticBody(pathname) {
     '<p class="seo-kicker">New Tech Advertising</p><h1>' + escapeHtml(content.heading) + '</h1>' +
     '<p>' + escapeHtml(content.intro) + '</p><h2>How we approach accessibility</h2><p>' + escapeHtml(content.details) + '</p>' +
     '<p><a href="/contact">Contact NTA about an accessibility barrier or review</a></p>' +
-    '<nav aria-label="Accessibility links"><a href="/accessibility">Accessibility &amp; Help</a><a href="/accessible-websites">Accessible websites</a><a href="/">Home</a></nav>' +
+    '<nav aria-label="Accessibility links"><a href="/accessibility">Accessibility &amp; Help</a><a href="/ada-website-compliance">Website accessibility reviews</a><a href="/">Home</a></nav>' +
     '</article></main>';
 }
 
