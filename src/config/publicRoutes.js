@@ -9,6 +9,7 @@ import BookQuestionLesson from '@/pages/knowledge/a-book-for-the-question-you-ar
 import NativeGrowthEpisode17 from '@/pages/growth-show/the-person-behind-the-ai-matters';
 import NativeGrowthEpisode19 from '@/pages/growth-show/i-still-have-to-remind-myself-to-ask-first';
 import NativeGrowthEpisode20 from '@/pages/growth-show/a-good-conversation-is-only-the-beginning';
+import NativeGrowthEpisode21 from '@/pages/growth-show/i-did-the-work-why-wasnt-anyone-finding-me';
 import NativeGrowthEpisode15 from '@/pages/growth-show/what-is-geo-getting-your-business-ready-for-ai-search';
 import NativeGrowthEpisode14 from '@/pages/growth-show/i-asked-ai-to-seo-my-website-why-wasnt-that-enough';
 import JournalIssue17 from '@/pages/journal/issue-17-the-person-behind-the-ai-matters';
@@ -225,6 +226,7 @@ export const PUBLIC_ROUTE_ALIASES = [
   alias('/growth-show/the-person-behind-the-ai-matters', NativeGrowthEpisode17),
   alias('/growth-show/i-still-have-to-remind-myself-to-ask-first', NativeGrowthEpisode19),
   alias('/growth-show/a-good-conversation-is-only-the-beginning', NativeGrowthEpisode20),
+  alias('/growth-show/i-did-the-work-why-wasnt-anyone-finding-me', NativeGrowthEpisode21),
   alias('/growth-show/what-is-geo-getting-your-business-ready-for-ai-search', NativeGrowthEpisode15),
   alias('/growth-show/i-asked-ai-to-seo-my-website-why-wasnt-that-enough', NativeGrowthEpisode14),
   alias('/journal/issue-17-the-person-behind-the-ai-matters', JournalIssue17),
