@@ -6,6 +6,7 @@ import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { invokeVerifiedPublicFunction } from '@/lib/publicVerification';
 import { WORKSHOP as w } from '@/data/getFoundWorkshop';
 
@@ -31,7 +32,7 @@ const calendarLink = () => {
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 };
 
-const EMPTY = { name: '', business_name: '', email: '', city: '', company_fax: '' };
+const EMPTY = { name: '', business_name: '', email: '', city: '', question: '', company_fax: '' };
 
 export default function GetFoundWorkshop() {
   const [form, setForm] = useState(EMPTY);
@@ -68,10 +69,11 @@ export default function GetFoundWorkshop() {
         business_name: form.business_name,
         email: form.email,
         city: form.city,
-        notes: `Registered for the free "${w.title}" workshop on ${w.dateLabel}, ${w.timeLabel}.`,
+        notes: `Registered for the free "${w.title}" workshop on ${w.dateLabel}, ${w.timeLabel}.${form.question.trim() ? `\nQuestion for Q&A: ${form.question.trim()}` : ''}`,
         anti_spam: { honeypot: form.company_fax, form_started_at: startedAt.current },
         raw_payload: {
           event: 'get_found_workshop_2027_01_14',
+          qa_question: form.question.trim(),
           referrer: document.referrer || '',
           utm_source: params.get('utm_source') || '',
           utm_medium: params.get('utm_medium') || '',
@@ -96,7 +98,7 @@ export default function GetFoundWorkshop() {
     <div className="min-h-screen bg-slate-950 text-slate-200">
       <SEOHead
         title="Free Workshop: Get Found on Google, Maps & AI | NTA"
-        description="Free 45-minute online workshop for North Iowa small businesses, Thursday, January 14, 2027 at noon Central. Learn the Google Business Profile checklist."
+        description="Free one-hour online workshop for North Iowa small businesses, Thursday, January 14, 2027 at noon Central: the Google Business Profile checklist plus 30 minutes of Q&A."
         faqs={w.faqs}
       />
       <MarketingNav />
@@ -149,6 +151,10 @@ export default function GetFoundWorkshop() {
                       <label htmlFor="ws-city" className="mb-1 block text-sm font-semibold text-slate-200">Town</label>
                       <Input id="ws-city" autoComplete="address-level2" value={form.city} onChange={update('city')} className="bg-white text-slate-900" />
                     </div>
+                    <div>
+                      <label htmlFor="ws-question" className="mb-1 block text-sm font-semibold text-slate-200">A question you would like answered (optional)</label>
+                      <Textarea id="ws-question" rows={3} maxLength={1000} value={form.question} onChange={update('question')} className="bg-white text-slate-900" />
+                    </div>
                     <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
                       <label htmlFor="ws-company-fax">Company fax (leave blank)</label>
                       <input id="ws-company-fax" type="text" name="company_fax" tabIndex={-1} autoComplete="off" value={form.company_fax} onChange={update('company_fax')} />
@@ -178,6 +184,10 @@ export default function GetFoundWorkshop() {
               </ul>
             </div>
             <div className="space-y-10">
+              <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/30 p-6">
+                <h2 className="text-2xl font-bold text-white">{w.qaHeading}</h2>
+                <p className="mt-3 leading-relaxed text-slate-300">{w.qaText}</p>
+              </div>
               <div>
                 <h2 className="text-2xl font-bold text-white">{w.forHeading}</h2>
                 <p className="mt-3 leading-relaxed text-slate-300">{w.forText}</p>

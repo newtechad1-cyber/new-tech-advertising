@@ -84,7 +84,7 @@ const STATIC_SEO = {
   },
   "/get-found-workshop": {
     title: "Free Workshop: Get Found on Google, Maps & AI | NTA",
-    description: "Free 45-minute online workshop for North Iowa small businesses, Thursday, January 14, 2027 at noon Central. Learn the Google Business Profile checklist.",
+    description: "Free one-hour online workshop for North Iowa small businesses, Thursday, January 14, 2027 at noon Central: the Google Business Profile checklist plus 30 minutes of Q&A.",
   },
   "/google-business-profile": {
     title: "Google Business Profile Setup in North Iowa | NTA",
