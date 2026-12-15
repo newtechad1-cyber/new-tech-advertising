@@ -21,6 +21,7 @@ const INQUIRY_TYPES = new Set([
   'free_audit_request', 'website_rebuild_intake', 'trial_signup',
   'hvac_funnel_lead', 'service_location_inquiry', 'case_study_inquiry',
   'community_partner_inquiry', 'lead_magnet_download', 'ada_intake_form',
+  'webinar_registration',
 ]);
 const trackedInquiryIds = new Set();
 

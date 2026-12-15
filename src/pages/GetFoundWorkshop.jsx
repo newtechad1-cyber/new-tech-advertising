@@ -55,7 +55,7 @@ export default function GetFoundWorkshop() {
       const params = new URLSearchParams(window.location.search);
       const response = await invokeVerifiedPublicFunction('ntaUnifiedIntake', {
         intake_request_id: requestId.current,
-        submission_type: 'lead_magnet_download',
+        submission_type: 'webinar_registration',
         offer_type: 'webinar_registration',
         mapping_confidence: 'hardcoded',
         mapping_notes: 'GetFoundWorkshop.jsx /get-found-workshop — Jan 14, 2027 webinar registration',
