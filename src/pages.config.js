@@ -90,6 +90,7 @@ import PublicSeoPage003 from './pages/AiMarketingPlatform';
 import PublicSeoPage004 from './pages/StreamingTvAdvertising';
 import PublicSeoPage005 from './pages/AdaWebsiteCompliance';
 import GoogleBusinessProfilePage from './pages/GoogleBusinessProfile';
+import GetFoundWorkshopPage from './pages/GetFoundWorkshop';
 import AccessibilityStatement from './pages/accessibility';
 import PublicSeoPage006 from './pages/AIVisibilityBasics';
 import PublicSeoPage007 from './pages/NTAOperatingSystem';
@@ -398,6 +399,7 @@ const PAGES = {
   'streaming-tv-advertising': PublicSeoPage004,
   'ada-website-compliance': PublicSeoPage005,
   'google-business-profile': GoogleBusinessProfilePage,
+  'get-found-workshop': GetFoundWorkshopPage,
   accessibility: AccessibilityStatement,
   'ai-visibility-basics': PublicSeoPage006,
   'operating-system': PublicSeoPage007,

@@ -30,6 +30,7 @@ import { APPLIANCE_OUTLET_CASE } from "../src/data/applianceOutletCase.js";
 import { getLocalServicePage } from "../src/data/localServicePages.js";
 import { ADA_PAGE } from "../src/data/adaPageContent.js";
 import { GBP_PAGE } from "../src/data/googleBusinessProfilePage.js";
+import { WORKSHOP } from "../src/data/getFoundWorkshop.js";
 import { CONTRACTOR_MARKETING_PAGE } from "../src/data/contractorMarketingPage.js";
 import { SERVICE_QUESTION_LINKS } from "../src/data/serviceQuestionLinks.js";
 import { GET_FOUND_OFFER } from "../src/data/getFoundOffer.js";
@@ -1639,6 +1640,36 @@ function dataServicePageSchemaMarkup(pathname, metadata) {
   return schemas.map((schema) => '<script type="application/ld+json" data-seo-static-service="true">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>').join('\n');
 }
 
+// Free January 2027 workshop: Event + FAQPage schema from the page's own data.
+// The Meet link is deliberately left out of public HTML.
+function workshopSchemaMarkup(pathname, metadata) {
+  if (pathname !== '/get-found-workshop' || metadata.noIndex) return '';
+  const canonical = metadata.canonical;
+  const schemas = [{
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    '@id': canonical + '#event',
+    name: WORKSHOP.title + ': ' + WORKSHOP.subtitle,
+    description: WORKSHOP.answer,
+    startDate: WORKSHOP.startIso,
+    endDate: WORKSHOP.endIso,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+    location: { '@type': 'VirtualLocation', url: canonical },
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: canonical },
+    organizer: { '@id': SITE_ORIGIN + '/#organization' },
+    performer: { '@type': 'Person', '@id': SITE_ORIGIN + '/#rick-hesse', name: 'Rick Hesse' },
+    url: canonical,
+  }, {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': canonical + '#faq',
+    mainEntity: WORKSHOP.faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })),
+  }];
+  return schemas.map((schema) => '<script type="application/ld+json" data-seo-static-event="true">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>').join('\n');
+}
+
 function localServiceStaticBody(pathname) {
   const page = getLocalServicePage(pathname);
   if (!page) return '';
@@ -2159,7 +2190,7 @@ function renderHtml(template, metadata, pathname) {
     aiContentSchemaMarkup(pathname, metadata) + videoSchemaMarkup(pathname) + bookSchemaMarkup(pathname) +
     caseStudySchemaMarkup(pathname, metadata) + servicePageSchemaMarkup(pathname, metadata) +
     localServiceSchemaMarkup(pathname, metadata) + contractorPageSchemaMarkup(pathname, metadata) +
-    dataServicePageSchemaMarkup(pathname, metadata),
+    dataServicePageSchemaMarkup(pathname, metadata) + workshopSchemaMarkup(pathname, metadata),
     metadata.canonical
   );
   html = html.replace("</head>", criticalStyles + pageSchemas + '<meta property="og:image" content="' + NTA_SOCIAL_IMAGE_URL + '" />\n    <meta name="twitter:image" content="' + NTA_SOCIAL_IMAGE_URL + '" />\n    <meta name="twitter:card" content="summary_large_image" />\n    <meta name="robots" content="' + shell.robots + '" />\n    <meta property="og:title" content="' + shell.title + '" />\n    <meta property="og:description" content="' + shell.description + '" />\n    <meta property="og:url" content="' + shell.canonical + '" />\n  </head>');
