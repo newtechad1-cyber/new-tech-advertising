@@ -48,7 +48,7 @@ export const GBP_PAGE = {
     },
     {
       question: 'What does it cost?',
-      answer: 'The Get Found setup, which includes your Google Business Profile, Bing, your website’s business details and key directory listings, is $750–$1,500+ one time. The exact price depends on how many profiles and listings need work and is agreed before anything starts. Optional monthly support starts at $300–$700 a month.',
+      answer: 'The Get Found setup, which includes your Google Business Profile, Bing, your website’s business details and key directory listings, is $750–$1,500+ one time. The exact price depends on how many profiles and listings need work and is agreed before anything starts. Optional monthly support starts at $300–$700 a month. Founding client rate: while Rick is doing setups himself, the setup fee is waived when you start monthly support.',
     },
   ],
   relatedHeading: 'Keep learning',

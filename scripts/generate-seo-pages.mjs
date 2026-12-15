@@ -33,6 +33,7 @@ import { GBP_PAGE } from "../src/data/googleBusinessProfilePage.js";
 import { CONTRACTOR_MARKETING_PAGE } from "../src/data/contractorMarketingPage.js";
 import { SERVICE_QUESTION_LINKS } from "../src/data/serviceQuestionLinks.js";
 import { GET_FOUND_OFFER } from "../src/data/getFoundOffer.js";
+import { FOUNDING_CLIENT_RATE } from "../src/data/foundingClientRate.js";
 import { serviceAreaSchema } from "../src/config/serviceArea.js";
 import { pointOfViewArticles } from "../src/data/povArticles.js";
 import { AI_MIRROR_ARTICLE_CONTENT } from "../src/data/aiMirrorArticle.js";
@@ -1543,6 +1544,7 @@ function getFoundOfferStaticMarkup() {
   return '<section id="' + escapeHtml(offer.id) + '" data-static-offer="true"><h2>' + escapeHtml(offer.name) + '</h2><p>' + escapeHtml(offer.summary) + '</p>' +
     '<h3>' + escapeHtml(offer.scopeHeading) + '</h3><ul>' + offer.scope.map(item => '<li>' + escapeHtml(item) + '</li>').join('') + '</ul>' +
     '<p><strong>Price: ' + escapeHtml(offer.price) + '.</strong> ' + escapeHtml(offer.priceNote) + '</p>' +
+    '<p><strong>' + escapeHtml(FOUNDING_CLIENT_RATE.label) + ':</strong> ' + escapeHtml(FOUNDING_CLIENT_RATE.text) + '</p>' +
     '<h3>' + escapeHtml(offer.afterHeading) + '</h3><p>' + escapeHtml(offer.after) + '</p>' +
     '<h3>' + escapeHtml(offer.proofHeading) + '</h3>' + offer.proof.map(item => '<p>' + escapeHtml(item) + '</p>').join('') +
     '<nav aria-label="Get Found setup"><a href="' + escapeHtml(offer.cta.href) + '">' + escapeHtml(offer.cta.label) + '</a><a href="' + escapeHtml(offer.phone.href) + '">' + escapeHtml(offer.phone.label) + '</a><a href="' + escapeHtml(offer.proofLink.href) + '">' + escapeHtml(offer.proofLink.label) + '</a></nav></section>';
