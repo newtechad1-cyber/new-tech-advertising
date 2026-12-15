@@ -1,3 +1,4 @@
+import { FOUNDING_CLIENT_RATE } from '@/data/foundingClientRate';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -57,6 +58,7 @@ const serviceRanges = [
     icon: MonitorSmartphone,
     title: 'Setup & Onboarding',
     range: '$750–$1,500+ one time',
+    note: FOUNDING_CLIENT_RATE,
     description: 'Most businesses need meaningful foundation work before the monthly relationship can run well. This one-time fee covers the initial setup, connections, and practical building work required to get started properly.',
     includes: [
       'Website setup, focused rebuild work, or a new digital foundation when needed',
@@ -146,7 +148,7 @@ export default function Pricing() {
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
-              {serviceRanges.map(({ icon: Icon, title, range, description, includes }) => (
+              {serviceRanges.map(({ icon: Icon, title, range, note, description, includes }) => (
                 <article key={title} className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
                   <div className="flex items-start gap-4">
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
@@ -158,6 +160,9 @@ export default function Pricing() {
                     </div>
                   </div>
                   <p className="mt-5 leading-relaxed text-slate-600">{description}</p>
+                  {note && (
+                    <p className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-relaxed text-emerald-900"><strong>{note.label}:</strong> {note.text}</p>
+                  )}
                   <ul className="mt-6 space-y-3">
                     {includes.map(item => (
                       <li key={item} className="flex gap-3 text-slate-700">
