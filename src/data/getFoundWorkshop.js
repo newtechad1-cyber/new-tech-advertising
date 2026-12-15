@@ -1,0 +1,41 @@
+// Free January 2027 workshop (approved by Rick, Dec 15, 2026). One source for
+// the page, crawler copy and Event schema. The Meet link is shown only after
+// someone registers, never in the public page or crawler HTML.
+export const WORKSHOP = {
+  slug: 'get-found-workshop',
+  kicker: 'Free online workshop · North Iowa',
+  title: 'Get Found on Google, Maps & AI',
+  subtitle: 'A free 45-minute workshop for North Iowa small businesses',
+  dateLabel: 'Thursday, January 14, 2027',
+  timeLabel: '12:00–12:45 p.m. Central',
+  startIso: '2027-01-14T12:00:00-06:00',
+  endIso: '2027-01-14T12:45:00-06:00',
+  calendarUtc: '20270114T180000Z/20270114T184500Z',
+  place: 'Online with Google Meet',
+  host: 'Rick Hesse, New Tech Advertising',
+  question: 'Why can’t nearby customers find my business on Google or in AI answers?',
+  answer: 'Usually because the information Google and AI tools rely on is incomplete, out of date, or different from place to place. In 45 minutes, Rick will show how customers find a local business today and walk through the Google Business Profile checklist that fixes the most common problems. You will leave with a one-page checklist you can work through yourself.',
+  learnHeading: 'What you will learn',
+  learn: [
+    'How customers find a local business now: Google search, Google Maps, and AI answers like ChatGPT, with a live example.',
+    'The Google Business Profile checklist: name, categories, service area, hours, photos, and reviews.',
+    'Why your business name, phone number, and towns need to match everywhere online.',
+    'How NTA moved its own Google Maps listing from near the Twin Cities back to North Iowa.',
+    'What to do this week, in plain steps, with a free one-page checklist.',
+  ],
+  forHeading: 'Who it is for',
+  forText: 'Owners and managers of small businesses in North Iowa and Southern Minnesota who want more nearby customers to find them. No technical background needed.',
+  hostHeading: 'Your host',
+  hostText: 'Rick Hesse has worked with local businesses for decades and runs New Tech Advertising in Mason City. He teaches practical, plain-language steps rather than tactics or pressure.',
+  formHeading: 'Save your seat',
+  formNote: 'Free. We will use your details to send the workshop link and reminders, and Rick may follow up once afterward. No other mailing list unless you ask.',
+  thanksHeading: 'You are registered',
+  meetUrl: 'https://meet.google.com/jeb-dbyj-oba',
+  faqHeading: 'Common questions',
+  faqs: [
+    { question: 'Does the workshop cost anything?', answer: 'No. It is free, and there is nothing to buy during it.' },
+    { question: 'Do I need to install anything?', answer: 'No. Google Meet opens in a web browser. You can also join from a phone.' },
+    { question: 'Will there be a recording?', answer: 'Yes. The recording will be shared afterward as an NTA Growth Show episode and lesson.' },
+    { question: 'Can I ask about my own business?', answer: 'Yes. There is time for questions at the end, and you can ask for a free written Business Gap Audit afterward.' },
+  ],
+};
