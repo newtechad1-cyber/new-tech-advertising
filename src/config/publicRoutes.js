@@ -176,6 +176,7 @@ import AiAdvertising from '@/pages/AiAdvertising';
 import VideoAdvertisingManagement from '@/pages/VideoAdvertisingManagement';
 import AiSeo from '@/pages/AiSeo';
 import GoogleBusinessProfile from '@/pages/GoogleBusinessProfile';
+import GetFoundWorkshop from '@/pages/GetFoundWorkshop';
 import AiSocialMedia from '@/pages/AiSocialMedia';
 import AiWebsites from '@/pages/AiWebsites';
 import AiVisibilityBasics from '@/pages/AIVisibilityBasics';
@@ -305,6 +306,7 @@ export const PUBLIC_ROUTE_ALIASES = [
   alias('/social-media-content-system', AiSocialMedia),
   alias('/ai-seo', AiSeo),
   alias('/google-business-profile', GoogleBusinessProfile),
+  alias('/get-found-workshop', GetFoundWorkshop),
   alias('/ai-social-media', AiSocialMedia),
   alias('/ai-websites', AiWebsites),
   alias('/ai-advertising', AiAdvertising),

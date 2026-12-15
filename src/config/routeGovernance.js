@@ -292,6 +292,7 @@ export const ROUTE_OVERRIDES = {
   '/hvac-industry':               'public',
   '/ada-website-compliance':      'public',
   '/google-business-profile':     'public',
+  '/get-found-workshop':          'public',
   '/accessibility':              'public',
   '/ai-brought-me-out-of-retirement': 'public',
   '/i-was-early-again':          'public',

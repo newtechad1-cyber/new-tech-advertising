@@ -82,6 +82,10 @@ const STATIC_SEO = {
     title: "Get Found on Google, Maps & AI Search in North Iowa | NTA",
     description: "A one-time setup for North Iowa and Southern Minnesota businesses: Google Business Profile, Maps, Bing, AI search and listings, with a 30-day report.",
   },
+  "/get-found-workshop": {
+    title: "Free Workshop: Get Found on Google, Maps & AI | NTA",
+    description: "Free 45-minute online workshop for North Iowa small businesses, Thursday, January 14, 2027 at noon Central. Learn the Google Business Profile checklist.",
+  },
   "/google-business-profile": {
     title: "Google Business Profile Setup in North Iowa | NTA",
     description: "Get your Google Business Profile claimed, corrected and complete so nearby customers find the right hours, phone, service area and reviews on Google and Maps.",
