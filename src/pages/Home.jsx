@@ -5,6 +5,7 @@ import SiteFooter from '../components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
 import QuestionDiscovery from '@/components/knowledge/QuestionDiscovery';
 import FirstConversation from '@/components/marketing/FirstConversation';
+import WorkshopBanner from '@/components/marketing/WorkshopBanner';
 import HeroSection from '../components/home-conversion/HeroSection';
 import RickMissionStatement from '../components/home-conversion/RickMissionStatement';
 import FAQSection, { HOMEPAGE_FAQS } from '../components/home-conversion/FAQSection';
@@ -33,6 +34,7 @@ export default function Home() {
       <MarketingNav />
 
       <main>
+        <WorkshopBanner />
         <HeroSection />
         <FirstConversation />
 
