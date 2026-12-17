@@ -142,7 +142,7 @@ export default function GetFoundWorkshop() {
                   <track kind="captions" src={INVITE_VIDEO.captions} srcLang="en" label="English" default />
                   Your browser cannot play this video. The workshop is {w.dateLabel}, {w.timeLabel}.
                 </video>
-                <figcaption className="mt-2 text-sm text-slate-400">A one-minute invitation from Rick. Captions are on; turn on sound to hear it.</figcaption>
+                <figcaption className="mt-2 text-sm text-slate-400">A one-minute invitation from Rick, with captions.</figcaption>
               </figure>
               <h2 className="mt-10 text-2xl font-bold text-white">{w.question}</h2>
               <p className="speakable mt-3 text-lg leading-relaxed text-slate-300">{w.answer}</p>
