@@ -32,6 +32,12 @@ const calendarLink = () => {
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 };
 
+const INVITE_VIDEO = {
+  src: 'https://media.base44.com/videos/public/691f41a18de4a7f498c8f884/7f336f29a50256f86a9e77e00f26c054_get-found-workshop-invite.mp4',
+  poster: 'https://media.base44.com/images/public/691f41a18de4a7f498c8f884/636c7ed0701f746b999badd7626e4fba_get-found-workshop-thumbnail.png',
+  captions: '/captions/get-found-workshop.vtt',
+};
+
 const EMPTY = { name: '', business_name: '', email: '', city: '', question: '', company_fax: '' };
 
 export default function GetFoundWorkshop() {
@@ -100,6 +106,14 @@ export default function GetFoundWorkshop() {
         title="Free Workshop: Get Found on Google, Maps & AI | NTA"
         description="Free one-hour online workshop for North Iowa small businesses, Thursday, January 14, 2027 at noon Central: the Google Business Profile checklist plus 30 minutes of Q&A."
         faqs={w.faqs}
+        videoData={{
+          name: 'Free Workshop: Get Found on Google, Maps & AI',
+          description: 'Rick Hesse invites North Iowa and Southern Minnesota business owners to a free one-hour online workshop on Thursday, January 14, 2027 at noon Central.',
+          thumbnailUrl: INVITE_VIDEO.poster,
+          contentUrl: INVITE_VIDEO.src,
+          uploadDate: '2026-12-17T08:10:00-06:00',
+          duration: 'PT57S',
+        }}
       />
       <MarketingNav />
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
@@ -115,6 +129,21 @@ export default function GetFoundWorkshop() {
                 <li className="flex items-center gap-3"><Video className="h-5 w-5 text-emerald-400" aria-hidden="true" /> {w.place}</li>
                 <li className="flex items-center gap-3"><MapPin className="h-5 w-5 text-emerald-400" aria-hidden="true" /> For North Iowa and Southern Minnesota businesses</li>
               </ul>
+              <figure className="mt-8">
+                <video
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={INVITE_VIDEO.poster}
+                  className="aspect-video w-full rounded-2xl border border-slate-800 bg-black"
+                  aria-label="One-minute invitation from Rick Hesse to the free Get Found workshop"
+                >
+                  <source src={INVITE_VIDEO.src} type="video/mp4" />
+                  <track kind="captions" src={INVITE_VIDEO.captions} srcLang="en" label="English" default />
+                  Your browser cannot play this video. The workshop is {w.dateLabel}, {w.timeLabel}.
+                </video>
+                <figcaption className="mt-2 text-sm text-slate-400">A one-minute invitation from Rick. Captions are on; turn on sound to hear it.</figcaption>
+              </figure>
               <h2 className="mt-10 text-2xl font-bold text-white">{w.question}</h2>
               <p className="speakable mt-3 text-lg leading-relaxed text-slate-300">{w.answer}</p>
             </div>
