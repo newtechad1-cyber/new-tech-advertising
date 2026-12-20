@@ -165,7 +165,7 @@ export const SEED_JOURNAL_ENTRIES = [
   "what_it_means_for_your_business": "When Google or AI gets your business wrong, it usually isn’t a judgment on your work. AI tools learn about you from what they can find and read. If Google sees the wrong page, or your hours and address don’t match everywhere, AI can repeat the mistake with confidence.",
   "this_weeks_challenge": "Ask an AI tool, like ChatGPT, three questions about your business:\n\n- What do we do?\n- Where are we?\n- When are we open?\n\nWrite down anything it gets wrong. Then check your Google Business Profile first. That’s usually where the fix starts.\n\nOne fix at a time.",
   "summary": "I found Google seeing my homepage when it visited one of my most important pages. Here’s what I did about it, and the real numbers a week later.",
-  "featured_image_url": null,
+  "featured_image_url": "https://i.ytimg.com/vi/jwniIvi9nbM/hqdefault.jpg",
   "category": "Founder Reflections",
   "series": null,
   "tags": [
@@ -174,9 +174,11 @@ export const SEED_JOURNAL_ENTRIES = [
     "AI search"
   ],
   "related_article_ids": [],
-  "related_video_ids": [],
-  "related_video_url": null,
-  "related_video_title": null,
+  "related_video_ids": [
+    "6b2829324fe3623969106617"
+  ],
+  "related_video_url": "https://www.youtube.com/watch?v=jwniIvi9nbM",
+  "related_video_title": "Google Was Looking at the Wrong Page | NTA Growth Show 22",
   "related_learning_lesson_ids": [
     "24"
   ],

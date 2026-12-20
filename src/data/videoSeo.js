@@ -5,6 +5,7 @@ import { readingForVideo } from './videoLearningConnections.js';
 // Only videos with a useful, distinct on-site watch experience belong here.
 // Other verified uploads remain discoverable through the gallery and YouTube.
 export const VIDEO_WATCH_IDS = [
+  'jwniIvi9nbM',
   'wUTqx24Be38',
   'whO2mGd4pss',
   '-0QjRQ0ZeAc',
