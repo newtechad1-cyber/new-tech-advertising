@@ -305,6 +305,7 @@ export const ROUTE_OVERRIDES = {
   '/growth-show/i-still-have-to-remind-myself-to-ask-first': 'public',
   '/growth-show/a-good-conversation-is-only-the-beginning': 'public',
   '/growth-show/i-did-the-work-why-wasnt-anyone-finding-me': 'public',
+  '/growth-show/google-was-looking-at-the-wrong-page': 'public',
   '/journal/issue-19-i-still-have-to-remind-myself-to-ask-first': 'public',
   '/growth-show/i-asked-ai-to-seo-my-website-why-wasnt-that-enough': 'public',
   '/journal/issue-14-i-asked-ai-to-seo-my-website-why-wasnt-that-enough': 'public',

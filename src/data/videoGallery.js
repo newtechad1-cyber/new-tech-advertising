@@ -8,6 +8,15 @@ export const NTA_YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@RickHesse';
 // Two additional Growth Show uploads verified from the official feed on 2026-09-29.
 export const VERIFIED_VIDEO_SELECTION = [
 {
+  "youtubeId": "jwniIvi9nbM",
+  "title": "Google Was Looking at the Wrong Page | NTA Growth Show 22",
+  "publishedAt": "2026-12-20T19:10:00Z",
+  "galleryCategory": "Growth Show",
+  "relatedUrl": "/growth-show/google-was-looking-at-the-wrong-page",
+  "summary": "Rick Hesse and the Free AI Guy talk through how Rick found Google seeing his homepage when it visited one of his most important pages, what he fixed, what he had to report, and his real Search Console numbers a week later.",
+  "thumbnailUrl": "https://i.ytimg.com/vi/jwniIvi9nbM/hqdefault.jpg"
+},
+{
   "youtubeId": "wUTqx24Be38",
   "title": "I Did the Work. Why Wasn't Anyone Finding Me? | NTA Growth Show 21",
   "publishedAt": "2026-12-14T17:01:00Z",

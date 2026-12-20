@@ -197,6 +197,20 @@ export const GROWTH_SHOW_AUDIO = {
     "audio_verified_at": "2026-10-26T14:42:55.724740+00:00",
     "audio_verification_method": "Full original owner-uploaded From Ideas to Finished Work.mp4 (SHA256 cf64b2119c24b7fca1d5dd6c035ec89b8ff9e0cbca286a6af063dcb9d096cb07), no regenerated audio. Master 312.820 sec; MP3 312.869 sec. Complete FFmpeg decode passed; first/last 12 sec non-silent. Base44 app audio asset returned audio/mpeg and HTTP 206, correct byte range and matching bytes. Browser playback/seeking checked separately. Human whole-program listening not claimed."
   },
+  "jwniIvi9nbM": {
+  "audio_status": "Review",
+  "audio_url": "https://media.base44.com/files/public/691f41a18de4a7f498c8f884/e92971266ced64823fdfd1f1012ee9a1_NTA_Growth_Show_22_Google_Was_Looking_at_the_Wrong_Page.mp3",
+  "audio_content_type": "audio/mpeg",
+  "audio_byte_length": 6397327,
+  "audio_duration_seconds": 266.5,
+  "audio_complete": true,
+  "audio_sound_checked": true,
+  "audio_seek_checked": true,
+  "audio_sha256": "82191c10adbb7ee3b6d66f2a16d1498b8f7c30ab88438be0644d588400440ac8",
+  "audio_source_url": "https://www.youtube.com/watch?v=jwniIvi9nbM",
+  "audio_verified_at": "2026-12-20T19:20:00Z",
+  "audio_verification_method": "Full-program MP3 extracted from the approved final episode file (same cut uploaded to YouTube) and uploaded to Base44 public media; byte length and SHA-256 computed from the hosted file; duration 266.5 s from the source video metadata; HTTP 206 byte-range request succeeded; speech-to-text transcript of the full MP3 matched the approved script. Human whole-program listening by Rick was of the video."
+},
   "wUTqx24Be38": {
   "audio_status": "Review",
   "audio_url": "https://media.base44.com/files/public/691f41a18de4a7f498c8f884/48a7a89a90b789c28b75bbb0cd36ac28_NTA_Growth_Show_21_I_Did_the_Work_Why_Wasnt_Anyone_Finding_Me.mp3",
