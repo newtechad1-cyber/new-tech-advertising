@@ -710,6 +710,7 @@ const PRIVATE_PREFIXES = [
 // components. Other unknown paths must not become indexable merely because
 // their first segment resembles a public content family.
 const PUBLISHED_JOURNAL_PATHS = [
+  "/journal/issue-22-google-was-looking-at-the-wrong-page",
   "/journal/issue-21-i-did-the-work-why-wasnt-anyone-finding-me",
   "/journal/issue-20-a-good-conversation-is-only-the-beginning",
   "/journal/issue-18-a-book-for-the-question-you-are-working-through",

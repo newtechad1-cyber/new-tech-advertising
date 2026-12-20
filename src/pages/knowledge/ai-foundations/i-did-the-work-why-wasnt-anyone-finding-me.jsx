@@ -99,6 +99,7 @@ export default function DidTheWorkLesson() {
           </div>
           <nav aria-label="Lesson navigation" className="mt-10 flex flex-col justify-between gap-6 border-t border-slate-700 pt-7 sm:flex-row">
             <Link to={PREVIOUS_PATH} className="inline-flex items-center gap-2 text-blue-200 underline underline-offset-4"><ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />Previous lesson: The Person Behind the AI Matters</Link>
+            <Link to={COLLECTION_PATH + '/google-was-looking-at-the-wrong-page'} className="inline-flex items-center gap-2 text-blue-200 underline underline-offset-4">Next lesson: Google Was Looking at the Wrong Page<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
             <Link to={COLLECTION_PATH} className="inline-flex items-center gap-2 text-blue-200 underline underline-offset-4">Back to Learning to Work With AI<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
           </nav>
         </div>

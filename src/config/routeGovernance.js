@@ -236,6 +236,8 @@ export const ROUTE_OVERRIDES = {
   '/journal/issue-20-a-good-conversation-is-only-the-beginning': 'public',
   '/knowledge/ai-foundations/i-did-the-work-why-wasnt-anyone-finding-me': 'public',
   '/journal/issue-21-i-did-the-work-why-wasnt-anyone-finding-me': 'public',
+  '/knowledge/ai-foundations/google-was-looking-at-the-wrong-page': 'public',
+  '/journal/issue-22-google-was-looking-at-the-wrong-page': 'public',
   '/knowledge/questions':        'public',
   ...KNOWLEDGE_QUESTION_ROUTE_OVERRIDES,
   '/brand-book':                 'public',
