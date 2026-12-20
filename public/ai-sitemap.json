@@ -1909,7 +1909,7 @@
       "description": "A practical, hype-free introduction to using artificial intelligence in a local business.",
       "author": "Rick Hesse",
       "publisher": "New Tech Advertising",
-      "lastModified": "2026-12-13",
+      "lastModified": "2026-12-20",
       "lessons": [
         {
           "title": "AI Isn't Magic Either",
@@ -2140,6 +2140,16 @@
           "publisher": "New Tech Advertising",
           "publicStatus": "published",
           "lastModified": "2026-12-13"
+        },
+        {
+          "title": "What Do I Do When Google or AI Shows the Wrong Thing About My Business?",
+          "canonicalUrl": "https://newtechadvertising.com/knowledge/ai-foundations/google-was-looking-at-the-wrong-page",
+          "contentType": "LearningResource",
+          "description": "What do you do when Google or AI shows the wrong thing about your business? Rick Hesse shares how he found the problem in Search Console, what he fixed, what he reported, and his real numbers a week later.",
+          "author": "Rick Hesse",
+          "publisher": "New Tech Advertising",
+          "publicStatus": "published",
+          "lastModified": "2026-12-20"
         }
       ]
     },

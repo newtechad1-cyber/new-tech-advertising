@@ -419,6 +419,8 @@ A practical, hype-free introduction to using artificial intelligence in a local 
 
 - [Why Isn’t My Website Getting Traffic? What I Found on My Own Site](https://newtechadvertising.com/knowledge/ai-foundations/i-did-the-work-why-wasnt-anyone-finding-me): Why isn’t my website getting traffic? Rick Hesse shares what an outside look at his own site found: the wrong map location, words customers don’t search, too many pages too fast, and too little proof.
 
+- [What Do I Do When Google or AI Shows the Wrong Thing About My Business?](https://newtechadvertising.com/knowledge/ai-foundations/google-was-looking-at-the-wrong-page): What do you do when Google or AI shows the wrong thing about your business? Rick Hesse shares how he found the problem in Search Console, what he fixed, what he reported, and his real numbers a week later.
+
 ### [AI, Humanity & Responsibility](https://newtechadvertising.com/knowledge/ai-humanity)
 
 Artificial intelligence is more than a new business tool. It reflects the knowledge, contradictions, hopes, fears, wisdom, and brokenness of the people who created it. This collection explores how we can understand AI without worshiping it, fearing it blindly, or surrendering our responsibility to think.
