@@ -1,11 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, CheckCircle2, ExternalLink, MessageCircle } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Clock, MessageCircle } from 'lucide-react';
 import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
 import { startupQuestions } from '@/pages/StartingBusinessQuestion';
-
-const GPT_URL = 'https://chatgpt.com/g/g-6ad3e2f05bfc81918a82ff3dbe385d0a-nta-business-growth-guide';
 
 
 const planningQuestions = [
@@ -39,11 +37,11 @@ const planningQuestions = [
   ],
   [
     "Is the NTA Business Growth Guide free to use?",
-    "The guide is offered by New Tech Advertising as a free educational resource. It opens through ChatGPT, where account requirements and usage limits may apply. You can explore ideas and develop a business-plan draft without committing to NTA services."
+    "Yes. New Tech Advertising will offer the guide as a free educational resource when it reopens. It will run in ChatGPT, where account requirements and usage limits may apply. You will be able to explore ideas and develop a business-plan draft without committing to NTA services."
   ],
   [
     "Can I save the business plan I create with the guide?",
-    "Yes. You can ask the guide to organize your conversation into a written business plan that you can copy, save, review, and continue developing. The plan should distinguish established facts from assumptions and unanswered questions."
+    "Yes. When the guide reopens, you can ask it to organize your conversation into a written business plan that you can copy, save, review, and continue developing. The plan should distinguish established facts from assumptions and unanswered questions."
   ]
 ];
 
@@ -59,11 +57,15 @@ export default function BusinessPlanningGuide() {
             <h1 className="text-4xl font-bold leading-tight text-white md:text-6xl">50 Years of Business Experience. Now You Can Learn From It Through AI.</h1>
             <p className="mt-6 text-2xl font-semibold text-blue-200">Not just a business plan generator. A guide to understanding the business you want to build.</p>
             <p className="mt-6 max-w-3xl text-xl leading-8 text-slate-300">Thinking about starting a business, making a change, or strengthening one you already own? The free NTA Business Growth Guide helps you work through the real questions behind business decisions—one conversation at a time. It draws on the practical lessons and teaching approach of Rick Hesse, developed through nearly five decades of firsthand business experience.</p>
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <a href={GPT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-4 font-bold text-white hover:bg-blue-500">Start My Free Business Plan <ExternalLink className="h-5 w-5" /></a>
-              <Link to="/knowledge/business-foundations" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 px-7 py-4 font-semibold text-white hover:bg-slate-900">Read Business Foundations <ArrowRight className="h-5 w-5" /></Link>
+            <div className="mt-9 max-w-3xl rounded-2xl border border-blue-500/30 bg-slate-900 p-6">
+              <p className="flex items-center gap-2 text-lg font-bold text-white"><Clock className="h-5 w-5 text-blue-400" aria-hidden="true" /> Coming soon</p>
+              <p className="mt-3 leading-7 text-slate-300">The NTA Business Growth Guide is moving to a new home in ChatGPT and is not open right now. We’ll add the link here when it is ready.</p>
+              <p className="mt-3 leading-7 text-slate-300">While you wait, start with the free Business Foundations lessons or the planning questions below.</p>
             </div>
-            <p className="mt-4 text-sm text-slate-400">The guide opens in ChatGPT. A ChatGPT account may be required. Your conversation takes place in ChatGPT, not on the NTA website.</p>
+            <div className="mt-6 flex flex-col gap-4 sm:flex-row">
+              <Link to="/knowledge/business-foundations" className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-4 font-bold text-white hover:bg-blue-500">Read Business Foundations <ArrowRight className="h-5 w-5" /></Link>
+              <a href="#business-planning-questions" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 px-7 py-4 font-semibold text-white hover:bg-slate-900">See planning questions</a>
+            </div>
           </div>
         </section>
         <section className="border-b border-slate-800 px-6 py-16">
@@ -102,7 +104,7 @@ export default function BusinessPlanningGuide() {
           <div className="mx-auto max-w-4xl">
             <p className="text-sm font-bold uppercase tracking-widest text-blue-400">Questions people ask</p>
             <h2 className="mt-3 text-3xl font-bold text-white md:text-4xl">Business planning questions, answered in plain language</h2>
-            <p className="mt-4 leading-7 text-slate-300">Explore the answers here, then use the free guide to work through what they mean for your own business.</p>
+            <p className="mt-4 leading-7 text-slate-300">Explore the answers here and think about what they mean for your own business.</p>
             <div className="mt-8 space-y-3">
               {planningQuestions.map(([question, answer]) => <details key={question} className="group rounded-xl border border-slate-700 bg-slate-900/60 p-5">
                 <summary className="cursor-pointer text-lg font-semibold text-white marker:text-blue-400">{question}</summary>
