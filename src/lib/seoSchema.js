@@ -62,7 +62,8 @@ export function updateSiteSchemas(doc, definitions) {
     for (const schema of scriptSchemas(script)) nodes.set(schema['@id'], schema);
   }
   for (const schema of definitions) {
-    nodes.set(schema['@id'], { ...nodes.get(schema['@id']), ...schema });
+    const { '@context': _ignoredContext, ...node } = schema;
+    nodes.set(node['@id'], { ...nodes.get(node['@id']), ...node });
   }
   const script = scripts[0] || doc.createElement('script');
   script.type = 'application/ld+json';

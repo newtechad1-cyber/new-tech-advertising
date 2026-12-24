@@ -410,7 +410,12 @@ const STATIC_SEO = {
   },
   "/privacy-policy": {
     title: "Privacy Policy | New Tech Advertising",
-    description: "Read the New Tech Advertising privacy policy.",
+    description: "Read the privacy policy for New Tech Advertising. Learn how we protect your data and information.",
+  },
+  "/schooltv-deal-room": {
+    title: "School Media Platform Demo | New Tech Advertising",
+    description: "Evaluate launching your school's streaming TV network with student story submissions, moderation controls, and community streaming.",
+    noIndex: true,
   },
   "/terms-of-service": {
     title: "Terms of Service | New Tech Advertising",

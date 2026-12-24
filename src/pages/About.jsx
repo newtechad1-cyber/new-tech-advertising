@@ -174,7 +174,7 @@ export default function About() {
                   <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-800 blur opacity-40" />
                   <img
                     src={HEADSHOT_URL}
-                    alt="Founder, New Tech Advertising"
+                    alt="Rick Hesse, founder of New Tech Advertising"
                     className="relative w-44 h-52 object-cover object-top rounded-2xl border-2 border-blue-500/40 shadow-xl"
                   />
                 </div>
@@ -183,7 +183,7 @@ export default function About() {
                   alt="New Tech Advertising"
                   className="h-7 w-auto object-contain mb-3 opacity-90"
                 />
-                <div className="text-white font-bold text-sm">Founder & CEO</div>
+                <div className="text-white font-bold text-sm">Founder & Digital Growth Guide</div>
                 <div className="text-blue-400 text-xs font-semibold">New Tech Advertising</div>
               </div>
 
@@ -420,7 +420,7 @@ export default function About() {
                 icon: Building2, color: 'text-blue-400', bg: 'bg-blue-500/10 border-blue-500/20 hover:border-blue-500/40',
                 label: 'Small and Mid-Sized Businesses',
                 desc: 'Businesses that want modern marketing systems without hiring large agencies.',
-                link: createPageUrl('LocalBusinessMarketing')
+                link: '/ai-marketing-platform'
               },
               {
                 icon: GraduationCap, color: 'text-purple-400', bg: 'bg-purple-500/10 border-purple-500/20 hover:border-purple-500/40',
@@ -508,13 +508,13 @@ export default function About() {
 
           <div className="flex flex-wrap gap-4 justify-center text-sm mt-8">
             {[
-              { label: 'AI Website Rebuild', to: 'Rebuild' },
-              { label: 'ADA Compliance', to: 'AdaAccessibility' },
-              { label: 'School TV', to: 'SchoolTVDealRoom' },
-              { label: 'Streaming TV', to: 'StreamingTV' },
-              { label: 'Contact Us', to: 'Contact' },
+              { label: 'AI Website Rebuild', to: '/ai-websites' },
+              { label: 'ADA Compliance', to: '/ada-website-compliance' },
+              { label: 'School TV', to: '/schooltv-deal-room' },
+              { label: 'Streaming TV', to: createPageUrl('StreamingTV') },
+              { label: 'Contact Us', to: createPageUrl('Contact') },
             ].map(({ label, to }) => (
-              <Link key={label} to={createPageUrl(to)}
+              <Link key={label} to={to}
                 className="text-slate-500 hover:text-blue-400 transition flex items-center gap-1">
                 {label} <ChevronRight className="h-3 w-3" />
               </Link>
