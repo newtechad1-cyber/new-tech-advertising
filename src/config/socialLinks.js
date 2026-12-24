@@ -23,6 +23,14 @@ export const NTA_SOCIAL_LINKS = {
   },
 };
 
+// Organization-level profiles only (excludes personal LinkedIn/Instagram profiles
+// so search engines keep the Organization and Person entities distinct).
+export const NTA_ORG_SOCIAL_PROFILE_URLS = [
+  NTA_SOCIAL_LINKS.facebook.url,
+  NTA_SOCIAL_LINKS.googleBusiness.url,
+  NTA_SOCIAL_LINKS.youtube.url,
+];
+
 export const NTA_SOCIAL_PROFILE_URLS = Object.values(NTA_SOCIAL_LINKS).map(({ url }) => url);
 
 export const RICK_SOCIAL_PROFILE_URLS = [

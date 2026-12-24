@@ -3,7 +3,7 @@ import { canonicalPageUrl, updateSiteSchemas, addPageSchema } from '@/lib/seoSch
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { getSeoMetadata } from '@/config/seoMetadata';
-import { NTA_SOCIAL_PROFILE_URLS, RICK_SOCIAL_PROFILE_URLS } from '@/config/socialLinks';
+import { NTA_ORG_SOCIAL_PROFILE_URLS, RICK_SOCIAL_PROFILE_URLS } from '@/config/socialLinks';
 import { NTA_SOCIAL_IMAGE_URL, NTA_LOGO_URL, RICK_HEADSHOT_URL } from '@/config/brandAssets';
 import {
   NTA_ALTERNATE_NAME,
@@ -81,19 +81,11 @@ const WEBSITE_SCHEMA = {
   "@type": "WebSite",
   "@id": `${SITE_ORIGIN}/#website`,
   "name": SITE_NAME,
-  "url": SITE_ORIGIN,
+  "url": `${SITE_ORIGIN}/`,
   "description": "Practical AI education and connected growth systems that help small-business owners turn their knowledge, judgment, and everyday work into repeatable business assets.",
   "publisher": {
     "@type": "Organization",
     "@id": `${SITE_ORIGIN}/#organization`
-  },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": `${SITE_ORIGIN}/canon?q={search_term_string}`
-    },
-    "query-input": "required name=search_term_string"
   }
 };
 
@@ -156,9 +148,7 @@ export default function SEOHead({
     }
     titleTag.textContent = resolvedTitle;
 
-    elements.push(setMeta('title', resolvedTitle));
     elements.push(setMeta('description', resolvedDescription));
-    elements.push(setMeta('keywords', "practical AI for small business, AI education for business owners, human AI collaboration, small business growth systems, owner knowledge systems, AI marketing Mason City Iowa"));
     elements.push(setMeta('robots', resolvedNoIndex
       ? "noindex, nofollow"
       : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
@@ -221,7 +211,7 @@ export default function SEOHead({
       "url": `${SITE_ORIGIN}/`,
       "logo": NTA_LOGO_URL,
       "image": NTA_SOCIAL_IMAGE_URL,
-      "sameAs": NTA_SOCIAL_PROFILE_URLS,
+      "sameAs": NTA_ORG_SOCIAL_PROFILE_URLS,
       "hasMap": NTA_GOOGLE_BUSINESS_PROFILE_URL,
       "description": "New Tech Advertising helps small businesses in Mason City, North Iowa and Southern Minnesota with websites, local search and AI search visibility, social media, video, and practical AI education.",
       "address": baseAddressSchema(),

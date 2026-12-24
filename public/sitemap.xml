@@ -49,6 +49,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://newtechadvertising.com/video-advertising-management</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://newtechadvertising.com/ada-website-compliance</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -1411,8 +1417,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url><loc>https://newtechadvertising.com/podcasts</loc><lastmod>2026-10-06</lastmod></url>
-  <url><loc>https://newtechadvertising.com/growth-show/business-owners-are-tired-of-being-sold</loc><lastmod>2026-10-05</lastmod><video:video>
+  <url><loc>https://newtechadvertising.com/podcasts</loc><lastmod>2026-10-06</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://newtechadvertising.com/growth-show/business-owners-are-tired-of-being-sold</loc><lastmod>2026-10-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/814-k8Tl-LE/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Business Owners Are Tired of Being Sold | NTA Growth Show — Episode 10</video:title>
       <video:description>Rick Hesse draws on both sides of the advertising dollar to explain a better buying conversation: understand the business, ask five useful questions, and remain free to decide.</video:description>
@@ -1420,7 +1426,7 @@
       <video:publication_date>2026-10-05T15:33:41-07:00</video:publication_date>
     </video:video>
   </url>
-  <url><loc>https://newtechadvertising.com/growth-show/they-sold-me-the-tools-they-didnt-give-me-a-system</loc><lastmod>2026-12-05</lastmod><video:video>
+  <url><loc>https://newtechadvertising.com/growth-show/they-sold-me-the-tools-they-didnt-give-me-a-system</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/bRuUdNZZzwQ/hqdefault.jpg</video:thumbnail_loc>
       <video:title>They Sold Me the Tools. They Didn&#39;t Give Me a System.</video:title>
       <video:description>Rick Hesse and the NTA Growth Guide explore why access to advertising and AI tools is not the same as having a connected business growth system.</video:description>
@@ -1428,7 +1434,7 @@
       <video:publication_date>2026-07-15T08:17:59-07:00</video:publication_date>
     </video:video>
   </url>
-  <url><loc>https://newtechadvertising.com/growth-show/automation-is-the-last-step-not-the-first</loc><lastmod>2026-09-22</lastmod><video:video>
+  <url><loc>https://newtechadvertising.com/growth-show/automation-is-the-last-step-not-the-first</loc><lastmod>2026-09-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/T4fPojz2RmI/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Automation Is the Last Step, Not the First</video:title>
       <video:description>Rick Hesse and the AI Guy discuss why a business should understand its people, knowledge, workflow and problems before automating them.</video:description>
@@ -1436,7 +1442,7 @@
       <video:publication_date>2026-09-22T13:23:22Z</video:publication_date>
     </video:video>
   </url>
-  <url><loc>https://newtechadvertising.com/growth-show/i-didnt-set-out-to-build-an-ai-team</loc><lastmod>2026-12-05</lastmod><video:video>
+  <url><loc>https://newtechadvertising.com/growth-show/i-didnt-set-out-to-build-an-ai-team</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/rbqIiynd1zo/hqdefault.jpg</video:thumbnail_loc>
       <video:title>I Didn&#39;t Set Out to Build an AI Team</video:title>
       <video:description>Rick Hesse and the Free AI Guy explore how an ongoing conversation, business experience, and clear handoffs can give AI useful jobs in a real small business.</video:description>
@@ -1541,7 +1547,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url><loc>https://newtechadvertising.com/growth-show/representation-or-deception</loc><lastmod>2026-10-20</lastmod><video:video>
+  <url><loc>https://newtechadvertising.com/growth-show/representation-or-deception</loc><lastmod>2026-10-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/uKf9f_JFju8/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Representation or Deception? Using AI Without Misleading People | Growth Show Ep. 12</video:title>
       <video:description>Rick Hesse and the Free AI Guy discuss how AI can represent real ideas without inventing evidence or misleading customers.</video:description>

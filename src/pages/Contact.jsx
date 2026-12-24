@@ -189,7 +189,7 @@ export default function Contact() {
                   <Phone className="w-6 h-6 text-blue-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg text-slate-900 mb-2">Call or text Rick</h3>
+                  <h2 className="font-semibold text-lg text-slate-900 mb-2">Call or text Rick</h2>
                   <a href="tel:641-420-8816" className="text-blue-600 hover:text-blue-700 text-lg">
                     641-420-8816
                   </a>
@@ -206,7 +206,7 @@ export default function Contact() {
                   <Mail className="w-6 h-6 text-purple-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg text-slate-900 mb-2">Email</h3>
+                  <h2 className="font-semibold text-lg text-slate-900 mb-2">Email</h2>
                   <a href="mailto:info@newtechadvertising.com" className="text-blue-600 hover:text-blue-700 text-lg break-all">
                     info@newtechadvertising.com
                   </a>
@@ -226,7 +226,7 @@ export default function Contact() {
                 <MapPin className="w-6 h-6 text-blue-600" />
               </div>
               <div>
-                <h3 className="font-semibold text-lg text-slate-900 mb-2">Location & Service Areas</h3>
+                <h2 className="font-semibold text-lg text-slate-900 mb-2">Location & Service Areas</h2>
                 <p className="text-sm text-slate-600">
                   Based in Mason City, Iowa
                 </p>

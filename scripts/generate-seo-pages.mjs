@@ -1339,6 +1339,7 @@ const SERVICE_PAGE_CONTENT = {
     answer: 'AI Search Visibility, sometimes called GEO or Generative Engine Optimization, helps search engines and AI answer systems understand what a business does, what it knows, and when its information may be useful. NTA strengthens clear business facts, direct answers, trustworthy evidence, crawler-ready pages, structured data, and repeatable measurement without promising a particular ranking or AI citation.',
     serviceName: 'AI Search Visibility and GEO Guidance',
     serviceType: 'AI search visibility, GEO, SEO, and digital authority guidance for small business',
+    areaServed: () => serviceAreaSchema(),
     audience: 'Small-business owners and local service businesses',
   },
   '/ai-websites': {
@@ -1574,7 +1575,7 @@ function servicePageSchemaMarkup(pathname, metadata) {
     description: metadata.description,
     url: canonical,
     provider: { '@id': SITE_ORIGIN + '/#organization' },
-    areaServed: 'United States',
+    areaServed: item.areaServed ? item.areaServed() : 'United States',
     audience: { '@type': 'Audience', audienceType: item.audience },
   }, {
     '@context': 'https://schema.org',

@@ -2,12 +2,18 @@ import { Download, Play, Check, Shield, Users, Zap, BookOpen, BarChart3, ArrowRi
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import MarketingNav from '../components/nav/MarketingNav';
+import SEOHead from '@/components/shared/SEOHead';
 import SiteFooter from '../components/marketing/SiteFooter';
 import { goToBookingPage } from '../components/config/bookingConfig';
 
 export default function SchoolTVDealRoom() {
   return (
     <div className="bg-white">
+      <SEOHead
+        title="School Media Platform Demo | New Tech Advertising"
+        description="Evaluate launching your school's streaming TV network with student story submissions, moderation controls, and community streaming."
+        noIndex={true}
+      />
       <MarketingNav />
       
       {/* Section 1: Welcome */}
