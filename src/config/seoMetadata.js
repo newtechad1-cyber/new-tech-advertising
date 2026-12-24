@@ -63,7 +63,7 @@ const STATIC_SEO = {
   },
   "/knowledge": {
     title: "NTA Knowledge Library | Source of the NTA Authority System",
-    description: "The approved public knowledge source behind the NTA Authority System: practical AI, business growth, customer trust, Q&A, videos, evidence, and connected lessons from Rick Hesse.",
+    description: "The public knowledge source behind the NTA Authority System: practical AI, business growth, customer trust, Q&A, videos, and lessons from Rick Hesse.",
   },
   "/knowledge/all": {
     title: "Browse All Lessons | NTA Knowledge Library",
@@ -72,7 +72,7 @@ const STATIC_SEO = {
   },
   "/knowledge/questions": {
     title: "Small Business Questions About AI, Marketing, and Growth | NTA",
-    description: "Plainspoken answers to practical small-business questions about AI, customers, websites, follow-up, marketing, trust, and growth—plus the NTA teaching behind each answer.",
+    description: "Plainspoken answers to small-business questions about AI, customers, websites, follow-up, marketing, trust, and growth—plus the lessons behind each.",
   },
   "/ai-visibility-basics": {
     title: "How to Get Found in AI Search | AI Visibility Basics",
@@ -84,7 +84,7 @@ const STATIC_SEO = {
   },
   "/get-found-workshop": {
     title: "Free Workshop: Get Found on Google, Maps & AI | NTA",
-    description: "Free one-hour online workshop for North Iowa small businesses, Thursday, January 14, 2027 at noon Central: the Google Business Profile checklist plus 30 minutes of Q&A.",
+    description: "Free 1-hour online workshop for North Iowa small businesses, Jan 14, 2027 at noon CT: Google Business Profile checklist plus 30 minutes of Q&A.",
   },
   "/google-business-profile": {
     title: "Google Business Profile Setup in North Iowa | NTA",
@@ -103,8 +103,8 @@ const STATIC_SEO = {
     description: "Understand where Google, social, display, and video advertising may fit in a small-business Digital Growth Roadmap before spending more money.",
   },
   "/video-advertising-management": {
-    title: "Video Advertising Management for Small Businesses | New Tech Advertising",
-    description: "New Tech Advertising manages video-first digital advertising for small businesses — planning, scripting, creating, publishing, scheduling, and measuring content built around what your business actually needs to promote.",
+    title: "Video Advertising Management for Small Business | NTA",
+    description: "NTA manages video-first digital advertising for small businesses: planning, scripting, creating, publishing, scheduling, and measuring content.",
     noIndex: false,
   },
   "/ai-videos": {
@@ -115,7 +115,7 @@ const STATIC_SEO = {
   },
   "/operating-system": {
     title: "Digital Growth Office for Small Business | NTA Authority System",
-    description: "The operational center of the NTA Authority System: connect business knowledge, customers, visibility, projects, approvals, tracking, reporting, and practical AI inside one Digital Growth Office.",
+    description: "Connect business knowledge, customers, visibility, projects, approvals, reporting, and practical AI inside one NTA Digital Growth Office.",
   },
   "/work-with-nta": {
     title: "Work With New Tech Advertising | Digital Growth Office",
@@ -147,7 +147,7 @@ const STATIC_SEO = {
   },
   "/practical-ai-for-small-business": {
     title: "Practical AI for Small Business | New Tech Advertising",
-    description: "NTA's practical AI authority hub for small-business owners: clear answers, human judgment, connected lessons, working examples, AI search visibility, and the free Practical AI guide.",
+    description: "NTA's practical AI hub for small-business owners: clear answers, human judgment, lessons, examples, AI search visibility, and our free AI guide.",
   },
   "/i-build-with-ai": {
     title: "AI Doesn't Build for Me; I Build With AI. | New Tech Advertising",
@@ -155,7 +155,7 @@ const STATIC_SEO = {
     noIndex: false,
   },
   "/ai-curious": {
-    title: "AI Curious? - A First Look at AI for Everyday People | New Tech Advertising",
+    title: "AI Curious? A First Look at AI for Everyday People | NTA",
     description: "AI Curious? is a welcoming first look at artificial intelligence for everyday people. Read online or download the free guide from New Tech Advertising.",
     noIndex: false,
   },
@@ -180,7 +180,7 @@ const STATIC_SEO = {
   },
   "/growth-guide": {
     title: "Your Digital Growth Guide™ | Conversational Entry to NTA",
-    description: "Ask Your Digital Growth Guide a question about your business, website, customers or practical AI. Begin with your question, read a useful answer, or contact Rick directly.",
+    description: "Ask Your Digital Growth Guide about your business, website, customers, or practical AI. Start with your question or contact Rick directly.",
   },
   "/growth-conversation": {
     title: "Small Business Growth Conversation | New Tech Advertising",
@@ -192,7 +192,7 @@ const STATIC_SEO = {
   },
   "/hidden-cost-of-outdated-marketing": {
     title: "The Hidden Cost of Outdated Marketing | New Tech Advertising",
-    description: "Understand how outdated information, disconnected customer paths, weak follow-up, and marketing that no longer fits the business can quietly create lost opportunities.",
+    description: "See how outdated info, disconnected customer paths, weak follow-up, and mismatched marketing quietly cost small businesses real opportunities.",
   },
   "/rebuild-intake": {
     title: "Website Rebuild Request | New Tech Advertising",
@@ -215,25 +215,26 @@ const STATIC_SEO = {
     description: "See the kind of website, visibility, content, customer, and practical AI work New Tech Advertising helps small businesses connect.",
   },
   "/community-partner": {
-    title: "Community Partner Opportunity | Free AI Education & Residual Income | NTA",
+    title: "Community Partner Opportunity | Free AI Education | NTA",
     description: "Help business owners learn practical AI for free. NTA partners build relationships; representatives and organizations can earn together under a written agreement.",
   },
   "/community-growth-conversation": {
-    title: "Community Growth Conversation | Free AI Education Partnership | NTA",
+    title: "Community Growth Conversation | AI Education Partner | NTA",
     description: "A free practical-AI education partnership for trusted people, Chambers, and organizations helping local owners learn and build relationships together.",
   },
   "/account-manager": {
-    title: "NTA Account Manager Opportunity | Free AI Education & Residual Income",
-    description: "Free practical-AI education for curious people who enjoy business conversations. Help owners learn, build relationships, and pursue residual income under a written agreement.",
+    title: "NTA Account Manager Opportunity | AI Education & Income",
+    description: "Free practical-AI education for people who enjoy business conversations. Help owners learn and pursue residual income under a written agreement.",
   },
   "/digital-growth-advisor": {
     title: "Digital Growth Advisor Program | Learn. Earn. Build. | NTA",
     description: "Learn AI. Learn Business. Help Businesses Grow. Start with your relationship skills, supported by New Tech Advertising's Digital Growth Office.",
   },
   "/regional-account-manager": {
-    title: "NTA Account Manager Opportunity | Free AI Education & Residual Income",
-    description: "Free practical-AI education for curious people who enjoy business conversations. Help owners learn, build relationships, and pursue residual income under a written agreement.",
+    title: "NTA Account Manager Opportunity | AI Education & Income",
+    description: "Free practical-AI education for people who enjoy business conversations. Help owners learn and pursue residual income under a written agreement.",
     canonical: "https://newtechadvertising.com/account-manager",
+    noIndex: true,
   },
   "/local-lead-systems": {
     title: "Local Lead Generation Systems for Small Business | NTA",
@@ -402,7 +403,7 @@ const STATIC_SEO = {
   },
   "/case-studies/johnson-heating": {
     title: "Johnson Heating & AC | Long-Term Client Case Study | NTA",
-    description: "An honest look at NTA’s long-term work with Johnson Heating & Air Conditioning: website development, accurate business information, search cleanup, and better reporting.",
+    description: "An honest look at NTA’s long-term work with Johnson Heating & AC: website builds, accurate business info, search cleanup, and better reporting.",
   },
   "/case-studies/how-nta-became-a-digital-growth-office": {
     title: "How NTA Became a Digital Growth Office | Case Study",
@@ -419,7 +420,7 @@ const STATIC_SEO = {
   },
   "/terms-of-service": {
     title: "Terms of Service | New Tech Advertising",
-    description: "Read the New Tech Advertising terms of service.",
+    description: "Terms and conditions for using New Tech Advertising services, website content, tools, and educational resources.",
   },
   "/signup": {
     title: "Create an Account | New Tech Advertising",
@@ -427,8 +428,8 @@ const STATIC_SEO = {
     noIndex: true,
   },
   "/growth-system": {
-    title: "How NTA Helps Your Business Work Better Together | New Tech Advertising",
-    description: "NTA helps small businesses connect people, knowledge, customers, communication, marketing, and practical technology through a Digital Growth Office and a practical Digital Growth Roadmap.",
+    title: "How NTA Connects Your Business Growth System | NTA",
+    description: "Connect people, knowledge, customers, marketing, and practical tech through an NTA Digital Growth Office and Digital Growth Roadmap.",
   },
   "/local-business-marketing": {
     title: "Local Business Marketing | AI Marketing for Small Business",
@@ -453,7 +454,7 @@ const STATIC_SEO = {
   "/restaurants": {
     title: "Restaurant Growth, Team Building & Digital Growth Roadmaps | NTA",
     description:
-      "NTA helps restaurant owners build stronger teams, capture business and customer knowledge, improve communication, identify growth priorities, and connect useful technology through a Restaurant Growth Roadmap.",
+      "NTA helps restaurant owners build stronger teams, capture knowledge, improve communication, and set priorities with a Restaurant Growth Roadmap.",
   },
   "/restaurant-social-media": {
     title: "Restaurant Growth, Team Building & Digital Growth Roadmaps | NTA",
