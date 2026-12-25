@@ -9,9 +9,9 @@ import MarketingNav from '@/components/nav/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import SEOHead from '@/components/shared/SEOHead';
 
-const SEO_TITLE = 'Video Advertising Management for Small Businesses | New Tech Advertising';
+const SEO_TITLE = 'Video Advertising Management for Small Business | NTA';
 const SEO_DESCRIPTION =
-  'New Tech Advertising manages video-first digital advertising for small businesses — planning, scripting, creating, publishing, scheduling, and measuring content built around what your business actually needs to promote.';
+  'NTA manages video-first digital advertising for small businesses: planning, scripting, creating, publishing, scheduling, and measuring content.';
 
 const VIDEO_FLOW = [
   { label: 'Your information', icon: ClipboardList },
