@@ -42,8 +42,8 @@ export default function OurStory() {
     },
     {
       id: 4,
-      title: 'Building The Discovery System™',
-      desc: 'Before prescribing solutions, we needed a way to truly understand a business. We built an intelligent, conversational discovery flow to map out goals, pain points, and current digital footprints without aggressive sales pitches.',
+      title: 'Building a Clear Starting Conversation',
+      desc: 'Before recommending anything, we needed a simple way to understand a business without pushy sales pitches — listen first, ask plain-English questions, and spot what deserves attention now.',
       icon: Compass,
       color: 'text-emerald-400',
       bg: 'bg-emerald-500/10',
@@ -60,8 +60,8 @@ export default function OurStory() {
     },
     {
       id: 6,
-      title: 'Building The Digital Growth Roadmap™',
-      desc: 'Discovery needs to lead somewhere useful. The Digital Growth Roadmap helps organize what deserves attention now, what can wait, and what evidence or work is needed next. AI can help prepare and organize the roadmap; the owner and NTA still use judgment to decide what belongs in it.',
+      title: 'Turning Notes Into a Practical Plan',
+      desc: 'Discovery needs to lead somewhere useful. A simple plan organizes what deserves attention now, what can wait, and what both sides are expected to do next. AI helps organize the notes; the owner and Rick make the decisions.',
       icon: Map,
       color: 'text-purple-400',
       bg: 'bg-purple-500/10',
@@ -69,8 +69,8 @@ export default function OurStory() {
     },
     {
       id: 7,
-      title: 'Building The Digital Growth Office™',
-      desc: 'The public learning and discovery experience needed a private place for the work itself. The Digital Growth Office can organize conversations, files, approvals, projects, reporting, and connected business knowledge without asking the owner to learn another pile of disconnected tools.',
+      title: 'One Place for the Work',
+      desc: 'Free AI education on the public site needed a simple private place behind it for client checklists, files, approvals, and notes — without asking busy owners to learn another pile of disconnected apps.',
       icon: LayoutDashboard,
       color: 'text-cyan-400',
       bg: 'bg-cyan-500/10',
@@ -78,8 +78,8 @@ export default function OurStory() {
     },
     {
       id: 8,
-      title: 'Testing Every Process Personally',
-      desc: 'We didn\'t just launch it; we lived it. Rick Hesse became the very first client, running NTA itself entirely through the Operating System™ to identify friction, fix bugs, and refine the user experience.',
+      title: 'Testing Every Process On My Own Business First',
+      desc: 'I am a small-business owner myself — working with software since 1980 and running businesses for over 45 years. I run New Tech Advertising through these same steps first so I can find friction and simplify it before asking a client to use it.',
       icon: CheckCircle2,
       color: 'text-teal-400',
       bg: 'bg-teal-500/10',
@@ -100,8 +100,8 @@ export default function OurStory() {
   return (
     <div className="bg-slate-950 min-h-screen text-slate-200 font-sans selection:bg-indigo-500/30 flex flex-col">
       <SEOHead 
-        title="Our Story | From Agency to Practical AI Education Platform | NTA"
-        description="Discover how Rick Hesse became the first client of the NTA Operating System™ and how New Tech Advertising evolved into a practical AI education and business growth platform."
+        title="Our Story | Free AI Education for Small Business | NTA"
+        description="I've worked with software since 1980 and run small businesses for 45+ years. Here's why NTA shares free practical AI education and tests every step on itself first."
       />
       <MarketingNav />
       <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 scroll-mt-16 focus:outline-none">
@@ -122,10 +122,10 @@ export default function OurStory() {
               <BookOpen className="w-4 h-4" /> Origin Story
             </div>
             <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">
-              Building My Own Business First™
+              Built by a Small-Business Owner, Since 1980
             </h1>
             <p className="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
-              How New Tech Advertising evolved from a traditional marketing agency into a practical AI education and business growth platform by solving real operational challenges.
+              I&apos;ve been working with software since 1980 and running small businesses for over 45 years. Here&apos;s how New Tech Advertising shifted into free practical AI education and plain-English help for owners.
             </p>
           </motion.div>
         </div>
