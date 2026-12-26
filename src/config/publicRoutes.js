@@ -59,6 +59,8 @@ import CaseStudyDetail from '@/pages/CaseStudyDetail';
 import CaseStudyJohnsonHeating from '@/pages/CaseStudyJohnsonHeating';
 import CaseStudyMonsonPlumbing from '@/pages/CaseStudyMonsonPlumbing';
 import CaseStudyApplianceOutlet from '@/pages/CaseStudyApplianceOutlet';
+import CaseStudyClubFitness from '@/pages/CaseStudyClubFitness';
+import CaseStudyCattlemansDining from '@/pages/CaseStudyCattlemansDining';
 import CaseStudyDigitalGrowthOffice from '@/pages/CaseStudyDigitalGrowthOffice';
 import ChannelHelpCenter from '@/pages/ChannelHelpCenter';
 import CommunityGrowthAdvisor from '@/pages/CommunityGrowthAdvisor';
@@ -378,6 +380,8 @@ export const PUBLIC_ROUTE_ALIASES = [
   alias('/case-studies/johnson-heating', CaseStudyJohnsonHeating),
   alias('/case-studies/monson-plumbing', CaseStudyMonsonPlumbing),
   alias('/case-studies/appliance-outlet', CaseStudyApplianceOutlet),
+  alias('/case-studies/club-fitness', CaseStudyClubFitness),
+  alias('/case-studies/cattlemans-dining', CaseStudyCattlemansDining),
   alias('/case-studies/papa-everetts', CaseStudies),
   alias('/case-studies/how-nta-became-a-digital-growth-office', CaseStudyDigitalGrowthOffice),
   alias('/case-studies/:slug', CaseStudyDetail),

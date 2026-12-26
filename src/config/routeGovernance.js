@@ -246,6 +246,8 @@ export const ROUTE_OVERRIDES = {
   '/insights/:slug':             'noindex',
   '/case-studies/:slug':         'public',
   '/case-studies/johnson-heating': 'public',
+  '/case-studies/club-fitness': 'public',
+  '/case-studies/cattlemans-dining': 'public',
   '/case-study/johnson-heating': 'public',
   '/case-study/monson-plumbing': 'public',
   '/approval/:token':            'noindex',
