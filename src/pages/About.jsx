@@ -38,10 +38,13 @@ export default function About() {
             <Sparkles className="w-3.5 h-3.5" />
             About New Tech Advertising
           </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-8">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4">
             More Than 45 Years of Business Experience.<br />
-            <span className="text-blue-400">Free AI Education From a Small-Business Owner.</span>
+            <span className="text-blue-400">Practical AI That Keeps the Owner in Authority.</span>
           </h1>
+          <p className="text-lg md:text-xl font-semibold text-cyan-200 mb-8">
+            Free AI education from a small-business owner — working with software since 1980.
+          </p>
 
           <div className="max-w-3xl mx-auto text-left space-y-5 text-slate-300 text-lg leading-relaxed mb-12">
             <p>I&apos;ve been working with software since 1980. I remember sitting in front of a green-screen monitor, working through manual commands to put a simple mail merge to use. It required physical floppy disks, endless patience, and a lot of trial and error.</p>

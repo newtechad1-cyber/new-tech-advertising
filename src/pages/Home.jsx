@@ -88,9 +88,9 @@ export default function Home() {
 
         <section className="px-6 py-16 text-center">
           <div className="mx-auto max-w-4xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-400">Free AI education from a fellow small-business owner</p>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-400">A simple place to begin</p>
             <h2 className="mt-3 text-3xl font-black text-white md:text-4xl">Find out what to fix first, with a free written audit.</h2>
-            <p className="mx-auto mt-4 max-w-3xl text-lg leading-8 text-slate-300">I&apos;ve been working with software since 1980 and running small businesses for over 45 years. Share your website and email for a short written Business Gap Audit: what&apos;s working, three practical opportunities, and quick wins you can act on yourself. No call required, and no obligation.</p>
+            <p className="mx-auto mt-4 max-w-3xl text-lg leading-8 text-slate-300">Free AI education from a fellow small-business owner — I&apos;ve been working with software since 1980 and running businesses for over 45 years. Share your website and email for a short written Business Gap Audit: what&apos;s working, three practical opportunities, and quick wins you can act on yourself. No call required, and no obligation.</p>
             <div className="mx-auto mt-7 grid max-w-3xl gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-6 text-left text-sm sm:grid-cols-2">
               <div>
                 <p className="font-bold text-white">My part (Rick / NTA)</p>
