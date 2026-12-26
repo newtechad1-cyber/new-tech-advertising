@@ -97,6 +97,9 @@ export default function SmallBusinessesNationwide() {
               <p>
                 Most of the work inside a Digital Growth Office can be done through conversation, shared information, online review, and clear approvals. Local search work is built around your location and customers—not ours.
               </p>
+              <p className="text-base text-slate-600">
+                Past remote work includes more than five years supporting <strong className="text-slate-900">Sandy Ireland Coaching</strong> in West Virginia (she has since retired from coaching and left NTA a 5-star review).
+              </p>
             </div>
           </div>
         </section>
