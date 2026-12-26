@@ -38,13 +38,16 @@ export default function About() {
             <Sparkles className="w-3.5 h-3.5" />
             About New Tech Advertising
           </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-8">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4">
             More Than 45 Years of Business Experience.<br />
             <span className="text-blue-400">Practical AI That Keeps the Owner in Authority.</span>
           </h1>
+          <p className="text-lg md:text-xl font-semibold text-cyan-200 mb-8">
+            Free AI education from a small-business owner — working with software since 1980.
+          </p>
 
           <div className="max-w-3xl mx-auto text-left space-y-5 text-slate-300 text-lg leading-relaxed mb-12">
-            <p>I remember sitting in front of a green-screen monitor, working through manual commands to put a simple mail merge to use. It required physical floppy disks, endless patience, and a lot of trial and error.</p>
+            <p>I&apos;ve been working with software since 1980. I remember sitting in front of a green-screen monitor, working through manual commands to put a simple mail merge to use. It required physical floppy disks, endless patience, and a lot of trial and error.</p>
             <p>But even back then, I caught a glimpse of the future. I realized that if you could master the tools, you could give a business an unfair advantage.</p>
             <p>I’m grateful for that early start because it gave me a front-row seat to the entire digital revolution. Over the last four decades, I didn't just watch the software world explode—I rolled up my sleeves and worked inside it.</p>
             <p>I’ve written comprehensive business plans and marketing plans for almost every type of industry.</p>
@@ -52,7 +55,7 @@ export default function About() {
             <p>I’ve watched tools fragment into a chaotic mess of apps that leave modern business owners feeling overwhelmed, exhausted, and stuck playing tech-support for their own companies.</p>
             <p className="font-semibold text-white">Here is what I’ve learned: You shouldn't have to understand all this marketing stuff to benefit from it.</p>
             <p>You didn’t start your business to become a software engineer, an AI prompt manager, or a data analyst. You started it to serve your customers and build a legacy.</p>
-            <p>I didn't build New Tech Advertising to sell you another piece of software you don't have time to learn. I built it to help you understand what deserves attention and put useful improvements to work. I’ve put in the decades of learning, testing, and connecting the dots so that you don't have to. We agree on what NTA will handle, what your team contributes, and how we will review the work together.</p>
+            <p>I&apos;m a small-business owner myself — I didn&apos;t build New Tech Advertising to sell you another piece of software you don&apos;t have time to learn. I share free AI education so you can understand what deserves attention first, and when you want help building it, both sides have a clear part: I keep asks plain-English and show working drafts early; you bring quick replies, real facts and photos, and honest feedback. Scope and price are always agreed before paid work begins.</p>
             <p className="text-blue-300 font-semibold text-xl pt-4">Let’s stop wasting your time on the noise. Let me put more than 45 years of experience to work for you.</p>
           </div>
 

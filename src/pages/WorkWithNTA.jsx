@@ -223,6 +223,36 @@ export default function WorkWithNTA() {
         </section>
         <FirstConversation />
 
+        <section className="border-b border-slate-800/70 bg-slate-900/60 px-6 py-16">
+          <div className="mx-auto max-w-5xl rounded-3xl border border-blue-400/25 bg-slate-950/70 p-7 sm:p-10">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">How we work together</p>
+            <h2 className="mt-3 text-3xl font-bold text-white">Both sides have a part.</h2>
+            <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-300">
+              I&apos;ve been working with software since 1980 and running small businesses for over 45 years. Projects stall when agencies bury busy owners in homework — so here is what you can expect from me, and the simple part I ask from you.
+            </p>
+            <div className="mt-7 grid gap-6 md:grid-cols-2">
+              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
+                <h3 className="text-xl font-bold text-white">My part (Rick / NTA)</h3>
+                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
+                  <li className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /><span>Keep every ask plain-English — no jargon, no long homework lists.</span></li>
+                  <li className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /><span>Make it easy to reply: call, text <a href={`tel:${PHONE}`} className="font-semibold text-cyan-300 underline">{PHONE_DISPLAY}</a>, or send a quick voice note.</span></li>
+                  <li className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /><span>Show you a working draft early so you can react instead of guessing.</span></li>
+                  <li className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /><span>Agree on scope and price in writing before any paid work starts.</span></li>
+                </ul>
+              </div>
+              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
+                <h3 className="text-xl font-bold text-white">Your part</h3>
+                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
+                  <li className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" /><span>Reply promptly when I ask a quick question so work does not stall.</span></li>
+                  <li className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" /><span>Share real facts and photos from your business (a phone snapshot or voice note works).</span></li>
+                  <li className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" /><span>Give honest feedback on drafts — tell me plainly what feels right or wrong.</span></li>
+                  <li className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" /><span>Grant account access safely when we invite you (never send passwords by form).</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="working-brain" aria-labelledby="working-brain-heading" className="scroll-mt-24 border-b border-slate-800/70 bg-blue-950/20 px-6 py-16 md:py-20">
           <div className="mx-auto max-w-6xl">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">What we build together</p>

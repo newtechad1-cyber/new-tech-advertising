@@ -87,10 +87,20 @@ export default function Home() {
         </section>
 
         <section className="px-6 py-16 text-center">
-          <div className="mx-auto max-w-3xl">
+          <div className="mx-auto max-w-4xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-400">A simple place to begin</p>
             <h2 className="mt-3 text-3xl font-black text-white md:text-4xl">Find out what to fix first, with a free written audit.</h2>
-            <p className="mt-4 text-lg leading-8 text-slate-300">Share your website and email. You’ll get a short written Business Gap Audit: what’s working, three practical opportunities, and quick wins you can act on yourself. No call required, and no obligation.</p>
+            <p className="mx-auto mt-4 max-w-3xl text-lg leading-8 text-slate-300">Free AI education from a fellow small-business owner — I&apos;ve been working with software since 1980 and running businesses for over 45 years. Share your website and email for a short written Business Gap Audit: what&apos;s working, three practical opportunities, and quick wins you can act on yourself. No call required, and no obligation.</p>
+            <div className="mx-auto mt-7 grid max-w-3xl gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-6 text-left text-sm sm:grid-cols-2">
+              <div>
+                <p className="font-bold text-white">My part (Rick / NTA)</p>
+                <p className="mt-1 leading-6 text-slate-300">Keep every ask plain-English and easy (call, text, or voice note). Show you a working draft early, and agree on scope and price before any paid work starts.</p>
+              </div>
+              <div>
+                <p className="font-bold text-white">Your part</p>
+                <p className="mt-1 leading-6 text-slate-300">Quick replies when I ask a simple question, real facts and photos from your business, and honest feedback on what looks right or wrong.</p>
+              </div>
+            </div>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <Link to="/free-audit" onClick={() => trackJourneyEvent('free_audit_opened', { route: '/', step: 'free_audit', source: 'homepage_closing' })} className="rounded-xl bg-blue-600 px-6 py-3.5 font-bold text-white hover:bg-blue-500">Get my free Business Gap Audit</Link>
               <a href="tel:+16414208816" className="rounded-xl border border-slate-600 px-6 py-3.5 font-bold text-white hover:border-slate-400">Call or text Rick: 641-420-8816</a>
