@@ -22,10 +22,10 @@ const SITES = [
   },
   {
     name: 'Ladybug Travels – New Zealand Tour',
-    url: '#',
-    location: 'Senior Travel',
+    url: '',
+    location: 'New Zealand (past project)',
     industry: 'Travel · Tour Operator',
-    description: 'Landing page built for a senior group travel tour to New Zealand. Focused on converting interested travelers with a clear itinerary, limited availability messaging, and a direct booking CTA.',
+    description: 'Landing page concept built for a senior group travel tour to New Zealand for Wendy Ruby (past client whose earlier Clear Lake, IA brand, The Lady Bug Bistro, NTA also helped build). No longer active.',
     screenshot: 'https://media.base44.com/images/public/691f41a18de4a7f498c8f884/ce0acb58e_NewZealand.png',
   },
   {
@@ -55,56 +55,77 @@ const SITES = [
 ];
 
 function SiteCard({ site }) {
-  return (
-    <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white hover:shadow-xl transition-shadow duration-300 flex flex-col">
-      {/* Screenshot */}
-      <a
-        href={site.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block relative group overflow-hidden bg-slate-100 aspect-[16/9]"
-      >
-        {site.screenshot ? (
-          <img
-            src={site.screenshot}
-            alt={`${site.name} website`}
-            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center bg-slate-100">
-            <p className="text-slate-400 text-sm font-medium">Screenshot coming soon</p>
-          </div>
-        )}
+  const hasLiveUrl = Boolean(site.url);
+  const media = (
+    <>
+      {site.screenshot ? (
+        <img
+          src={site.screenshot}
+          alt={`${site.name} website`}
+          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+        />
+      ) : (
+        <div className="w-full h-full flex items-center justify-center bg-slate-100">
+          <p className="text-slate-400 text-sm font-medium">Screenshot coming soon</p>
+        </div>
+      )}
+      {hasLiveUrl && (
         <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition-colors duration-300 flex items-center justify-center">
           <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white text-slate-900 font-bold px-4 py-2 rounded-lg text-sm flex items-center gap-2">
             Visit Site <ExternalLink className="w-3.5 h-3.5" />
           </span>
         </div>
-      </a>
+      )}
+    </>
+  );
+  return (
+    <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white hover:shadow-xl transition-shadow duration-300 flex flex-col">
+      {/* Screenshot */}
+      {hasLiveUrl ? (
+        <a
+          href={site.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block relative group overflow-hidden bg-slate-100 aspect-[16/9]"
+        >
+          {media}
+        </a>
+      ) : (
+        <div className="relative overflow-hidden bg-slate-100 aspect-[16/9]">{media}</div>
+      )}
 
       {/* Info */}
       <div className="p-6 flex flex-col flex-1">
         <div className="flex items-start justify-between gap-3 mb-1">
           <h2 className="text-lg font-black text-slate-900 leading-snug">{site.name}</h2>
+          {hasLiveUrl && (
+            <a
+              href={site.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Visit ${site.name}`}
+              className="flex-shrink-0 text-blue-600 hover:text-blue-500 mt-0.5"
+            >
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          )}
+        </div>
+        <p className="text-xs text-slate-500 mb-3">{site.location} · {site.industry}</p>
+        <p className="text-slate-600 text-sm leading-relaxed flex-1">{site.description}</p>
+        {hasLiveUrl ? (
           <a
             href={site.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-shrink-0 text-blue-600 hover:text-blue-500 mt-0.5"
+            className="inline-flex items-center gap-1.5 mt-5 text-blue-600 hover:text-blue-500 font-semibold text-sm transition-colors"
           >
-            <ExternalLink className="w-4 h-4" />
+            View Live Site <ExternalLink className="w-3.5 h-3.5" />
           </a>
-        </div>
-        <p className="text-xs text-slate-500 mb-3">{site.location} · {site.industry}</p>
-        <p className="text-slate-600 text-sm leading-relaxed flex-1">{site.description}</p>
-        <a
-          href={site.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 mt-5 text-blue-600 hover:text-blue-500 font-semibold text-sm transition-colors"
-        >
-          View Live Site <ExternalLink className="w-3.5 h-3.5" />
-        </a>
+        ) : (
+          <span className="inline-flex items-center gap-1.5 mt-5 text-slate-400 font-medium text-sm">
+            Archived project screenshot
+          </span>
+        )}
       </div>
     </div>
   );

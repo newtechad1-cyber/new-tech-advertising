@@ -405,6 +405,14 @@ const STATIC_SEO = {
     title: "Johnson Heating & AC | Long-Term Client Case Study | NTA",
     description: "An honest look at NTA’s long-term work with Johnson Heating & AC: website builds, accurate business info, search cleanup, and better reporting.",
   },
+  "/case-studies/club-fitness": {
+    title: "Club Fitness, Fort Dodge | Website Rebuild Case Study | NTA",
+    description: "How New Tech Advertising rebuilt the website for Club Fitness in Fort Dodge, Iowa, and the honest lesson about keeping busy owners moving forward.",
+  },
+  "/case-studies/cattlemans-dining": {
+    title: "Cattleman’s Dining, Belmond | Restaurant Case Study | NTA",
+    description: "Over a year of ongoing work with Cattleman’s Dining in Belmond, Iowa: website, menu, events, reservations, and a practical Restaurant Growth Roadmap.",
+  },
   "/case-studies/how-nta-became-a-digital-growth-office": {
     title: "How NTA Became a Digital Growth Office | Case Study",
     description: "How Rick Hesse organized more than 45 years of business, advertising, sales, and client-service experience into NTA's connected Digital Growth Office.",

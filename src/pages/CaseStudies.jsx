@@ -37,11 +37,20 @@ const caseStudies = [
   {
     title: "Cattleman's Dining — Building a Restaurant Growth Roadmap",
     description: "How NTA is working with Pete and Cattleman's Dining in Belmond to turn the restaurant's real strengths, team knowledge, customer experience, and growth opportunities into a practical Restaurant Growth Roadmap.",
-    href: '/restaurants?section=cattlemans-case-study',
-    label: 'Restaurant Growth Roadmap · Ongoing Work',
+    href: '/case-studies/cattlemans-dining',
+    label: 'Restaurant Growth Roadmap · Ongoing (1+ Year)',
     location: 'Belmond, Iowa',
     icon: Building2,
     accent: 'orange',
+  },
+  {
+    title: 'Club Fitness, Fort Dodge — Website Rebuild & Follow-Through Lesson',
+    description: 'A live website rebuild at clubfitnessfd.com for an 18+ fitness and recovery center, plus the honest lesson on making owner follow-through easy.',
+    href: '/case-studies/club-fitness',
+    label: 'Live Website Rebuild',
+    location: 'Fort Dodge, Iowa',
+    icon: Building2,
+    accent: 'cyan',
   },
   {
     title: 'How NTA Became a Digital Growth Office',

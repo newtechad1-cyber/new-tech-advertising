@@ -7,7 +7,7 @@ import {
   formatAreaList,
 } from '../config/serviceArea.js';
 
-export const LOCAL_PAGES_LAST_MODIFIED = '2026-12-07';
+export const LOCAL_PAGES_LAST_MODIFIED = '2026-12-26';
 
 const SERVICES = [
   {
@@ -77,8 +77,20 @@ const MONSON_CLEAR_LAKE = {
 
 const CLUB_FITNESS = {
   name: 'Club Fitness, Fort Dodge',
-  href: '/our-work',
-  text: 'A website rebuild for an 18+ fitness and recovery center, built around clear service pages, 24/7 access and an easy way to join.',
+  href: '/case-studies/club-fitness',
+  text: 'A live website rebuild at clubfitnessfd.com for an 18+ fitness and recovery center, built around clear service pages, 24/7 access and an easy way to join.',
+};
+
+const CATTLEMANS = {
+  name: "Cattleman's Dining, Belmond",
+  href: '/case-studies/cattlemans-dining',
+  text: 'Over a year of ongoing work for this North Iowa steakhouse at Belmond Country Club — website, menu, events, reservations, and a Restaurant Growth Roadmap.',
+};
+
+const NTA_SELF_CASE = {
+  name: 'New Tech Advertising (our own proof)',
+  href: '/case-studies/how-nta-became-a-digital-growth-office',
+  text: 'NTA tests everything on itself first — connecting our website, search visibility, Knowledge Library, and practical AI before ever offering a system to a client.',
 };
 
 // Rochester has no NTA client yet. It is the expansion city in the same TV
@@ -131,7 +143,7 @@ export const LOCAL_SERVICE_PAGES = {
     servicesHeading: 'What NTA helps regional businesses with',
     services: SERVICES,
     workHeading: 'Examples from the region',
-    work: [...LOCAL_WORK, PAPA_EVERETTS, CLUB_FITNESS],
+    work: [...LOCAL_WORK, CATTLEMANS, CLUB_FITNESS, PAPA_EVERETTS],
     areaHeading: 'Where NTA works',
     areaText: `Locally, NTA works with businesses in ${formatAreaList(NTA_LOCAL_SERVICE_AREA)}. Regionally, NTA serves the rest of North Iowa and Southern Minnesota, including ${formatAreaList(NTA_REGIONAL_SERVICE_AREA)}.`,
     areaLink: { href: '/mason-city-iowa', label: 'More about NTA in Mason City' },
@@ -161,7 +173,7 @@ export const LOCAL_SERVICE_PAGES = {
     kicker: 'Clear Lake, Iowa',
     heading: 'Websites, local marketing and practical AI for Clear Lake businesses',
     intro: [
-      "New Tech Advertising is based in Mason City, about ten miles from Clear Lake. Rick Hesse has worked with Clear Lake businesses for years: ten years with Papa Everett's Pizza, until the restaurant was sold in May 2026, and today with Monson Plumbing, Heating & Excavating, which serves Clear Lake and Mason City.",
+      "New Tech Advertising is based in Mason City, about ten miles from Clear Lake. Rick Hesse has worked with Clear Lake businesses for years — from helping build The Lady Bug Bistro brand in Clear Lake years ago and ten years with Papa Everett's Pizza (until it was sold in May 2026), to working today with Monson Plumbing, Heating & Excavating, which serves Clear Lake and Mason City.",
       'Clear Lake businesses serve year-round neighbors and summer visitors, and both look you up on their phones, on Google Maps and increasingly in AI search. NTA helps you show up with the right details, explain what you offer, and make it easy to call, order, book, or ask a question.',
     ],
     servicesHeading: 'What NTA helps Clear Lake businesses with',
@@ -198,7 +210,7 @@ export const LOCAL_SERVICE_PAGES = {
     servicesHeading: 'What NTA helps Fort Dodge and Webster City businesses with',
     services: SERVICES,
     workHeading: 'Work in Fort Dodge and across Iowa',
-    work: [CLUB_FITNESS, ...LOCAL_WORK],
+    work: [CLUB_FITNESS, CATTLEMANS, ...LOCAL_WORK],
     areaHeading: 'Where NTA works',
     areaText: `NTA works with businesses in Fort Dodge and Webster City. Regionally, NTA serves North Iowa and Southern Minnesota, including ${formatAreaList(NTA_REGIONAL_SERVICE_AREA.filter(({ name }) => name !== 'Fort Dodge' && name !== 'Webster City'))}.`,
     areaLink: { href: '/north-iowa-southern-minnesota', label: 'See the full North Iowa and Southern Minnesota service area' },
@@ -223,8 +235,8 @@ export const LOCAL_SERVICE_PAGES = {
     kicker: 'Rochester, Minnesota',
     heading: 'Websites, local marketing and practical AI for Rochester businesses',
     intro: [
-      "Rochester, Austin, Albert Lea and Mason City share one TV market: the Rochester–Mason City–Austin DMA, twelve counties across Southern Minnesota and North Iowa. Rick Hesse's background is in TV advertising sales, so he has always worked this area as one market, and NTA is now taking on Rochester clients.",
-      'Rochester is a bigger, busier market than Mason City, so being clear matters even more: the right details on Google and Maps, a website that answers what customers search for, and fast follow-up when someone reaches out. NTA brings the same approach it uses with Mason City and Clear Lake businesses.',
+      "Rochester, Austin, Albert Lea and Mason City share one TV market: the Rochester–Mason City–Austin DMA, twelve counties across Southern Minnesota and North Iowa. Rick Hesse's background is in TV advertising sales, so he has always worked this area as one market — and NTA tests every system on itself first before recommending it to a client.",
+      'Founding Rochester Client Offer: For the first 2–3 Rochester businesses that start monthly support with NTA while Rick is personally doing the work, the one-time setup fee is waived in exchange for honest feedback and a 30-day case study. We earn the proof together.',
     ],
     servicesHeading: 'What NTA helps Rochester businesses with',
     services: [
@@ -236,14 +248,14 @@ export const LOCAL_SERVICE_PAGES = {
       },
     ],
     workHeading: 'Work from the same TV market',
-    work: [...LOCAL_WORK, PAPA_EVERETTS],
+    work: [NTA_SELF_CASE, ...LOCAL_WORK, CATTLEMANS, CLUB_FITNESS],
     areaHeading: 'One market: Rochester, Austin, Albert Lea and Mason City',
     areaText: `The Rochester–Mason City–Austin TV market covers ${DMA_COUNTIES_TEXT}. NTA serves businesses across all of it.`,
     areaLink: { href: '/north-iowa-southern-minnesota', label: 'See the full North Iowa and Southern Minnesota service area' },
     faqs: [
       {
         question: 'Does NTA already have Rochester clients?',
-        answer: "Not yet. NTA's current clients are in Mason City, Clear Lake and Fort Dodge, and Rochester is where NTA is expanding. Every example on this page is real work from the same TV market, and the first conversation is free.",
+        answer: "Not yet. NTA's current clients are in Mason City, Clear Lake, Belmond and Fort Dodge, and Rochester is where NTA is expanding. That is why the first 2–3 Rochester businesses that start monthly support qualify for our Founding Rochester Client Offer: the one-time setup fee is waived in exchange for honest feedback and a 30-day case study. Every example on this page is real work from the same TV market and beyond.",
       },
       {
         question: 'Can we meet in person?',
