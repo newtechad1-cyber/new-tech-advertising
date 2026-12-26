@@ -78,7 +78,7 @@ export default function SiteFooter() {
             <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
             <li><Link to="/accessibility" className="hover:text-white transition-colors">Accessibility &amp; Help</Link></li>
             <li><Link to="/start" className="hover:text-white transition-colors">Start a Free Growth Conversation</Link></li>
-            <li><Link to="/account-manager" className="hover:text-white transition-colors">Join the Team</Link></li>
+            <li><Link to="/digital-growth-advisor" className="hover:text-white transition-colors">Digital Growth Advisor</Link></li>
             <li><a href="tel:6414208816" className="hover:text-white transition-colors">641-420-8816</a></li>
             <li><a href="mailto:info@newtechadvertising.com" className="hover:text-white transition-colors">info@newtechadvertising.com</a></li>
           </ul>
