@@ -67,7 +67,8 @@ export default function WhyNTA() {
         <div className="mx-auto max-w-4xl space-y-8 text-lg leading-8 text-slate-300">
           <p>I have spent much of my life trying to understand how things work.</p>
           <p>Why do some businesses grow while others struggle? Why do hardworking owners become buried beneath disconnected tools? Why do useful technologies so often create more confusion instead of making life simpler?</p>
-          <p>Those questions led me to build New Tech Advertising.</p>
+          <p>Just as important, I learned from my own mistakes with clients over the years. Projects stalled when owners did not understand what I was asking for, or when I did not make it simple enough for busy people to share what I needed. That friction is the real foundation of how NTA works today: plain English, low-effort participation (call, text, or talk it through), showing a working draft early, and keeping the process easy to follow.</p>
+          <p>Those lessons led me to build New Tech Advertising the way it works now.</p>
           <p>I want to help small-business owners see the larger picture—not simply buy another website, platform, automation, or AI subscription. Before recommending technology, I want to understand the business, protect what already works, preserve what the owner and employees know, and determine what will genuinely improve the experience for the people involved.</p>
           <blockquote className="my-12 border-l-4 border-blue-500 bg-slate-900/70 px-7 py-6 text-2xl font-medium italic leading-relaxed text-blue-100">
             Technology changes. Human principles endure. My work is helping people use new technology without abandoning those enduring principles.
