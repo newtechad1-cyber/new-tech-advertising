@@ -6,16 +6,16 @@ import { ADVISOR_FAQS, ADVISOR_RESOURCES, ADVISOR_STEPS, PUBLIC_SITE } from '@/d
 import { ADVISOR_VIDEOS } from '@/data/advisorVideos';
 
 const support = [
-  ['Research and preparation', 'Prospect research, a connected prospecting system, Gap Audits, and talking points help you begin with useful context.'],
-  ['Learning while you work', 'AI, marketing knowledge, lessons, the Growth Show, and Your Digital Growth Guide™ help with the question in front of you. With the business owner’s permission, AI can organize the important points from a conversation and help prepare the next step.'],
-  ['Follow-through and implementation', 'Email assistance, follow-up tools, printable leave-behind material, and NTA’s implementation capabilities support the relationship.'],
+  ['Researched prospects & warm leads', 'NTA runs compliant prospecting and prepares Business Gap Audits so you start with real researched businesses and interested owners — not a cold phone book.'],
+  ['Learning while you work', 'Lessons, the Growth Show, and the Digital Growth Guide help with the question in front of you. With the business owner’s permission, AI can organize key notes from a conversation and prepare the next step.'],
+  ['Follow-through and implementation', 'Follow-up tools, printable leave-behind material, and Rick’s personal implementation support the relationship while both sides do their part.'],
 ];
 
 export default function DigitalGrowthAdvisor() {
   return <div className="min-h-screen bg-slate-950 text-white">
     <SEOHead
-      title="Digital Growth Advisor Program | Learn. Earn. Build. | NTA"
-      description="Learn AI. Learn Business. Help Businesses Grow. Start with your relationship skills, supported by New Tech Advertising’s Digital Growth Office."
+      title="AI Business Opportunity for Advisors | New Tech Advertising"
+      description="Commission-based AI business opportunity: help local businesses use practical AI with researched prospects, audits, and hands-on support from NTA."
       canonical="https://newtechadvertising.com/digital-growth-advisor"
       faqs={ADVISOR_FAQS.map(([question, answer]) => ({ question, answer }))}
     />
@@ -27,7 +27,7 @@ export default function DigitalGrowthAdvisor() {
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-cyan-300">Learn. Earn. Build.</p>
             <h1 className="mt-5 text-4xl font-extrabold leading-tight sm:text-6xl">Become a Digital Growth Advisor</h1>
             <p className="mt-6 text-2xl font-semibold leading-snug sm:text-3xl">Learn AI. Learn Business.<br />Help Businesses Grow.</p>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">Develop relationships with business owners. Listen to what they are trying to accomplish. NTA brings the Digital Growth Office, tools, knowledge, and support behind you.</p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">An AI business opportunity built around real local relationships. Talk with business owners, listen to what is slowing them down, and let NTA back you with researched prospects, Business Gap Audits, and implementation.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#support" className="rounded-xl bg-cyan-300 px-6 py-4 font-bold text-slate-950 hover:bg-cyan-200">See how NTA supports you</a>
               <a href="#videos" className="rounded-xl border border-slate-500 px-6 py-4 font-semibold hover:bg-slate-800">Watch the four videos</a>
@@ -101,10 +101,9 @@ export default function DigitalGrowthAdvisor() {
           <p className="mt-7 max-w-3xl text-lg leading-relaxed text-slate-300">Ask a good question. Listen. Bring back what you learn. NTA works with the way people want to work—whether that means listening and taking notes, bringing back their own summary, or recording a conversation with clear permission. If recording is not comfortable, you do not need to record.</p>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">With your approval, AI can help organize what was said, keep track of the important points, prepare useful follow-up, and begin shaping the Growth Roadmap. The goal is to help people work better and smarter—not force them to change how they work.</p>
           <div className="mt-7 max-w-4xl rounded-2xl border border-cyan-300/25 bg-cyan-950/20 p-6">
-            <h3 className="text-xl font-bold text-white">The Digital Growth Office connects people as well as technology.</h3>
-            <p className="mt-3 leading-relaxed text-slate-300">Owners and employees already know an enormous amount about customers, everyday problems, opportunities, and how the work really gets done. NTA can create simple ways to capture that knowledge through conversations, short recordings, questions, documents, and observations without turning participation into another complicated job.</p>
-            <p className="mt-3 font-semibold text-cyan-200">People provide the knowledge. AI helps the business remember, organize, and use it. People continue making the decisions.</p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">That is team building, shared business knowledge, and continuous improvement—not employee surveillance and not AI making management decisions.</p>
+            <h3 className="text-xl font-bold text-white">Both sides have a part.</h3>
+            <p className="mt-3 leading-relaxed text-slate-300"><strong className="text-white">NTA’s part:</strong> keep prospecting within Google’s rules, prepare honest Business Gap Audits, handle setup and implementation, and put scope, price, and commission terms in writing before client work starts.</p>
+            <p className="mt-3 leading-relaxed text-slate-300"><strong className="text-white">Your part:</strong> follow up reliably with assigned prospects, listen before recommending, bring back accurate facts, and stay honest about what NTA can and cannot promise. This is not passive income — real relationships take steady care.</p>
           </div>
         </div>
       </section>
@@ -151,7 +150,7 @@ export default function DigitalGrowthAdvisor() {
 
       <section className="px-5 py-16">
         <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-bold">Curiosity and relationships can come from any stage of life.</h2>
+          <h2 className="text-3xl font-bold">Who fits this AI business opportunity?</h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-300">Whether you are beginning your working life, studying business, marketing or communications, building a business, serving customers, managing accounts, working in media or advertising, changing careers, or retired or semi-retired, your experience can give you a place to begin.</p>
           <div className="mt-8 space-y-3">
             {ADVISOR_FAQS.map(([question, answer]) => <details key={question} className="rounded-2xl border border-slate-700 p-5">

@@ -223,16 +223,16 @@ const STATIC_SEO = {
     description: "A free practical-AI education partnership for trusted people, Chambers, and organizations helping local owners learn and build relationships together.",
   },
   "/account-manager": {
-    title: "NTA Account Manager Opportunity | AI Education & Income",
-    description: "Free practical-AI education for people who enjoy business conversations. Help owners learn and pursue residual income under a written agreement.",
+    title: "Account Manager Role (Future Opening) | NTA",
+    description: "Learn how NTA's developing Account Manager role will support active accounts later — distinct from the active Digital Growth Advisor opportunity.",
   },
   "/digital-growth-advisor": {
-    title: "Digital Growth Advisor Program | Learn. Earn. Build. | NTA",
-    description: "Learn AI. Learn Business. Help Businesses Grow. Start with your relationship skills, supported by New Tech Advertising's Digital Growth Office.",
+    title: "AI Business Opportunity for Advisors | New Tech Advertising",
+    description: "Commission-based AI business opportunity: help local businesses use practical AI with researched prospects, audits, and hands-on support from NTA.",
   },
   "/regional-account-manager": {
-    title: "NTA Account Manager Opportunity | AI Education & Income",
-    description: "Free practical-AI education for people who enjoy business conversations. Help owners learn and pursue residual income under a written agreement.",
+    title: "Account Manager Role (Future Opening) | NTA",
+    description: "Learn how NTA's developing Account Manager role will support active accounts later — distinct from the active Digital Growth Advisor opportunity.",
     canonical: "https://newtechadvertising.com/account-manager",
     noIndex: true,
   },

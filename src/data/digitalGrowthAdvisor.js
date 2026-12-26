@@ -27,14 +27,15 @@ export const ADVISOR_RESOURCES = [
   ['Explore the NTA website', '/why-nta', 'Understand the approach and the business behind it.'],
   ['Read a lesson', '/knowledge', 'Choose an AI or business question that interests you.'],
   ['Watch the Growth Show', '/growth-show', 'Hear how ideas connect to real business situations.'],
-  ['Ask Your Digital Growth Guide™', '/growth-guide', 'Ask a question in your own words.'],
+  ['Ask the Digital Growth Guide', '/growth-guide', 'Ask a question in your own words.'],
   ['See the Digital Growth Office', '/operating-system', 'See how the support fits together.'],
 ];
 
 export const ADVISOR_FAQS = [
-  ['Do I need to master AI or the NTA system first?', 'Start with what you already know how to do. NTA supports you with the rest. You learn the tools as you use them on real business questions.'],
+  ['Do I need to be a tech or AI expert to start?', 'No. Start with honesty, good listening habits, and consistent follow-through. NTA supports you with the audits, research, and implementation, and you learn the tools as they come up on real prospects.'],
+  ['What does NTA give you to get started?', 'Researched local businesses from NTA’s compliant prospecting system, Business Gap Audits, plain-English guides, and direct support from Rick Hesse on recommendations and fulfillment.'],
   ['Is there one required way to develop relationships?', 'No. Phone, email, face-to-face, networking, social, and combinations of methods can all fit. We choose a practical starting point together.'],
-  ['Who is this for?', 'People at different stages of life: AI-curious younger adults, entrepreneurs, business, marketing and communications students, customer-service people, account managers, experienced media and advertising representatives, relationship salespeople, career changers, and retired or semi-retired relationship builders.'],
-  ['How does earning work?', 'This is a commission-based opportunity. Upfront and ongoing compensation are covered by a written agreement with NTA before you begin client work. Rick will explain the terms with you; earnings depend on the business developed and are not guaranteed.'],
+  ['Who is this AI business opportunity for?', 'People who follow through reliably: early-career adults, entrepreneurs, business or marketing students, customer-service pros, experienced media and advertising reps, relationship salespeople, career changers, and retired or semi-retired connectors.'],
+  ['How do you earn money helping local businesses with AI?', 'This is a commission-based opportunity — not passive income. Upfront and ongoing compensation are set in a written agreement before client work begins. Earnings depend on the business developed and active clients, and are not guaranteed.'],
   ['Is there a large course to finish before I begin?', 'No. You explore NTA, talk with Rick, work a sample prospect together, and learn through supported work. The resources stay available when you need them.'],
 ];
