@@ -238,6 +238,8 @@ export const ROUTE_OVERRIDES = {
   '/journal/issue-21-i-did-the-work-why-wasnt-anyone-finding-me': 'public',
   '/knowledge/ai-foundations/google-was-looking-at-the-wrong-page': 'public',
   '/journal/issue-22-google-was-looking-at-the-wrong-page': 'public',
+  '/knowledge/ai-foundations/google-had-my-business-in-the-wrong-city': 'public',
+  '/journal/issue-23-google-had-my-business-in-the-wrong-city': 'public',
   '/knowledge/questions':        'public',
   ...KNOWLEDGE_QUESTION_ROUTE_OVERRIDES,
   '/brand-book':                 'public',

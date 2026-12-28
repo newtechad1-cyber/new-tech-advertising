@@ -1822,6 +1822,7 @@ function approvedLessonStaticBody(pathname) {
   const approvedPaths = {
     "/knowledge/ai-foundations/i-did-the-work-why-wasnt-anyone-finding-me": ["ai-foundations", "i-did-the-work-why-wasnt-anyone-finding-me"],
     "/knowledge/ai-foundations/google-was-looking-at-the-wrong-page": ["ai-foundations", "google-was-looking-at-the-wrong-page"],
+    "/knowledge/ai-foundations/google-had-my-business-in-the-wrong-city": ["ai-foundations", "google-had-my-business-in-the-wrong-city"],
     "/knowledge/ai-foundations/the-person-behind-the-ai-matters": ["ai-foundations", "the-person-behind-the-ai-matters"],
     "/knowledge/ai-foundations/from-ideas-to-finished-work": ["ai-foundations", "from-ideas-to-finished-work"],
     "/knowledge/ai-foundations/is-using-ai-cheating": ["ai-foundations", "is-using-ai-cheating"],

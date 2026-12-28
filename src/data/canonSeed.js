@@ -132,6 +132,71 @@ export const DUPLICATE_GROUPS = [
 // available even before Base44 contains its first JournalIssue record.
 export const SEED_JOURNAL_ENTRIES = [
 {
+  "subtitle": "Your listing isn’t something you set up once and forget.",
+  "estimated_reading_time": "3 min",
+  "introduction_headline": null,
+  "introductory_message": null,
+  "closing_message": "Continue with the full lesson, [Google Had My Business in the Wrong City](https://newtechadvertising.com/knowledge/ai-foundations/google-had-my-business-in-the-wrong-city), in the NTA Knowledge Library. Want to go through the whole checklist together? Join my free workshop, [Get Found on Google, Maps & AI](https://newtechadvertising.com/get-found-workshop), Thursday, January 14, noon to 1:00 p.m. Central. Half the hour is for your questions. Nothing to buy.",
+  "editor_signature": "Rick Hesse",
+  "selected_articles": [
+    {
+      "source_type": "KnowledgeLesson",
+      "source_id": "ai-foundations-25",
+      "title": "Google Had My Business in the Wrong City",
+      "url": "https://newtechadvertising.com/knowledge/ai-foundations/google-had-my-business-in-the-wrong-city",
+      "excerpt": "This fall, Google Maps had my business pinned in the Twin Cities. Here is how it happened, what moved it home, and three things to check on your own listing.",
+      "reading_time": "5 min",
+      "featured_image_url": null,
+      "is_lead": true,
+      "display_order": 0
+    }
+  ],
+  "issue_number": 23,
+  "volume": 1,
+  "title": "Google Had My Business in the Wrong City",
+  "slug": "issue-23-google-had-my-business-in-the-wrong-city",
+  "date": "2026-12-29",
+  "status": "Draft",
+  "scheduled_date": null,
+  "scheduled_time": "07:00",
+  "from_ricks_desk": "Last week I asked you to check your Google Business Profile first. I should tell you what I found when I checked mine.\n\nThis fall, Google Maps had New Tech Advertising pinned in the Twin Cities. I work in Mason City, about 120 miles south. And I help businesses get found for a living.",
+  "what_we_built": "I had done it myself. I listed whole states as my service area, thinking bigger was better, and Google centered me near Minneapolis. I had also added “AI Marketing Agency” to my business name, which Google doesn’t allow.\n\nI listed the towns I actually serve, with Mason City first. I put my name back the way people know it. On December 7, the pin moved home.",
+  "what_we_learned": "Saving a change isn’t the same as seeing it on the map. You have to go back and look.\n\nI don’t know yet how much this fix alone will bring in. I’ll keep checking in January and tell you what I find.",
+  "what_it_means_for_your_business": "Three things are worth checking first:\n\n- **Your main category.** Does it say what you really do?\n- **Your service area and hours.** Are they right today?\n- **Your name, phone and towns.** Do they match everywhere you’re listed?",
+  "this_weeks_challenge": "Open Google Maps and search your business name and town. Look at it the way a customer would. Is the pin where it should be? Are your New Year’s hours right?\n\nFix the first wrong thing you find, and write down the date.\n\nOne fix at a time.",
+  "summary": "This fall, Google Maps had my business pinned in the Twin Cities. Here is how it happened, what moved it home, and three things to check on your own listing.",
+  "featured_image_url": null,
+  "category": "Founder Reflections",
+  "series": null,
+  "tags": [
+    "Google Business Profile",
+    "Google Maps",
+    "getting found online"
+  ],
+  "related_article_ids": [],
+  "related_video_ids": [],
+  "related_video_url": null,
+  "related_video_title": null,
+  "related_learning_lesson_ids": [
+    "25"
+  ],
+  "related_service_slugs": [],
+  "publishing_article_id": null,
+  "canon_entry_id": null,
+  "newsletter_sent": false,
+  "newsletter_subject": "Google had my business in the wrong city",
+  "subscriber_count": 0,
+  "views": 0,
+  "shares": 0,
+  "author": "Rick Hesse",
+  "featured": false,
+  "cta_text": "Read the full lesson",
+  "cta_url": "https://newtechadvertising.com/knowledge/ai-foundations/google-had-my-business-in-the-wrong-city",
+  "created_date": "2026-12-28T12:40:00.000000Z",
+  "id": "seed-journal-issue-23",
+  "updated_date": "2026-12-28T12:40:00.000000Z"
+},
+{
   "subtitle": null,
   "estimated_reading_time": "3 min",
   "introduction_headline": null,

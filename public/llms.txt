@@ -429,6 +429,8 @@ A practical, hype-free introduction to using artificial intelligence in a local 
 
 - [What Do I Do When Google or AI Shows the Wrong Thing About My Business?](https://newtechadvertising.com/knowledge/ai-foundations/google-was-looking-at-the-wrong-page): What do you do when Google or AI shows the wrong thing about your business? Rick Hesse shares how he found the problem in Search Console, what he fixed, what he reported, and his real numbers a week later.
 
+- [Why Is My Business in the Wrong Place on Google Maps?](https://newtechadvertising.com/knowledge/ai-foundations/google-had-my-business-in-the-wrong-city): Why is your business in the wrong place on Google Maps? Rick Hesse shares how his own pin landed in the Twin Cities, what moved it back to North Iowa, and three things to check on your Google Business Profile.
+
 ### [AI, Humanity & Responsibility](https://newtechadvertising.com/knowledge/ai-humanity)
 
 Artificial intelligence is more than a new business tool. It reflects the knowledge, contradictions, hopes, fears, wisdom, and brokenness of the people who created it. This collection explores how we can understand AI without worshiping it, fearing it blindly, or surrendering our responsibility to think.
