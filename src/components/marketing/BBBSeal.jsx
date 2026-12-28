@@ -1,5 +1,5 @@
 const BBB_PROFILE_URL = 'https://www.bbb.org/us/ia/mason-city/profile/advertising/new-tech-advertising-0664-32160394/#sealclick';
-const BBB_SEAL_IMAGE = 'https://seal-iowa.bbb.org/seals/blue-seal-200-42-bbb-32160394.png';
+const BBB_SEAL_IMAGE = 'https://seal-iowa.bbb.org/seals/blue-seal-200-42-whitetxt-bbb-32160394.png';
 
 // Seal image and link supplied by BBB. Keep both URLs exactly as issued.
 export default function BBBSeal({ className = '' }) {
