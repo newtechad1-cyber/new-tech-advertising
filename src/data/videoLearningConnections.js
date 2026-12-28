@@ -7,6 +7,13 @@ export const VIDEO_GALLERY_PATH = '/learning-center/videos';
 // recording of the lesson. Add only verified public videos and existing pages.
 export const VIDEO_READING_CONNECTIONS = [
 {
+  "videoId": "4XWQfU72Bpo",
+  "title": "Google Had My Business in the Wrong City | NTA Growth Show 23",
+  "href": "/knowledge/ai-foundations/google-had-my-business-in-the-wrong-city",
+  "journalHref": "/journal/issue-23-google-had-my-business-in-the-wrong-city",
+  "journalTitle": "Read Journal Issue 23"
+},
+{
   "videoId": "jwniIvi9nbM",
   "title": "Google Was Looking at the Wrong Page | NTA Growth Show 22",
   "href": "/knowledge/ai-foundations/google-was-looking-at-the-wrong-page",

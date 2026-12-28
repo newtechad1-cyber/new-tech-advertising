@@ -8,6 +8,15 @@ export const NTA_YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@RickHesse';
 // Two additional Growth Show uploads verified from the official feed on 2026-09-29.
 export const VERIFIED_VIDEO_SELECTION = [
 {
+  "youtubeId": "4XWQfU72Bpo",
+  "title": "Google Had My Business in the Wrong City | NTA Growth Show 23",
+  "publishedAt": "2026-12-28T14:10:00Z",
+  "galleryCategory": "Growth Show",
+  "relatedUrl": "/growth-show/google-had-my-business-in-the-wrong-city",
+  "summary": "Rick Hesse and the Free AI Guy talk through how Google Maps had Rick’s own business pinned in the Twin Cities instead of Mason City, Iowa, what moved the pin home, and three things to check on your own Google Business Profile.",
+  "thumbnailUrl": "https://i.ytimg.com/vi/4XWQfU72Bpo/hqdefault.jpg"
+},
+{
   "youtubeId": "jwniIvi9nbM",
   "title": "Google Was Looking at the Wrong Page | NTA Growth Show 22",
   "publishedAt": "2026-12-20T19:10:00Z",
