@@ -6,7 +6,9 @@ import JournalIssue20 from '@/pages/journal/issue-20-a-good-conversation-is-only
 import DidTheWorkLesson from '@/pages/knowledge/ai-foundations/i-did-the-work-why-wasnt-anyone-finding-me';
 import JournalIssue21 from '@/pages/journal/issue-21-i-did-the-work-why-wasnt-anyone-finding-me';
 import WrongPageLesson from '@/pages/knowledge/ai-foundations/google-was-looking-at-the-wrong-page';
+import WrongCityLesson from '@/pages/knowledge/ai-foundations/google-had-my-business-in-the-wrong-city';
 import JournalIssue22 from '@/pages/journal/issue-22-google-was-looking-at-the-wrong-page';
+import JournalIssue23 from '@/pages/journal/issue-23-google-had-my-business-in-the-wrong-city';
 import BookQuestionLesson from '@/pages/knowledge/a-book-for-the-question-you-are-working-through';
 import NativeGrowthEpisode17 from '@/pages/growth-show/the-person-behind-the-ai-matters';
 import NativeGrowthEpisode19 from '@/pages/growth-show/i-still-have-to-remind-myself-to-ask-first';
@@ -231,6 +233,8 @@ export const PUBLIC_ROUTE_ALIASES = [
   alias('/journal/issue-21-i-did-the-work-why-wasnt-anyone-finding-me', JournalIssue21),
   alias('/knowledge/ai-foundations/google-was-looking-at-the-wrong-page', WrongPageLesson),
   alias('/journal/issue-22-google-was-looking-at-the-wrong-page', JournalIssue22),
+  alias('/knowledge/ai-foundations/google-had-my-business-in-the-wrong-city', WrongCityLesson),
+  alias('/journal/issue-23-google-had-my-business-in-the-wrong-city', JournalIssue23),
   alias('/knowledge/a-book-for-the-question-you-are-working-through', BookQuestionLesson),
   alias('/growth-show/the-person-behind-the-ai-matters', NativeGrowthEpisode17),
   alias('/growth-show/i-still-have-to-remind-myself-to-ask-first', NativeGrowthEpisode19),

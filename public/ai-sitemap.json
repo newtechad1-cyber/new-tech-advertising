@@ -1923,7 +1923,7 @@
       "description": "A practical, hype-free introduction to using artificial intelligence in a local business.",
       "author": "Rick Hesse",
       "publisher": "New Tech Advertising",
-      "lastModified": "2026-12-20",
+      "lastModified": "2026-12-28",
       "lessons": [
         {
           "title": "AI Isn't Magic Either",
@@ -2164,6 +2164,16 @@
           "publisher": "New Tech Advertising",
           "publicStatus": "published",
           "lastModified": "2026-12-20"
+        },
+        {
+          "title": "Why Is My Business in the Wrong Place on Google Maps?",
+          "canonicalUrl": "https://newtechadvertising.com/knowledge/ai-foundations/google-had-my-business-in-the-wrong-city",
+          "contentType": "LearningResource",
+          "description": "Why is your business in the wrong place on Google Maps? Rick Hesse shares how his own pin landed in the Twin Cities, what moved it back to North Iowa, and three things to check on your Google Business Profile.",
+          "author": "Rick Hesse",
+          "publisher": "New Tech Advertising",
+          "publicStatus": "published",
+          "lastModified": "2026-12-28"
         }
       ]
     },

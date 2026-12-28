@@ -13,6 +13,7 @@ import NativeGrowthEpisode14 from './pages/growth-show/i-asked-ai-to-seo-my-webs
 import JournalIssue17 from './pages/journal/issue-17-the-person-behind-the-ai-matters';
 import JournalIssue21 from './pages/journal/issue-21-i-did-the-work-why-wasnt-anyone-finding-me';
 import JournalIssue22 from './pages/journal/issue-22-google-was-looking-at-the-wrong-page';
+import JournalIssue23 from './pages/journal/issue-23-google-had-my-business-in-the-wrong-city';
 import BookQuestionLesson from './pages/knowledge/a-book-for-the-question-you-are-working-through';
 import JournalIssue18 from './pages/journal/issue-18-a-book-for-the-question-you-are-working-through';
 import JournalIssue19 from './pages/journal/issue-19-i-still-have-to-remind-myself-to-ask-first';
@@ -27,6 +28,7 @@ import AiBubbleLesson from './pages/knowledge/ai-foundations/the-ai-bubble-isnt-
 import PersonBehindAiLesson from './pages/knowledge/ai-foundations/the-person-behind-the-ai-matters';
 import DidTheWorkLesson from './pages/knowledge/ai-foundations/i-did-the-work-why-wasnt-anyone-finding-me';
 import WrongPageLesson from './pages/knowledge/ai-foundations/google-was-looking-at-the-wrong-page';
+import WrongCityLesson from './pages/knowledge/ai-foundations/google-had-my-business-in-the-wrong-city';
 import AskFirstLesson from './pages/knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first';
 import FeedbackLesson from './pages/knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning';
 import JournalIssue20 from './pages/journal/issue-20-a-good-conversation-is-only-the-beginning';
@@ -336,6 +338,7 @@ const PAGES = {
   'journal/issue-17-the-person-behind-the-ai-matters': JournalIssue17,
   'journal/issue-21-i-did-the-work-why-wasnt-anyone-finding-me': JournalIssue21,
   'journal/issue-22-google-was-looking-at-the-wrong-page': JournalIssue22,
+  'journal/issue-23-google-had-my-business-in-the-wrong-city': JournalIssue23,
   'knowledge/a-book-for-the-question-you-are-working-through': BookQuestionLesson,
   'journal/issue-18-a-book-for-the-question-you-are-working-through': JournalIssue18,
   'journal/issue-19-i-still-have-to-remind-myself-to-ask-first': JournalIssue19,
@@ -349,6 +352,7 @@ const PAGES = {
   'knowledge/ai-foundations/the-person-behind-the-ai-matters': PersonBehindAiLesson,
   'knowledge/ai-foundations/i-did-the-work-why-wasnt-anyone-finding-me': DidTheWorkLesson,
   'knowledge/ai-foundations/google-was-looking-at-the-wrong-page': WrongPageLesson,
+  'knowledge/ai-foundations/google-had-my-business-in-the-wrong-city': WrongCityLesson,
   'knowledge/what-a-lifetime-in-business-taught-me/i-still-have-to-remind-myself-to-ask-first': AskFirstLesson,
   'knowledge/what-a-lifetime-in-business-taught-me/a-good-conversation-is-only-the-beginning': FeedbackLesson,
   'journal/issue-20-a-good-conversation-is-only-the-beginning': JournalIssue20,
