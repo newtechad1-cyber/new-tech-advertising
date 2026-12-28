@@ -14,6 +14,7 @@ import NativeGrowthEpisode17 from '@/pages/growth-show/the-person-behind-the-ai-
 import NativeGrowthEpisode19 from '@/pages/growth-show/i-still-have-to-remind-myself-to-ask-first';
 import NativeGrowthEpisode20 from '@/pages/growth-show/a-good-conversation-is-only-the-beginning';
 import NativeGrowthEpisode21 from '@/pages/growth-show/i-did-the-work-why-wasnt-anyone-finding-me';
+import NativeGrowthEpisode23 from '@/pages/growth-show/google-had-my-business-in-the-wrong-city';
 import NativeGrowthEpisode22 from '@/pages/growth-show/google-was-looking-at-the-wrong-page';
 import NativeGrowthEpisode15 from '@/pages/growth-show/what-is-geo-getting-your-business-ready-for-ai-search';
 import NativeGrowthEpisode14 from '@/pages/growth-show/i-asked-ai-to-seo-my-website-why-wasnt-that-enough';
@@ -240,6 +241,7 @@ export const PUBLIC_ROUTE_ALIASES = [
   alias('/growth-show/i-still-have-to-remind-myself-to-ask-first', NativeGrowthEpisode19),
   alias('/growth-show/a-good-conversation-is-only-the-beginning', NativeGrowthEpisode20),
   alias('/growth-show/i-did-the-work-why-wasnt-anyone-finding-me', NativeGrowthEpisode21),
+  alias('/growth-show/google-had-my-business-in-the-wrong-city', NativeGrowthEpisode23),
   alias('/growth-show/google-was-looking-at-the-wrong-page', NativeGrowthEpisode22),
   alias('/growth-show/what-is-geo-getting-your-business-ready-for-ai-search', NativeGrowthEpisode15),
   alias('/growth-show/i-asked-ai-to-seo-my-website-why-wasnt-that-enough', NativeGrowthEpisode14),

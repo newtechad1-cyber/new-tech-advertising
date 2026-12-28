@@ -165,7 +165,7 @@ export const SEED_JOURNAL_ENTRIES = [
   "what_it_means_for_your_business": "Three things are worth checking first:\n\n- **Your main category.** Does it say what you really do?\n- **Your service area and hours.** Are they right today?\n- **Your name, phone and towns.** Do they match everywhere you’re listed?",
   "this_weeks_challenge": "Open Google Maps and search your business name and town. Look at it the way a customer would. Is the pin where it should be? Are your New Year’s hours right?\n\nFix the first wrong thing you find, and write down the date.\n\nOne fix at a time.",
   "summary": "This fall, Google Maps had my business pinned in the Twin Cities. Here is how it happened, what moved it home, and three things to check on your own listing.",
-  "featured_image_url": null,
+  "featured_image_url": "https://i.ytimg.com/vi/4XWQfU72Bpo/hqdefault.jpg",
   "category": "Founder Reflections",
   "series": null,
   "tags": [
@@ -175,8 +175,8 @@ export const SEED_JOURNAL_ENTRIES = [
   ],
   "related_article_ids": [],
   "related_video_ids": [],
-  "related_video_url": null,
-  "related_video_title": null,
+  "related_video_url": "https://www.youtube.com/watch?v=4XWQfU72Bpo",
+  "related_video_title": "Google Had My Business in the Wrong City | NTA Growth Show 23",
   "related_learning_lesson_ids": [
     "25"
   ],

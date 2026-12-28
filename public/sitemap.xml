@@ -2007,4 +2007,17 @@
       <video:publication_date>2026-12-20T19:10:00Z</video:publication_date>
     </video:video>
   </url>
+  <url>
+    <loc>https://newtechadvertising.com/growth-show/google-had-my-business-in-the-wrong-city</loc>
+    <lastmod>2026-12-28T14:10:00Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/4XWQfU72Bpo/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Google Had My Business in the Wrong City | NTA Growth Show 23</video:title>
+      <video:description>Rick Hesse and the Free AI Guy talk through how Google Maps had Rick’s own business pinned in the Twin Cities instead of Mason City, Iowa, what moved the pin home, and three things to check on your own Google Business Profile.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/4XWQfU72Bpo</video:player_loc>
+      <video:publication_date>2026-12-28T14:10:00Z</video:publication_date>
+    </video:video>
+  </url>
 </urlset>

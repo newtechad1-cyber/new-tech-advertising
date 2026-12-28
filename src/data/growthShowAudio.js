@@ -197,6 +197,20 @@ export const GROWTH_SHOW_AUDIO = {
     "audio_verified_at": "2026-10-26T14:42:55.724740+00:00",
     "audio_verification_method": "Full original owner-uploaded From Ideas to Finished Work.mp4 (SHA256 cf64b2119c24b7fca1d5dd6c035ec89b8ff9e0cbca286a6af063dcb9d096cb07), no regenerated audio. Master 312.820 sec; MP3 312.869 sec. Complete FFmpeg decode passed; first/last 12 sec non-silent. Base44 app audio asset returned audio/mpeg and HTTP 206, correct byte range and matching bytes. Browser playback/seeking checked separately. Human whole-program listening not claimed."
   },
+  "4XWQfU72Bpo": {
+  "audio_status": "Review",
+  "audio_url": "https://media.base44.com/files/public/691f41a18de4a7f498c8f884/e32dafaa16888b453438a6ae76377959_NTA_Growth_Show_23_Google_Had_My_Business_in_the_Wrong_City.mp3",
+  "audio_content_type": "audio/mpeg",
+  "audio_byte_length": 5125541,
+  "audio_duration_seconds": 213.5,
+  "audio_complete": true,
+  "audio_sound_checked": true,
+  "audio_seek_checked": true,
+  "audio_sha256": "6b1f59d6904a1a216a7e9cdf0fb88f8e45692ca3a0a938affbafbf56d9bf2108",
+  "audio_source_url": "https://www.youtube.com/watch?v=4XWQfU72Bpo",
+  "audio_verified_at": "2026-12-28T14:10:00Z",
+  "audio_verification_method": "Full-program MP3 extracted from the final episode file (same cut uploaded to YouTube) and uploaded to Base44 public media; hosted file matched the source by byte length and SHA-256; duration 213.5 s matches the video; full decode passed with no silence over 2 s; HTTP 206 byte-range request returned matching bytes. The individual voice lines were transcribed and matched to the approved script before assembly; the assembled MP3 was not transcribed. Human whole-program listening not claimed."
+},
   "jwniIvi9nbM": {
   "audio_status": "Review",
   "audio_url": "https://media.base44.com/files/public/691f41a18de4a7f498c8f884/e92971266ced64823fdfd1f1012ee9a1_NTA_Growth_Show_22_Google_Was_Looking_at_the_Wrong_Page.mp3",
