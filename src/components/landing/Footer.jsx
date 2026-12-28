@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../../utils';
 import { Mail, Phone } from 'lucide-react';
+import BBBSeal from '@/components/marketing/BBBSeal';
 
 export default function Footer() {
   return (
@@ -66,6 +67,7 @@ export default function Footer() {
             </div>
           </div>
           <div className="border-t border-slate-800 pt-8 text-center text-sm text-slate-400">
+            <BBBSeal className="mb-4" />
             <p>&copy; {new Date().getFullYear()} New Tech Advertising. All rights reserved.</p>
           </div>
         </div>

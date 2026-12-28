@@ -3,6 +3,7 @@ import { createPageUrl } from '@/utils';
 import { NTA_SOCIAL_LINKS } from '@/config/socialLinks';
 import { Linkedin, Youtube, Instagram, Facebook, MapPin } from 'lucide-react';
 import NewsletterFooterSection from '@/components/newsletter/NewsletterFooterSection';
+import BBBSeal from '@/components/marketing/BBBSeal';
 
 export default function SiteFooter() {
   return (
@@ -19,6 +20,7 @@ export default function SiteFooter() {
             className="mb-3"
           />
           <p className="text-sm leading-relaxed">Based in Mason City, Iowa, NTA serves small businesses across North Iowa and Southern Minnesota, and works with businesses elsewhere too. We help owners and teams understand what they already have, capture what they are learning, and build a practical Digital Growth Roadmap™.</p>
+          <BBBSeal className="mt-5" />
         </div>
 
         {/* Service Areas */}
