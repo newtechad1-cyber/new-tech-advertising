@@ -716,7 +716,7 @@ const PUBLIC_ROUTE_METADATA = [
   },
   {
     "path": "/knowledge/what-is-digital-trust/what-is-digital-trust",
-    "title": "What Is Digital Trust for a Small Business? | NTA Knowledge Library",
+    "title": "How Digital Trust Is Built Before the Customer Calls | NTA Knowledge Library",
     "description": "Digital trust is the confidence customers develop from everything they can find and understand about your business before speaking with you.",
     "canonical": "https://newtechadvertising.com/knowledge/what-is-digital-trust/what-is-digital-trust/"
   },
